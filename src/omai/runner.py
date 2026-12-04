@@ -83,10 +83,11 @@ def _official_plan(plan_path: Path, config_id: str) -> dict:
         plan = json.loads(plan_path.read_text(encoding="utf-8"))
         ids = [c["id"] for c in plan["configurations"]]
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise SystemExit(f"official plan {OFFICIAL_PLAN} is missing or malformed: {exc!r}") from None
+        raise SystemExit(f"official plan {plan_path.name} is missing or malformed: {exc!r}") from None
     if config_id not in ids:
-        raise SystemExit(f"{config_id} is not in the official plan {OFFICIAL_PLAN}: {ids}")
-    return {"path": OFFICIAL_PLAN, "sha256": sha256(plan_path), "config_ids": ids}
+        raise SystemExit(f"{config_id} is not in the official plan {plan_path.name}: {ids}")
+    relative_path = plan_path.resolve().relative_to(REPO.resolve()).as_posix()
+    return {"path": relative_path, "sha256": sha256(plan_path), "config_ids": ids}
 
 
 def _frozen_scoring(output_schema: str) -> dict:
@@ -413,11 +414,16 @@ def _ocr_artifact_filename(doc_id: str, rendition: str) -> str:
 
 
 def _verify_shared_ocr_source(source: Path, split: str, jobs: list[tuple[str, str]],
-                              freeze: dict | None = None) -> dict:
+                              freeze: dict | None = None, pinned_run_sha256: str | None = None) -> dict:
+    if freeze is not None and pinned_run_sha256 is not None:
+        run_file = _ocr_source_dir(source).parent / "run.json"
+        if not run_file.is_file() or sha256(run_file) != pinned_run_sha256:
+            raise ValueError("shared OCR source metadata does not match the frozen run configuration")
     source_run = _ocr_source_run(source)
     if source_run.get("split") != split:
         raise ValueError(f"shared OCR source split {source_run.get('split')!r} does not match {split!r}")
-    if freeze is not None and (source_run.get("freeze") or {}).get("commit") != freeze.get("commit"):
+    if (freeze is not None and pinned_run_sha256 is None
+            and (source_run.get("freeze") or {}).get("commit") != freeze.get("commit")):
         raise ValueError("shared OCR source was produced under a different freeze commit")
     from .ocr import LINES_VERSION
     if source_run.get("ocr_lines_version", LINES_VERSION) != LINES_VERSION:
@@ -696,7 +702,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         if docs or limit or renditions or repeats != 1:
             raise SystemExit("holdout runs are complete runs only: --docs, --limit, --renditions and --repeats "
                              "are not allowed (see PROTOCOL section 5)")
-        plan_path = REPO / OFFICIAL_PLAN
+        plan_path = REPO / cfg.get("official_plan", OFFICIAL_PLAN)
         defining = [config_path, dataset / "manifest.json", plan_path]
         if cfg["pipeline"] != "C-ocr-rules":
             defining += [Path(cfg["prompt"]), Path(cfg["model_config"]), Path(runtime_config or cfg["runtime_config"])]
@@ -719,7 +725,10 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         raise SystemExit("nothing to run")
 
     input_documents = _verify_input_documents(dataset, manifest, cfg["pipeline"], jobs)
-    shared_ocr_run = (_verify_shared_ocr_source(ocr_artifacts, split, jobs, freeze)
+    pinned_ocr = cfg.get("shared_ocr_run_sha256")
+    if freeze is not None and pinned_ocr is not None and ocr_artifacts is None:
+        raise SystemExit("this frozen configuration requires its pinned --ocr-artifacts source")
+    shared_ocr_run = (_verify_shared_ocr_source(ocr_artifacts, split, jobs, freeze, pinned_ocr)
                       if ocr_artifacts is not None else None)
 
     if cfg["pipeline"] == "C-ocr-rules":

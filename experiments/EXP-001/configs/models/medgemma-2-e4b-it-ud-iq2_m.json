@@ -1,0 +1,36 @@
+{
+  "id": "medgemma-2-e4b-it-ud-iq2_m",
+  "family": "MedGemma 2 E4B-it",
+  "license": "HAI-DEF",
+  "source": {
+    "revision": "2b6419abdd5464520b48c3e62415c9f18e5dd2c2",
+    "repo": "unsloth/medgemma-2-E4B-it-GGUF"
+  },
+  "weights": {
+    "sha256": "cde46226c11d6b0b946bfdc8a8d0a730dbbbda3298b379ce838c5a093acefc51",
+    "file": "medgemma-2-E4B-it-UD-IQ2_M.gguf",
+    "bytes": 3545079008
+  },
+  "mmproj": {
+    "sha256": "20a9200140cd7d1d9fd53e050f78ea50b1c50aa8b53752f834e07e95bda0470e",
+    "file": "mmproj-F16.gguf",
+    "bytes": 990372800
+  },
+  "quantization": "UD-IQ2_M (weights), F16 (vision projector)",
+  "server": {
+    "extra_args": [
+      "-fa",
+      "on",
+      "--reasoning",
+      "off",
+      "--reasoning-budget",
+      "0",
+      "--image-max-tokens",
+      "1120",
+      "--fit",
+      "off"
+    ],
+    "gpu_layers": 99,
+    "ctx_size": 16384
+  }
+}

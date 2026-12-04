@@ -377,6 +377,27 @@ def test_shared_ocr_source_fails_before_run_on_split_or_coverage_mismatch(tmp_pa
         _verify_shared_ocr_source(source, "dev", [("C001-L1", "scan")])
 
 
+def test_frozen_consumer_can_reuse_only_the_pinned_cross_freeze_ocr_run(tmp_path):
+    import json
+
+    source = tmp_path / "source"
+    (source / "ocr").mkdir(parents=True)
+    metadata = source / "run.json"
+    metadata.write_text(json.dumps({
+        "pipeline": "B-OCR", "split": "holdout", "finished_utc": "2026-01-01T00:00:00Z",
+        "freeze": {"commit": "baseline"},
+        "ocr_artifacts": {"C007-L1__png": {"digest": "row"}, "__blank__": {"digest": "blank"}},
+    }), encoding="utf-8")
+    freeze, jobs = {"commit": "extension"}, [("C007-L1", "png")]
+    pin = sha256(metadata)
+    with pytest.raises(ValueError, match="different freeze commit"):
+        _verify_shared_ocr_source(source, "holdout", jobs, freeze)
+    assert _verify_shared_ocr_source(source, "holdout", jobs, freeze, pin)["_unavailable_artifacts"] == []
+    metadata.write_text(metadata.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="does not match the frozen run configuration"):
+        _verify_shared_ocr_source(source, "holdout", jobs, freeze, pin)
+
+
 def test_b_ocr_run_uses_no_mmproj(tmp_path, monkeypatch):
     import json
 

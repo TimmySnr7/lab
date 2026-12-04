@@ -2,6 +2,24 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-04 - MedGemma 2 E4B extension
+
+The extension registers A (PNG and scan), B-textlayer (PDF), and B-OCR (PNG and scan)
+for the pinned Unsloth MedGemma 2 E4B UD-IQ2_M snapshot. The original freeze is the baseline.
+The reference LabSynth v1 holdout has already been published. The extension measures this checkpoint
+on the same inputs, prompt, and scorer and reports the quantization alongside the original 4-bit models.
+Use llama.cpp b12686 with a zero reasoning budget after the dev smoke. The weights and F16 visual
+projector are verified by SHA-256. Only A loads the visual projector.
+On dev C001-L1, both A renditions returned schema-valid JSON. The blank visual control returned
+47 fabricated rows. The PDF text-layer output and both B-OCR renditions were schema-valid.
+Record all controls in the report.
+
+B-OCR uses the original Gemma B-OCR source, `20261201T210824Z_B-ocr-gemma4-e2b_holdout_4f651e`.
+The frozen run config pins the SHA-256 of its `run.json`, which provides the expected per-job and blank
+artifact digests. The runner still checks matching split, job coverage, line grouping, input page hashes,
+and artifact digests. Freeze matching remains required for unpinned sources. Produce the MedGemma
+publication report under its own freeze, with historical results compared as a separate cross-freeze analysis.
+
 ## 2026-12-01 - Final pre-freeze review: Q1 by design, atomic official reservations
 
 A final static review of commit `d92a812` confirmed most earlier fixes and raised seven findings; each was

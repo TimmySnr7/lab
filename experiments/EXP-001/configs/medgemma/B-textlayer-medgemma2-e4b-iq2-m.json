@@ -1,0 +1,19 @@
+{
+  "id": "B-textlayer-medgemma2-e4b-iq2-m",
+  "pipeline": "B-textlayer",
+  "description": "Native PDF text layer (pypdfium2, column-preserving layout text) -> language model (no vision projector) -> JSON (contract v1). 'Perfect OCR' control for digital PDFs.",
+  "model_config": "experiments/EXP-001/configs/models/medgemma-2-e4b-it-ud-iq2_m.json",
+  "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
+  "renditions": [
+    "pdf"
+  ],
+  "decoding": {
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900
+  },
+  "text_mode": "layout",
+  "official_plan": "experiments/EXP-001/configs/medgemma/official-plan.json"
+}
