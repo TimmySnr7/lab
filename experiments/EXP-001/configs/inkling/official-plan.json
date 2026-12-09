@@ -1,0 +1,23 @@
+{
+  "experiment": "EXP-001",
+  "batch": "inkling-extension",
+  "description": "Inkling 2 Mini (Unsloth UD-IQ1_S, one GGUF file) on two local runtimes, llama.cpp and Strata, on the published LabSynth v1 reference split.",
+  "configurations": [
+    {
+      "id": "A-inkling2-mini-iq1-s-llamacpp",
+      "config": "experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-llamacpp.json"
+    },
+    {
+      "id": "B-textlayer-inkling2-mini-iq1-s-llamacpp",
+      "config": "experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-llamacpp.json"
+    },
+    {
+      "id": "A-inkling2-mini-iq1-s-strata",
+      "config": "experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json"
+    },
+    {
+      "id": "B-textlayer-inkling2-mini-iq1-s-strata",
+      "config": "experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json"
+    }
+  ]
+}

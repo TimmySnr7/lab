@@ -1,0 +1,17 @@
+{
+  "id": "inkling-2-mini-ud-iq1_s",
+  "family": "Inkling 2 Mini",
+  "license": "Apache-2.0",
+  "source": {"repo": "unsloth/Inkling-2-Mini-GGUF", "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772"},
+  "weights": {"file": "Inkling-2-Mini-UD-IQ1_S.gguf", "sha256": "c09c028b050c108624682baeb28ac6e0cdb936af021ac637c8c3609f923ea4b8", "bytes": 7764291776},
+  "mmproj": {"file": "mmproj-F16.gguf", "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f", "bytes": 639348160},
+  "quantization": "UD-IQ1_S (weights), F16 (vision projector)",
+  "server": {
+    "ctx_size": 16384,
+    "gpu_layers": null,
+    "extra_args": ["-fa", "on", "--reasoning", "off", "--chat-template-kwargs", "{\"reasoning_effort\":\"none\"}",
+                   "--image-max-tokens", "1120", "--fit", "on", "--fit-target", "512", "--no-mmproj-offload"]
+  },
+  "request": {"assistant_prefill": " "},
+  "notes": "The 7.8 GB weights do not fit in 6 GB of VRAM: --fit on (no -ngl) lets llama.cpp keep what fits on the GPU and the rest in system RAM; the vision projector runs on the CPU so the fit can use the GPU for the model. Same image token cap as Gemma and Qwen. Reasoning off: --reasoning off and reasoning_effort none do not stop Inkling's thinking turn in llama.cpp, so the request pre-fills the assistant reply with one space, which renders the reply directly in the answer block (the model card notes that minimum reasoning effort does not fully disable reasoning)."
+}

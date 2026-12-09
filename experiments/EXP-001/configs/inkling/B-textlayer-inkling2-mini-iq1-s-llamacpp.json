@@ -1,0 +1,21 @@
+{
+  "id": "B-textlayer-inkling2-mini-iq1-s-llamacpp",
+  "pipeline": "B-textlayer",
+  "description": "Native PDF text layer (pypdfium2, layout text) -> language model (no vision projector) -> JSON (contract v1), llama.cpp (Unsloth prebuild with Inkling 2 support), constrained decoding, reasoning off.",
+  "model_config": "experiments/EXP-001/configs/models/inkling-2-mini-ud-iq1_s.json",
+  "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-unsloth-b13019-mix-d3b4684.json",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
+  "renditions": [
+    "pdf"
+  ],
+  "decoding": {
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 1800
+  },
+  "structured_output": "gbnf_constrained",
+  "grammar": "experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf",
+  "text_mode": "layout",
+  "official_plan": "experiments/EXP-001/configs/inkling/official-plan.json"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "inkling-2-mini-ud-iq1_s-strata",
+  "family": "Inkling 2 Mini",
+  "license": "Apache-2.0",
+  "source": {"repo": "unsloth/Inkling-2-Mini-GGUF", "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772"},
+  "weights": {"file": "Inkling-2-Mini-UD-IQ1_S.gguf", "sha256": "c09c028b050c108624682baeb28ac6e0cdb936af021ac637c8c3609f923ea4b8", "bytes": 7764291776},
+  "quantization": "UD-IQ1_S (weights, the same file as the llama.cpp configuration); Strata's BF16 picture reader",
+  "strata": {
+    "family": "inkling-2-mini",
+    "ctx_size": 16384,
+    "kv": "fp16",
+    "vision": "cpu",
+    "settings": ["draft=off", "STRATA_INK_EXACT=0", "conversation_cache_gb=0"],
+    "vision_reader": {"path": "Strata-data/models/inkling-2-mini/Inkling-2-Mini-Vision-v2.strata",
+                      "sha256": "34a176505276729b58744fc9ee40a5005bbff9a590d8e1f7dbe82baf33ef07d5", "bytes": 636551168}
+  },
+  "request": {"extra_body": {"reasoning_effort": "none"}},
+  "notes": "Same GGUF file as the llama.cpp configuration (only the runtime changes). KV cache fp16 (Strata's default is 8-bit). STRATA_INK_EXACT=0 fixes the lane of experts that are not resident on the GPU (computed on the CPU); without it Strata chooses the lane at each start with a load-dependent probe. conversation_cache_gb=0 turns off Strata's on-disk conversation cache. reasoning_effort none is Strata's level 0, which skips Inkling's thinking turn. Strata's picture reader cannot be given more than 1,024 image tokens; the effective count is recorded in the prompt token usage."
+}

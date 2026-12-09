@@ -150,13 +150,16 @@ class ServerConfig:
     model: Path
     mmproj: Path | None = None
     ctx_size: int = 16384
-    gpu_layers: int = 99
+    gpu_layers: int | None = 99          # None: no -ngl, so ``--fit on`` may place layers (declared in extra_args)
     extra_args: list[str] = field(default_factory=list)
     load_timeout_s: float = 300.0
 
     def args(self, port: int) -> list[str]:
         a = [str(self.executable), "-m", str(self.model), "--host", "127.0.0.1", "--port", str(port),
-             "-c", str(self.ctx_size), "-ngl", str(self.gpu_layers), "-np", "1"]
+             "-c", str(self.ctx_size)]
+        if self.gpu_layers is not None:
+            a += ["-ngl", str(self.gpu_layers)]
+        a += ["-np", "1"]
         if self.mmproj:
             a += ["--mmproj", str(self.mmproj)]
         return a + list(self.extra_args)
@@ -222,41 +225,74 @@ class LlamaServer:
     def __exit__(self, *exc) -> None:
         self.stop()
 
+    def alive(self) -> bool:
+        return self.proc is not None and self.proc.poll() is None
+
+    def exit_description(self) -> str:
+        return f"llama-server exited with code {self.proc.returncode if self.proc else None}"
+
     def props(self) -> dict:
         with urllib.request.urlopen(self.base_url + "/props", timeout=10) as r:
             return json.loads(r.read())
 
     def chat(self, messages: list[dict], *, json_schema: dict | None, max_tokens: int,
-             seed: int = 42, timeout_s: float = 600.0) -> dict:
+             seed: int = 42, timeout_s: float = 600.0, extra_body: dict | None = None,
+             grammar: str | None = None) -> dict:
         """Non-streaming chat completion. Returns raw content, server timings and wall time."""
-        body = {"messages": messages, "temperature": 0.0, "top_k": 1, "top_p": 1.0, "min_p": 0.0,
-                "seed": seed, "max_tokens": max_tokens, "stream": False, "cache_prompt": False}
-        if json_schema is not None:
-            body["response_format"] = {"type": "json_schema",
-                                       "json_schema": {"name": "extraction", "schema": json_schema,
-                                                       "strict": True}}
-        req = urllib.request.Request(self.base_url + "/v1/chat/completions",
-                                     data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json"})
-        t0 = time.perf_counter()
-        status, err, data = "ok", None, None
-        try:
-            with urllib.request.urlopen(req, timeout=timeout_s) as r:
-                data = json.loads(r.read())
-        except TimeoutError as e:
-            status, err = "timeout", repr(e)
-        except urllib.error.HTTPError as e:
-            status, err = "http_error", f"{e.code}: {e.read()[:2000]!r}"
-        except (urllib.error.URLError, ConnectionError) as e:
-            status, err = "error", repr(e)
-        t1 = time.perf_counter()
-        content = finish = None
-        if data:
-            choice = data["choices"][0]
-            content, finish = choice["message"].get("content"), choice.get("finish_reason")
-        return {"status": status, "error": err, "raw_output": content, "finish_reason": finish,
-                "wall_s": t1 - t0, "t0": t0, "t1": t1,
-                "usage": (data or {}).get("usage"), "timings": (data or {}).get("timings")}
+        body = chat_body(messages, json_schema=json_schema, max_tokens=max_tokens, seed=seed,
+                         extra_body=extra_body, grammar=grammar)
+        return post_chat(self.base_url, body, timeout_s)
+
+
+RESERVED_BODY_KEYS = {"messages", "temperature", "top_k", "top_p", "min_p", "seed", "max_tokens", "stream",
+                      "cache_prompt", "response_format", "grammar"}
+
+
+def chat_body(messages: list[dict], *, json_schema: dict | None, max_tokens: int, seed: int,
+              extra_body: dict | None = None, grammar: str | None = None) -> dict:
+    """The request body shared by every OpenAI-compatible runtime: greedy decoding, no prompt cache reuse.
+    ``json_schema`` constrains decoding through response_format; ``grammar`` (llama.cpp only) constrains it
+    through a GBNF grammar instead. At most one of the two."""
+    if json_schema is not None and grammar is not None:
+        raise ValueError("pass either a JSON schema or a grammar, not both")
+    body = {"messages": messages, "temperature": 0.0, "top_k": 1, "top_p": 1.0, "min_p": 0.0,
+            "seed": seed, "max_tokens": max_tokens, "stream": False, "cache_prompt": False}
+    if json_schema is not None:
+        body["response_format"] = {"type": "json_schema",
+                                   "json_schema": {"name": "extraction", "schema": json_schema, "strict": True}}
+    if grammar is not None:
+        body["grammar"] = grammar
+    clash = sorted(set(extra_body or {}) & RESERVED_BODY_KEYS)
+    if clash:
+        raise ValueError(f"request extras may not override decoding or format keys: {clash}")
+    return body | dict(extra_body or {})
+
+
+def post_chat(base_url: str, body: dict, timeout_s: float, headers: dict | None = None) -> dict:
+    """POST /v1/chat/completions and return raw content, finish reason, usage, timings and wall time."""
+    req = urllib.request.Request(base_url + "/v1/chat/completions",
+                                 data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", **(headers or {})})
+    t0 = time.perf_counter()
+    status, err, data = "ok", None, None
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as r:
+            data = json.loads(r.read())
+    except TimeoutError as e:
+        status, err = "timeout", repr(e)
+    except urllib.error.HTTPError as e:
+        status, err = "http_error", f"{e.code}: {e.read()[:2000]!r}"
+    except (urllib.error.URLError, ConnectionError) as e:
+        status, err = "error", repr(e)
+    t1 = time.perf_counter()
+    content = finish = reasoning = None
+    if data:
+        choice = data["choices"][0]
+        content, finish = choice["message"].get("content"), choice.get("finish_reason")
+        reasoning = choice["message"].get("reasoning_content")
+    return {"status": status, "error": err, "raw_output": content, "finish_reason": finish,
+            "reasoning_content": reasoning, "wall_s": t1 - t0, "t0": t0, "t1": t1,
+            "usage": (data or {}).get("usage"), "timings": (data or {}).get("timings")}
 
 
 def image_part(path: Path) -> dict:

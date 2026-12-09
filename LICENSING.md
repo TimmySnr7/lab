@@ -17,6 +17,9 @@ Suggested attribution for CC BY material: "ondevice-med-ai contributors, <title>
 | Gemma 4 E2B-it (GGUF by Unsloth) | pipeline A/B model | Apache-2.0 | huggingface.co/google/gemma-4-E2B-it, huggingface.co/unsloth/gemma-4-E2B-it-GGUF |
 | Qwen3.5-4B (GGUF by Unsloth) | pipeline A/B model | Apache-2.0 | huggingface.co/Qwen/Qwen3.5-4B, huggingface.co/unsloth/Qwen3.5-4B-GGUF |
 | llama.cpp | inference runtime | MIT | github.com/ggml-org/llama.cpp |
+| Inkling 2 Mini (GGUF by Unsloth) | Inkling extension model (A, B-textlayer) | Apache-2.0 | huggingface.co/thinkingmachines/Inkling-2-Mini, huggingface.co/unsloth/Inkling-2-Mini-GGUF |
+| llama.cpp prebuild by Unsloth (b13019-mix) | Inkling extension runtime | MIT | github.com/unslothai/llama.cpp |
+| Strata | Inkling extension runtime (installed with its own installer) | MIT | github.com/Niko1221/Strata |
 | reportlab, pypdfium2, Pillow, numpy, jsonschema, psutil, matplotlib | core Python deps | BSD / Apache-2.0 / MIT-CMU / BSD / MIT / BSD / PSF-compatible | PyPI |
 | RapidOCR 3.10.0 + bundled OCR models | B-OCR baseline (optional dependency) | Apache-2.0; bundled model licences recorded upstream | github.com/RapidAI/RapidOCR |
 | ONNX Runtime 1.32.0 | local CPU OCR runtime (optional dependency) | MIT | github.com/microsoft/onnxruntime |

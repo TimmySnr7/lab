@@ -1,0 +1,19 @@
+{
+  "id": "llama.cpp-unsloth-b13019-mix-d3b4684-win-cuda13-x64",
+  "project": "https://github.com/unslothai/llama.cpp",
+  "license": "MIT",
+  "release": "b13019-mix-d3b4684",
+  "commit": "2b6867fad0f0a12fec8e8d6abf71309c70e0cd94",
+  "upstream_release": "b13019",
+  "assets": [
+    {"name": "app-b13019-mix-d3b4684-windows-x64-cuda13-older.zip",
+     "url": "https://github.com/unslothai/llama.cpp/releases/download/b13019-mix-d3b4684/app-b13019-mix-d3b4684-windows-x64-cuda13-older.zip",
+     "sha256": "e684d1b4389986ccaa47ba49c2427e5a74b2859d4d77996e3a96a0ea39661c7f", "bytes": 263128287},
+    {"name": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13019/cudart-llama-bin-win-cuda-13.5-x64.zip",
+     "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba", "bytes": 426314199}
+  ],
+  "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-unsloth-b13019-mix-d3b4684-win-cuda13-x64",
+  "env_override": "OMAI_LLAMACPP_DIR",
+  "notes": "Inkling 2 Mini extension only. No official llama.cpp release loads Inkling-2-Mini GGUF files (b12686 and b13019 stop with check_tensor_dims: tensor 'blk.24.attn_q.weight' not found; upstream support is an open pull request). This is Unsloth's public prebuild of upstream b13019 merged with the patches listed in its release notes, including the Inkling 2 architecture and CUDA MoE kernels. The CUDA archive does not ship the CUDA runtime; the official b13019 CUDA 13.5 runtime archive supplies cudart/cublas/cublasLt 13. Digests from the GitHub release asset metadata."
+}

@@ -1,0 +1,52 @@
+# Output contract extraction-1 as a llama.cpp grammar, for the Inkling 2 Mini llama.cpp configurations.
+# Every rule except root is the grammar llama.cpp b13019-mix-d3b4684 generates for the extraction-1 JSON schema
+# when a request carries response_format (copied from its server log). Its own root for Inkling is
+#   root ::= (<[200001]> thinking)* <[200001]> <[200004]> response-format <[200010]>
+# (optional thinking turns, then the answer opener <|message_model|><|content_text|>, the JSON, <|end_message|>).
+# The request pre-fills the answer opener plus one space, so generation starts inside the answer: root keeps only
+# the JSON and the end of message, and the two thinking rules are dropped. 200010 = <|end_message|>.
+char ::= [^"\\\x7F\x00-\x1F] | [\\] (["\\bfnrt] | "u" [0-9a-fA-F]{4})
+json-array ::= "[" space ("]" | json-value (space "," space json-value)* space "]")
+json-bool ::= "true" | "false"
+json-null ::= "null"
+json-number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? (("e" | "E") [+-]? [0-9]+)?
+json-object ::= "{" space ("}" | json-string space ":" space json-value (space "," space json-string space ":" space json-value)* space "}")
+json-string ::= "\"" ( [^"\\] | "\\" ( ["\\/ bfnrt] | "u" [0-9a-fA-F]{4} ) )* "\""
+json-value ::= json-object | json-array | json-string | json-number | json-bool | json-null
+null ::= "null"
+response-format ::= response-format-schema
+response-format-schema ::= "{" space response-format-schema-document-kv "," space response-format-schema-results-kv "," space response-format-schema-notes-kv "," space response-format-schema-inconsistencies-kv space "}"
+response-format-schema-document ::= "{" space response-format-schema-document-lab-name-kv "," space response-format-schema-document-collection-date-kv "," space response-format-schema-document-report-date-kv space "}"
+response-format-schema-document-collection-date ::= string | null
+response-format-schema-document-collection-date-kv ::= "\"collection_date\"" space ":" space response-format-schema-document-collection-date
+response-format-schema-document-kv ::= "\"document\"" space ":" space response-format-schema-document
+response-format-schema-document-lab-name ::= string | null
+response-format-schema-document-lab-name-kv ::= "\"lab_name\"" space ":" space response-format-schema-document-lab-name
+response-format-schema-document-report-date ::= string | null
+response-format-schema-document-report-date-kv ::= "\"report_date\"" space ":" space response-format-schema-document-report-date
+response-format-schema-inconsistencies ::= "[" space (response-format-schema-inconsistencies-item ("," space response-format-schema-inconsistencies-item)*)? space "]"
+response-format-schema-inconsistencies-item ::= "{" space response-format-schema-inconsistencies-item-analyte-kv "," space response-format-schema-inconsistencies-item-description-kv space "}"
+response-format-schema-inconsistencies-item-analyte-kv ::= "\"analyte\"" space ":" space string
+response-format-schema-inconsistencies-item-description-kv ::= "\"description\"" space ":" space string
+response-format-schema-inconsistencies-kv ::= "\"inconsistencies\"" space ":" space response-format-schema-inconsistencies
+response-format-schema-notes ::= "[" space (string ("," space string)*)? space "]"
+response-format-schema-notes-kv ::= "\"notes\"" space ":" space response-format-schema-notes
+response-format-schema-results ::= "[" space (response-format-schema-results-item ("," space response-format-schema-results-item)*)? space "]"
+response-format-schema-results-item ::= "{" space response-format-schema-results-item-panel-kv "," space response-format-schema-results-item-analyte-kv "," space response-format-schema-results-item-value-kv "," space response-format-schema-results-item-unit-kv "," space response-format-schema-results-item-reference-range-kv "," space response-format-schema-results-item-flag-kv "," space response-format-schema-results-item-comment-kv space "}"
+response-format-schema-results-item-analyte-kv ::= "\"analyte\"" space ":" space string
+response-format-schema-results-item-comment ::= string | null
+response-format-schema-results-item-comment-kv ::= "\"comment\"" space ":" space response-format-schema-results-item-comment
+response-format-schema-results-item-flag ::= string | null
+response-format-schema-results-item-flag-kv ::= "\"flag\"" space ":" space response-format-schema-results-item-flag
+response-format-schema-results-item-panel ::= string | null
+response-format-schema-results-item-panel-kv ::= "\"panel\"" space ":" space response-format-schema-results-item-panel
+response-format-schema-results-item-reference-range ::= string | null
+response-format-schema-results-item-reference-range-kv ::= "\"reference_range\"" space ":" space response-format-schema-results-item-reference-range
+response-format-schema-results-item-unit ::= string | null
+response-format-schema-results-item-unit-kv ::= "\"unit\"" space ":" space response-format-schema-results-item-unit
+response-format-schema-results-item-value ::= string | null
+response-format-schema-results-item-value-kv ::= "\"value\"" space ":" space response-format-schema-results-item-value
+response-format-schema-results-kv ::= "\"results\"" space ":" space response-format-schema-results
+root ::= response-format <[200010]>
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+string ::= "\"" char* "\""

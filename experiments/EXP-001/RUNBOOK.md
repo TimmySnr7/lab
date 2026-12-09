@@ -100,6 +100,41 @@ Outputs go to `experiments/EXP-001/runs/official/`; commit them, reservations in
 `omai report --publication` refuses official runs from different freezes, runs without a completed
 reservation, and lists every official attempt under the freeze in the report.
 
+## 6b. Inkling 2 Mini extension: llama.cpp and Strata ([ADR-0011](../../docs/decisions/ADR-0011-inkling-runtime-comparison.md))
+Four configurations in `configs/inkling/` (A and B-textlayer on each runtime), one GGUF file, own official plan
+and own freeze tag. Prerequisites: about 9 GB of free RAM while a run is active, the GPU otherwise idle.
+```
+uv run omai fetch-runtime --config experiments/EXP-001/configs/runtime-llamacpp-unsloth-b13019-mix-d3b4684.json
+uv run omai fetch-model --config experiments/EXP-001/configs/models/inkling-2-mini-ud-iq1_s.json
+```
+Strata is installed with its own Windows installer (`Niko1221/Strata`, release v0.2.29) and must match
+`configs/runtime-strata-0.2.29-win-cuda13.json` (terminal build, commit and every engine file are checked before
+each run). Its picture reader (`Inkling-2-Mini-Vision-v2.strata`) is installed by Strata with the Inkling 2 Mini
+model; the run checks its sha256. The runner starts and stops Strata itself; no other Strata launch may be
+running.
+
+Dev smoke (one document, both renditions of A, then B-textlayer), on each runtime:
+```
+uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-llamacpp.json --split dev --docs C001-L1
+uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-llamacpp.json --split dev --docs C001-L1
+uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split dev --docs C001-L1
+uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json --split dev --docs C001-L1
+```
+Check in each `responses/*.json`: `reasoning_content` empty, schema-valid output, and the prompt token count of
+the image requests. For the llama.cpp runs, check in `run.json` that `decoding.structured_output` is
+`gbnf_constrained` and that `decoding.grammar_file` and `decoding.grammar_sha256` are present. The grammar file
+(`configs/inkling/extraction-1-inkling-answer.gbnf`, sent in the `grammar` field instead of `response_format`) is a
+freeze-defining file: commit it before the freeze tag. Then commit, tag and run each configuration once on the
+holdout:
+```
+git status                      # must be clean
+git tag -a exp001-freeze-inkling-1 -m "EXP-001 Inkling 2 Mini extension (llama.cpp and Strata)"
+uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-llamacpp.json --split holdout --allow-holdout
+uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-llamacpp.json --split holdout --allow-holdout
+uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
+uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
+```
+
 ## 7. Reports (md + png + html + csv + json, one source)
 ```
 uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..." --publication --dataset datasets/labsynth/v1

@@ -1,0 +1,36 @@
+{
+  "id": "strata-0.2.29-terminal-0.1.77-inkling2-engine-0.1.73-win-cuda13",
+  "runtime_engine": "strata",
+  "project": "https://github.com/Niko1221/Strata",
+  "license": "MIT",
+  "release": "v0.2.29",
+  "terminal": {
+    "dir": "terminal/0.1.77",
+    "build": "0.1.77",
+    "commit": "c6957016d3345de2c4e1c8121cbf5f11dc6e0250",
+    "version_output": "strata 0.2.29 (build 0.1.77; python 3.12.15)"
+  },
+  "engine_component": {
+    "dir": "components/shapes/inkling2/engine/0.1.73-windows-x86_64-cuda-cuda13",
+    "version": "0.1.73",
+    "source": "release 0.2.25 5fc48465d8f7",
+    "cuda": "13.0",
+    "files": {
+      "BUILD.json": "b64ceccfb807ead068cd771cac869739a54a7660b7acf3d0afb683ecc0ca6214",
+      "MSVCP140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+      "VCOMP140.DLL": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+      "VCRUNTIME140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "VCRUNTIME140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+      "cublas64_13.dll": "b5846446f2a151ca24b74b8113d4ca32c52105ad89d4c2f1bc56a4ccffa9ea61",
+      "cublasLt64_13.dll": "680561bdc5d8a8c921e9ae974e6b60a6608c9d9fca8c0fd125e9da08c5c33ff1",
+      "engine-component.json": "4c2f6b5fb2895fb1f9db0dc83d7af7a84d10069d697c835b2ccb9e11cb25e16c",
+      "licenses/microsoft-vc-runtime.txt": "562df1353f149114c34b94ddca1bea8c17809c50e64083ea369c0bb33d749d95",
+      "licenses/nvidia-cuda-runtime.txt": "119821dbcfec261b8874373d9110615e93c0409aab5526fecdda0b0078289d9e",
+      "licenses/strata-static-components.txt": "f97bbda06aaa8aac6160b93afbbf02f92b7982e02f837d5dcea71d8481e88107",
+      "strata-inkling.exe": "16391e97ac2b39663756794315286ef63889ff29ea0cb3f44bcca1cd16b4c744"
+    }
+  },
+  "install_dir_default": "%LOCALAPPDATA%/Strata",
+  "env_override": "OMAI_STRATA_DIR",
+  "notes": "Installed with Strata's own Windows installer (not fetched by omai). The runner checks the terminal VERSION and COMMIT files and re-hashes every engine file before each run. Strata's structured output is prompt rewriting plus server-side validation (method prompt_and_validate), not constrained decoding."
+}

@@ -1,0 +1,241 @@
+"""Strata (https://github.com/Niko1221/Strata) as a harness-managed local runtime.
+
+Strata serves through its own launcher (``strata launch``), which starts a host process (the OpenAI-compatible
+server) and an engine process, then returns. The harness therefore:
+
+* verifies the pinned launcher version, the terminal commit and every file of the pinned engine component;
+* starts one launch under a fixed preset name, loopback only, one slot, no drafter, no tuning;
+* waits for ``/health``, records ``/v1/status`` and the run config Strata derived (expert placement);
+* never sends ``response_format``: Strata's structured output rewrites the prompt and returns re-serialised JSON
+  (``prompt_and_validate``), which would hide the model's raw text. A run that wants the schema in the prompt says
+  so in its run config, and the runner adds it to the messages itself (see ``omai.runner``);
+* stops the launch and copies its logs into the run directory.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import psutil
+
+from ..fetch import sha256
+from .llamacpp import TreeRssSampler, chat_body, free_port, post_chat
+
+
+def strata_root(rcfg: dict) -> Path:
+    """The Strata install folder (``%LOCALAPPDATA%\\Strata`` on Windows); override with ``OMAI_STRATA_DIR``."""
+    override = os.environ.get(rcfg.get("env_override", "OMAI_STRATA_DIR"))
+    if override:
+        return Path(override).expanduser()
+    return Path(os.path.expandvars(rcfg["install_dir_default"])).expanduser()
+
+
+def _tree_files(root: Path) -> dict[str, str]:
+    return {p.relative_to(root).as_posix(): sha256(p) for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def verify_strata_runtime(rcfg: dict) -> dict:
+    """Check the launcher version and commit and re-hash every file of the pinned engine component."""
+    root = strata_root(rcfg)
+    terminal = root / rcfg["terminal"]["dir"]
+    for name, expected in (("VERSION", rcfg["terminal"]["build"]), ("COMMIT", rcfg["terminal"]["commit"])):
+        path = terminal / name
+        got = path.read_text(encoding="utf-8").strip() if path.exists() else None
+        if got != expected:
+            raise SystemExit(f"Strata terminal {name} is {got!r}, the runtime config pins {expected!r}")
+    engine = root / rcfg["engine_component"]["dir"]
+    if not engine.is_dir():
+        raise SystemExit(f"Strata engine component missing: {engine}")
+    files = _tree_files(engine)
+    expected_files = rcfg["engine_component"]["files"]
+    bad = sorted(set(files) ^ set(expected_files)) + sorted(
+        rel for rel in set(files) & set(expected_files) if files[rel] != expected_files[rel])
+    if bad:
+        raise SystemExit(f"Strata engine files differ from the runtime config: {bad[:5]}")
+    return {"n_engine_files_verified": len(files), "terminal_build": rcfg["terminal"]["build"],
+            "terminal_commit": rcfg["terminal"]["commit"]}
+
+
+@dataclass
+class StrataConfig:
+    root: Path
+    terminal_dir: str
+    model: Path
+    family: str
+    preset: str
+    ctx_size: int = 16384
+    kv: str = "fp16"
+    vision: str = "off"                     # "off" for text pipelines, "cpu"/"gpu" for page images
+    settings: list[str] = field(default_factory=list)   # ``--set KEY=VALUE`` entries, declared in the model config
+    load_timeout_s: float = 900.0
+
+    @property
+    def python(self) -> Path:
+        return self.root / self.terminal_dir / "python" / "python.exe"
+
+    @property
+    def script(self) -> Path:
+        return self.root / self.terminal_dir / "strata.py"
+
+    def launch_args(self, port: int) -> list[str]:
+        a = [str(self.python), str(self.script), "launch", "--model-path", str(self.model),
+             "--family", self.family, "--context", str(self.ctx_size), "--kv", self.kv, "--vision", self.vision,
+             "--parallel", "1", "--drafting", "off", "--tune", "skip", "--access", "local", "--port", str(port),
+             "--no-api-key"]
+        for setting in self.settings:
+            a += ["--set", setting]
+        return a + ["--save-preset", self.preset, "--restart", "--no-tui", "--yes"]
+
+    def stop_args(self) -> list[str]:
+        return [str(self.python), str(self.script), "launch", "--stop", "--preset", self.preset, "--no-tui", "--yes"]
+
+
+class StrataServer:
+    """Same interface as ``LlamaServer`` for the runner: context manager, ``alive``, ``rss``, ``chat``."""
+
+    def __init__(self, cfg: StrataConfig, log_path: Path, gpu=None):
+        self.cfg = cfg
+        self.log_path = log_path
+        self.port = free_port()
+        self.gpu = gpu
+        self.rss: TreeRssSampler | None = None
+        self.load_time_s: float | None = None
+        self.t_start: float | None = None
+        self.host_pid: int | None = None
+        self.engine_pid: int | None = None
+        self.derived_run_config: dict | None = None
+        self.status: dict | None = None
+        self.launch_epoch: float = 0.0
+
+    @property
+    def base_url(self) -> str:
+        return f"http://127.0.0.1:{self.port}"
+
+    def _env(self) -> dict:
+        return {**os.environ, "PYTHONUTF8": "1"}
+
+    def _launch_name(self) -> str:
+        return self.cfg.preset.lower()
+
+    def _find_pids(self) -> None:
+        """The newest engine process record (``procs/<pid>.json``) of this launch names its host as parent.
+        Records can outlive their process, so only a record written after this launch started is used."""
+        procs = self.cfg.root / "procs"
+        newest = None
+        for rec in sorted(procs.glob("*.json")) if procs.is_dir() else []:
+            try:
+                data = json.loads(rec.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if data.get("role") != "engine" or data.get("profile") != f"launch-{self._launch_name()}":
+                continue
+            if (data.get("written_at") or 0) < self.launch_epoch:
+                continue
+            if newest is None or data.get("written_at", 0) > newest.get("written_at", 0):
+                newest = data
+        if newest:
+            self.engine_pid = newest.get("pid")
+            self.host_pid = (newest.get("parent") or {}).get("pid")
+
+    def start(self) -> StrataServer:
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self.t_start = time.perf_counter()
+        self.launch_epoch = time.time() - 5
+        try:
+            with self.log_path.open("w", encoding="utf-8", errors="replace") as log:
+                log.write("$ " + " ".join(self.cfg.launch_args(self.port)) + "\n")
+                log.flush()
+                done = subprocess.run(self.cfg.launch_args(self.port), stdout=log, stderr=subprocess.STDOUT,
+                                      cwd=str(self.cfg.script.parent), env=self._env(),
+                                      timeout=self.cfg.load_timeout_s)
+            if done.returncode != 0:
+                raise RuntimeError(f"strata launch exited with code {done.returncode}; see {self.log_path}")
+            deadline = self.t_start + self.cfg.load_timeout_s
+            while time.perf_counter() < deadline:
+                try:
+                    with urllib.request.urlopen(self.base_url + "/health", timeout=2) as r:
+                        if r.status == 200:
+                            self.load_time_s = time.perf_counter() - self.t_start
+                            break
+                except (urllib.error.URLError, ConnectionError, TimeoutError):
+                    pass
+                time.sleep(0.2)
+            else:
+                raise TimeoutError("Strata did not become healthy in time")
+            self._find_pids()
+            pids = [p for p in (self.host_pid, self.engine_pid) if p]
+            try:
+                self.rss = TreeRssSampler(pids).start() if pids else None
+            except psutil.Error:          # a stale or vanished pid: memory is then not measured (recorded as None)
+                self.rss = None
+            run_config = self.cfg.root / "launch" / f"{self._launch_name()}.json"
+            if run_config.exists():
+                self.derived_run_config = json.loads(run_config.read_text(encoding="utf-8"))
+            self.status = self.get_json("/v1/status")
+            return self
+        except BaseException:
+            self.stop()
+            raise
+
+    def get_json(self, path: str) -> dict | None:
+        try:
+            with urllib.request.urlopen(self.base_url + path, timeout=10) as r:
+                return json.loads(r.read())
+        except (urllib.error.URLError, ConnectionError, TimeoutError, ValueError) as exc:
+            return {"unavailable": repr(exc)}
+
+    def alive(self) -> bool:
+        try:
+            with urllib.request.urlopen(self.base_url + "/health", timeout=5) as r:
+                return r.status == 200
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            return False
+
+    def exit_description(self) -> str:
+        return "Strata stopped answering /health"
+
+    def stop(self) -> None:
+        if self.rss:
+            self.rss.stop()
+        try:
+            with self.log_path.open("a", encoding="utf-8", errors="replace") as log:
+                log.write("$ " + " ".join(self.cfg.stop_args()) + "\n")
+                log.flush()
+                subprocess.run(self.cfg.stop_args(), stdout=log, stderr=subprocess.STDOUT,
+                               cwd=str(self.cfg.script.parent), env=self._env(), timeout=120)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        self._copy_logs()
+
+    def _copy_logs(self) -> None:
+        name = self._launch_name()
+        for src, dst in ((self.cfg.root / "launch" / f"{name}.engine.log", "strata-engine.log"),
+                         (self.cfg.root / "runtime" / f"launch-{name}.server.log", "strata-server.log"),
+                         (self.cfg.root / "runtime" / f"launch-{name}.host.log", "strata-host.log")):
+            if src.exists():
+                shutil.copyfile(src, self.log_path.parent / dst)
+
+    def __enter__(self) -> StrataServer:
+        return self.start()
+
+    def __exit__(self, *exc) -> None:
+        self.stop()
+
+    def chat(self, messages: list[dict], *, json_schema: dict | None, max_tokens: int,
+             seed: int = 42, timeout_s: float = 600.0, extra_body: dict | None = None,
+             grammar: str | None = None) -> dict:
+        if grammar is not None:
+            raise ValueError("Strata has no grammar-constrained decoding")
+        if json_schema is not None:
+            raise ValueError("Strata runs never send response_format (its structured output re-serialises the "
+                             "model's text); put the schema in the prompt through the run config instead")
+        body = chat_body(messages, json_schema=None, max_tokens=max_tokens, seed=seed, extra_body=extra_body)
+        return post_chat(self.base_url, body, timeout_s)

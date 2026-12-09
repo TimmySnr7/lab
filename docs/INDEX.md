@@ -14,6 +14,7 @@ Evaluate openly available AI models and local document-processing software for m
 | EXP-001 development checks | Exploratory, not official holdout results | [Dev appendix](../experiments/EXP-001/reports/2026-12-02_exp001-dev-appendix/report.md) |
 | External GritWorks check | Limited external smoke check, not a population-wide validation | [External report](../experiments/EXP-001/reports/2026-12-02_exp001-external-gritworks/report.md) |
 | MedGemma 2 follow-up | Reported separately in root README; verify versioned run and scoring evidence before citing as reproduced | [Follow-up summary](../README.md#medgemma-2-follow-up) |
+| Inkling 2 Mini extension (llama.cpp and Strata) | Planned: configurations and runtime pins only, no results yet | [ADR-0011](decisions/ADR-0011-inkling-runtime-comparison.md), [runbook 6b](../experiments/EXP-001/RUNBOOK.md) |
 | Modular candidate selection | Documented next direction, not an implemented adapter API or completed comparison | [Selection programme](../experiments/EXP-001/README.md#modular-selection-programme-direction-agreed-2026-12-05) |
 | Hybrid D | Planned modular evaluation; not a result of frozen batch 1 | [Experiment overview](../experiments/EXP-001/README.md) |
 | Further research | Indicative and conditional | [Roadmap](ROADMAP.md) |
@@ -54,6 +55,7 @@ Evaluate openly available AI models and local document-processing software for m
 - [ADR-0007: fidelity vs anomaly detection](decisions/ADR-0007-anomaly-subset-fidelity-vs-detection.md)
 - [ADR-0008: external datasets](decisions/ADR-0008-external-datasets.md)
 - [ADR-0009: shared OCR baseline](decisions/ADR-0009-shared-ocr-baseline.md)
+- [ADR-0011: Inkling 2 Mini on llama.cpp and Strata](decisions/ADR-0011-inkling-runtime-comparison.md) (proposed)
 
 ## Reading and maintenance conventions
 

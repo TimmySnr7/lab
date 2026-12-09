@@ -2,6 +2,43 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-09 - Inkling 2 Mini extension set up (llama.cpp and Strata), not yet run
+
+Done
+- Four configurations in `experiments/EXP-001/configs/inkling/` (A and B-textlayer, on llama.cpp and on Strata),
+  one GGUF file (`unsloth/Inkling-2-Mini-GGUF`, `UD-IQ1_S`), own official plan; decisions in ADR-0011.
+- Runner: Strata runtime (`src/omai/runtime/strata.py`), run-config `official_plan` and `structured_output`,
+  model-config `request` (assistant prefill, extra body fields), `gpu_layers: null` to leave placement to
+  `--fit`; `fetch-runtime` accepts a per-asset GitHub release URL. Existing configurations keep their server
+  arguments and request bodies.
+
+Observed
+- No official llama.cpp release loads Inkling 2 Mini GGUF files: b12686 and b13019 stop with
+  `check_tensor_dims: tensor 'blk.24.attn_q.weight' not found`. The configuration uses Unsloth's public prebuild
+  `b13019-mix-d3b4684` with the official b13019 CUDA 13.5 runtime archive.
+- Strata's structured output is prompt rewriting plus server-side validation (`prompt_and_validate`); it returns
+  re-serialised JSON. The Strata configurations add the same directive themselves and keep the raw text.
+- The model card states that minimum reasoning effort does not fully disable reasoning; both runtimes are set to
+  skip the thinking turn, to be checked in the dev smoke (`reasoning_content` empty).
+- While loading the model for a first runtime check, the GPU stopped responding (Windows System log: nvlddmkm
+  event 153, "GPU is lost"); a reboot is needed before the dev smoke.
+
+Update (same day): the first dev smoke on llama.cpp failed at sampler initialisation ("Unexpected empty grammar
+stack after accepting piece")
+- With `response_format`, this build makes the server build an Inkling grammar,
+  `root ::= (<[200001]> thinking)* <[200001]> <[200004]> response-format <[200010]>`; the assistant prefill that
+  turns reasoning off is fed into it and no grammar stack survives. Without the prefill the model still writes a
+  thinking turn.
+- Fix: new run-config mode `structured_output: gbnf_constrained` with a `grammar` field naming
+  `experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf`. All rules except `root` are the grammar
+  llama.cpp generates for the extraction-1 schema (from its server log); `root ::= response-format <[200010]>`.
+  The request sends it in the `grammar` field. A probe showed no reasoning, valid JSON, content starting with one
+  space. The grammar file is freeze-defining; `run.json` records its path and sha256. Details in ADR-0011.
+
+Next
+- Dev smoke on C001-L1 for the four configurations, then commit, tag `exp001-freeze-inkling-1` and run each
+  configuration once on the holdout (RUNBOOK section 6b).
+
 ## 2026-12-01 to 2026-12-03 - Freeze, official runs, results
 
 Done
