@@ -124,35 +124,42 @@ Check in each `responses/*.json`: `reasoning_content` empty, schema-valid output
 the image requests. For the llama.cpp runs, check in `run.json` that `decoding.structured_output` is
 `gbnf_constrained` and that `decoding.grammar_file` and `decoding.grammar_sha256` are present. The grammar file
 (`configs/inkling/extraction-1-inkling-answer.gbnf`, sent in the `grammar` field instead of `response_format`) is a
-freeze-defining file: commit it before the freeze tag. Then commit, tag and run each configuration once on the
-holdout:
+freeze-defining file: commit it before the freeze tag. For the Strata runs, check in `run.json` that
+`decoding.structured_output` is `runtime_json_schema`, `decoding.runtime_output_extraction` is `true`, and
+`decoding.runtime_json_validator` is present.
+
+Then commit, tag and run each llama.cpp configuration once on the holdout:
 ```
 git status                      # must be clean
 git tag -a exp001-freeze-inkling-1 -m "EXP-001 Inkling 2 Mini extension (llama.cpp and Strata)"
 uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-llamacpp.json --split holdout --allow-holdout
 uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-llamacpp.json --split holdout --allow-holdout
+```
+
+The earlier Strata holdout runs under `exp001-freeze-inkling-1` and `exp001-freeze-inkling-2` (prompt-only JSON) are
+superseded ([ADR-0013](../../docs/decisions/ADR-0013-strata-json-mode.md)); the failed page-image attempt under
+`exp001-freeze-inkling-1` is recorded in the notebook. The Strata configurations now run with Strata's JSON mode
+under `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`) and freeze tag
+`exp001-freeze-strata-json-1`. Before the Strata page-image run (`A-inkling2-mini-iq1-s-strata`), close other programs
+first so that as much RAM as possible is free, then commit, tag and run:
+```
+git status                      # must be clean
+git tag -a exp001-freeze-strata-json-1 -m "EXP-001 Strata JSON-mode rerun"
 uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
 uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
 ```
-
-Rerun of the Strata page-image configuration only. The first holdout attempt under `exp001-freeze-inkling-1`
-failed at start because Strata dropped its picture reader (likely a probe timeout at low free RAM); it stays in
-`runs/official` and is reported. Close other programs first so that as much RAM as possible is free, then commit,
-tag and run:
-```
-git status                      # must be clean
-git tag -a exp001-freeze-inkling-2 -m "EXP-001 Inkling extension rerun 1 (Strata page images)"
-uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
-```
-The runner checks that Strata reports the picture reader active and otherwise relaunches it (at most 3 launch
-attempts, 30 s apart). `run.json` (`runtime_properties.launch_attempts`) records every attempt and
+The runner checks that Strata reports the picture reader active on page-image runs and otherwise relaunches it (at
+most 3 launch attempts, 30 s apart). `run.json` (`runtime_properties.launch_attempts`) records every attempt and
 `strata-launch.log` keeps all launch output; if all attempts fail, the run stops before any request.
 
 ## 6c. Qwen4-35B-A3B on Strata ([ADR-0012](../../docs/decisions/ADR-0012-qwen4-strata.md))
-One configuration in `configs/qwen4/` (B-textlayer only: the engine cannot read images), own official plan and own
-freeze tag. The Strata install must match `configs/runtime-strata-0.2.29-q4lite-0.1.77-win-cuda13.json` (terminal
-build, commit and every engine file are checked before each run). The model files are installed by Strata itself,
-once, into its data folder (`Strata-data/models/qwen4-35b-a3b/`); the run checks their sha256:
+One configuration in `configs/qwen4/` (B-textlayer only: the engine cannot read images), run under the shared Strata
+JSON-mode plan (`experiments/EXP-001/configs/official-plan-strata-json-1.json`) and freeze tag
+`exp001-freeze-strata-json-1` (the earlier prompt-only run under `exp001-freeze-qwen4-1` is superseded; see
+[ADR-0013](../../docs/decisions/ADR-0013-strata-json-mode.md)). The Strata install must match
+`configs/runtime-strata-0.2.29-q4lite-0.1.77-win-cuda13.json` (terminal build, commit and every engine file are checked
+before each run). The model files are installed by Strata itself, once, into its data folder
+(`Strata-data/models/qwen4-35b-a3b/`); the run checks their sha256:
 ```
 strata launch --family qwen4-35b-a3b --model Compact --context 16384 --kv fp16 --vision off --parallel 1 --mtp off --drafting off --tune skip --access local --port 8080 --no-api-key --save-preset qwen4-install --no-tui --yes
 strata launch --stop --preset qwen4-install --no-tui --yes
@@ -165,11 +172,13 @@ Dev smoke (one document):
 ```
 uv run omai run --config experiments/EXP-001/configs/qwen4/B-textlayer-qwen4-35b-a3b-compact-strata.json --split dev --docs C001-L1
 ```
-Check in `responses/*.json`: `reasoning_content` empty, schema-valid output. Then commit, tag and run the
-configuration once on the holdout:
+Check in `responses/*.json`: `reasoning_content` empty, schema-valid output, and in `run.json` that
+`decoding.structured_output` is `runtime_json_schema`, `decoding.runtime_output_extraction` is `true`, and
+`decoding.runtime_json_validator` is present. Then commit, tag if `exp001-freeze-strata-json-1` is not already on
+HEAD, and run the configuration once on the holdout:
 ```
 git status                      # must be clean
-git tag -a exp001-freeze-qwen4-1 -m "EXP-001 Qwen4-35B-A3B extension (Strata, text layer)"
+git tag -a exp001-freeze-strata-json-1 -m "EXP-001 Strata JSON-mode rerun"   # once on HEAD across 6b and 6c
 uv run omai run --config experiments/EXP-001/configs/qwen4/B-textlayer-qwen4-35b-a3b-compact-strata.json --split holdout --allow-holdout
 ```
 

@@ -57,8 +57,9 @@ def test_official_plan_lists_the_configuration_and_records_a_relative_path():
     assert plan["batch"] == "qwen4-extension" and len(plan["configurations"]) == 1
     entry = plan["configurations"][0]
     cfg = _load(REPO / entry["config"])
-    assert cfg["id"] == entry["id"] and cfg["official_plan"] == plan_path.relative_to(REPO).as_posix()
-    assert cfg["pipeline"] == "B-textlayer" and cfg["structured_output"] == "schema_in_prompt"
+    assert cfg["id"] == entry["id"]
+    assert cfg["official_plan"] == (CFG / "official-plan-strata-json-1.json").relative_to(REPO).as_posix()
+    assert cfg["pipeline"] == "B-textlayer" and cfg["structured_output"] == "runtime_json_schema"
     assert _official_plan(plan_path, cfg["id"])["path"] == "experiments/EXP-001/configs/qwen4/official-plan.json"
     with pytest.raises(SystemExit, match="not in the official plan"):
         _official_plan(plan_path, "A-gemma4-e2b")

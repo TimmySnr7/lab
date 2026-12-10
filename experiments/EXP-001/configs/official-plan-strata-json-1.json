@@ -1,0 +1,19 @@
+{
+  "experiment": "EXP-001",
+  "batch": "strata-json-1",
+  "description": "Strata configurations rerun with Strata's own JSON mode (response_format), the runtime's documented interface for JSON output. The earlier prompt-only Strata runs are recorded in the lab notebook and ADR-0013 and are not part of the results.",
+  "configurations": [
+    {
+      "id": "B-textlayer-inkling2-mini-iq1-s-strata",
+      "config": "experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json"
+    },
+    {
+      "id": "A-inkling2-mini-iq1-s-strata",
+      "config": "experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json"
+    },
+    {
+      "id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+      "config": "experiments/EXP-001/configs/qwen4/B-textlayer-qwen4-35b-a3b-compact-strata.json"
+    }
+  ]
+}

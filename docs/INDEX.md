@@ -58,6 +58,7 @@ Evaluate openly available AI models and local document-processing software for m
 - [ADR-0009: shared OCR baseline](decisions/ADR-0009-shared-ocr-baseline.md)
 - [ADR-0011: Inkling 2 Mini on llama.cpp and Strata](decisions/ADR-0011-inkling-runtime-comparison.md) (proposed)
 - [ADR-0012: Qwen4-35B-A3B on Strata](decisions/ADR-0012-qwen4-strata.md) (proposed)
+- [ADR-0013: Strata JSON mode](decisions/ADR-0013-strata-json-mode.md) (accepted)
 
 ## Reading and maintenance conventions
 

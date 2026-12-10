@@ -36,7 +36,7 @@ import pypdfium2 as pdfium
 from .envinfo import redact_home, snapshot
 from .fetch import model_path, runtime_dir, server_executable, sha256, verify_runtime
 from .runtime.llamacpp import GpuSampler, LlamaServer, ServerConfig, TreeRssSampler, image_part
-from .runtime.strata import StrataConfig, StrataServer, strata_root, verify_strata_runtime
+from .runtime.strata import StrataConfig, StrataServer, pack_digest, strata_root, verify_strata_runtime
 from .scoring.cli import load_schema, score_run
 from .scoring.provenance import SCORER_VERSION, schema_sha256, scorer_code_sha256
 
@@ -45,7 +45,7 @@ TEXT_PROMPT_SWAP = ("Extract the test results printed on the attached laboratory
                     "Extract the test results printed on the laboratory report whose text is given below.")
 
 
-STRUCTURED_OUTPUT_MODES = {"json_schema_constrained", "gbnf_constrained", "schema_in_prompt"}
+STRUCTURED_OUTPUT_MODES = {"json_schema_constrained", "gbnf_constrained", "schema_in_prompt", "runtime_json_schema"}
 # "gbnf_constrained": decoding is constrained by a versioned GBNF grammar file (run config "grammar") instead of
 # response_format. Used when the runtime's own response_format grammar cannot be combined with the request (Inkling
 # 2 Mini on llama.cpp: its chat grammar expects the thinking turn that the assistant prefill skips).
@@ -53,6 +53,9 @@ CONSTRAINED_MODES = {"json_schema_constrained", "gbnf_constrained"}
 # "schema_in_prompt": the output schema travels in a system message instead of constraining decoding. The wording
 # is the one Strata 0.2.29 uses for its own json_schema mode (serve/structured.py), so a Strata run sees the request
 # Strata would build, while the raw model text is kept (Strata itself would return re-serialised JSON).
+# "runtime_json_schema": Strata's own JSON mode (response_format json_schema). Strata adds the directive itself,
+# generates without constrained decoding, extracts and validates the JSON and returns it re-serialised; the runner
+# adds no directive. Strata only (it is not constrained decoding, so it is not in CONSTRAINED_MODES).
 SCHEMA_DIRECTIVE = ("OUTPUT FORMAT REQUIREMENT: Return exactly one JSON object matching the JSON Schema below. "
                     "No Markdown, headings, code fences, commentary, or text outside the JSON. "
                     "Use every required field, correct types, and only allowed fields. "
@@ -771,7 +774,10 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         raise SystemExit(f"unsupported structured_output: {structured!r} (one of {sorted(STRUCTURED_OUTPUT_MODES)})")
     if engine == "strata" and structured in CONSTRAINED_MODES:
         raise SystemExit("Strata cannot constrain decoding to a JSON schema; use structured_output "
-                         "'schema_in_prompt' and declare it")
+                         "'schema_in_prompt' or 'runtime_json_schema' and declare it")
+    if engine != "strata" and structured == "runtime_json_schema":
+        raise SystemExit("runtime_json_schema is Strata's JSON mode; on llama.cpp use json_schema_constrained "
+                         "or gbnf_constrained")
     if (structured == "gbnf_constrained") != bool(cfg.get("grammar")):
         raise SystemExit("a run config names a grammar file if and only if structured_output is 'gbnf_constrained'")
     grammar_path = Path(cfg["grammar"]) if cfg.get("grammar") else None
@@ -814,6 +820,9 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
     else:
         root = strata_root(rcfg)
         runtime_check = verify_strata_runtime(rcfg)   # raises if the launcher or any engine file differs
+        if not (mcfg.get("strata") or {}).get("pack"):
+            raise SystemExit("the Strata model config must name its pack (strata.pack)")
+        strata_pack = pack_digest(root, mcfg["strata"]["pack"])
         exe = None
         runtime_dirs = [root / rcfg["terminal"]["dir"], root / rcfg["engine_component"]["dir"]]
 
@@ -846,6 +855,15 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                             extra_launch_args=list(st.get("launch_args", [])))
         server_args = scfg.launch_args(0)[2:]
         version_cmd, version_cwd = [str(scfg.python), str(scfg.script), "--version"], scfg.script.parent
+    json_validator = None
+    if engine == "strata" and structured == "runtime_json_schema":
+        try:
+            probe = subprocess.run([str(scfg.python), "-c", "import jsonschema"], capture_output=True, timeout=60,
+                                   cwd=str(scfg.script.parent), env={**os.environ, "PYTHONUTF8": "1"})
+            json_validator = "jsonschema" if probe.returncode == 0 else "object_only"
+        except (OSError, subprocess.TimeoutExpired):
+            json_validator = "unknown"
+
     dec = cfg["decoding"]
     try:
         out = subprocess.run(version_cmd, capture_output=True, text=True, timeout=60, cwd=str(version_cwd),
@@ -867,6 +885,8 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         "decoding": {"temperature": 0, "top_k": 1, **dec,
                      "json_schema_constrained": structured in CONSTRAINED_MODES,
                      "structured_output": structured,
+                     "runtime_output_extraction": structured == "runtime_json_schema",
+                     "runtime_json_validator": json_validator,
                      "grammar_file": grammar_path.as_posix() if grammar_path else None,
                      "grammar_sha256": sha256(grammar_path) if grammar_path else None,
                      "schema_directive_sha256": (hashlib.sha256(directive.encode("utf-8")).hexdigest()
@@ -874,6 +894,17 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                      "assistant_prefill": prefill, "request_extra_body": extra_body},
         "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(REPO),
     }
+    if engine == "strata":
+        if isinstance(meta["runtime_check"], dict):
+            meta["runtime_check"]["strata_pack"] = strata_pack
+        else:
+            meta["strata_pack"] = strata_pack
+        shared = scfg.root / "launch" / f"{scfg.preset.lower()}.shared-settings.json"
+        try:
+            shared_settings = json.loads(shared.read_text(encoding="utf-8")) if shared.exists() else None
+        except (OSError, ValueError) as e:
+            shared_settings = {"unreadable": repr(e)}
+        meta["runtime_properties"] = {"shared_settings": shared_settings}
     if cfg["pipeline"] == "B-OCR":
         from .ocr import LINES_VERSION
 
@@ -923,7 +954,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
     def request(srv, content):
         nonlocal n_req
         res = srv.chat(build_messages(content, directive, prefill),
-                       json_schema=schema if structured == "json_schema_constrained" else None,
+                       json_schema=schema if structured in ("json_schema_constrained", "runtime_json_schema") else None,
                        max_tokens=dec["max_tokens"], seed=dec["seed"], timeout_s=dec.get("timeout_s", 900),
                        extra_body=extra_body, grammar=grammar)
         res["vram_peak_mib"] = gpu.peak_between(res["t0"], res["t1"])
@@ -952,7 +983,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
             if engine == "strata":
                 measurements["strata_time_to_validated_ready_s"] = srv.time_to_ready_s
                 derived = srv.derived_run_config or {}
-                meta["runtime_properties"] = {
+                meta["runtime_properties"] = (meta.get("runtime_properties") or {}) | {
                     "status": srv.status, "engine_args": derived.get("args"),
                     "engine_env": derived.get("env"), "model_name": derived.get("model_name"),
                     "arch": derived.get("arch"), "engine_pid_found": srv.engine_pid is not None,

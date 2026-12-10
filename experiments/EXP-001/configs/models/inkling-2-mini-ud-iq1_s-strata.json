@@ -6,6 +6,7 @@
   "weights": {"file": "Inkling-2-Mini-UD-IQ1_S.gguf", "sha256": "c09c028b050c108624682baeb28ac6e0cdb936af021ac637c8c3609f923ea4b8", "bytes": 7764291776},
   "quantization": "UD-IQ1_S (weights, the same file as the llama.cpp configuration); Strata's BF16 picture reader",
   "strata": {
+    "pack": "inkling-2-mini-ud-iq1_s",
     "family": "inkling-2-mini",
     "ctx_size": 16384,
     "kv": "fp16",

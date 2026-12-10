@@ -8,6 +8,7 @@
               "sha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829", "bytes": 11489329152},
   "quantization": "Compact (Strata's own .strata quantization of Qwen/Qwen4-35B-A3B), with the PLE n-gram table as a GGUF file",
   "strata": {
+    "pack": "qwen4-35b-a3b-compact",
     "family": "qwen4-35b-a3b",
     "model_name": "Compact",
     "ctx_size": 16384,

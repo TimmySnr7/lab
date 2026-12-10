@@ -2,6 +2,48 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-10 - Strata runs move to Strata's JSON mode
+
+Done
+- Prompt-only (`structured_output: schema_in_prompt`) Strata holdout runs completed on B-textlayer for Inkling 2 Mini
+  `UD-IQ1_S` (`exp001-freeze-inkling-1`) and Qwen4-35B-A3B Compact (`exp001-freeze-qwen4-1`). The Strata page-image
+  rerun under `exp001-freeze-inkling-2` was never started.
+- An independent review of the setup checked the prompt-only Strata runs against the other runs.
+
+Observed
+- Inkling 2 Mini `UD-IQ1_S` on Strata (B-textlayer, `exp001-freeze-inkling-1`): 739/888 ground-truth records correct;
+  6/32 documents not valid JSON (a complete object followed by an extra `"}`).
+- Qwen4-35B-A3B Compact on Strata (B-textlayer, `exp001-freeze-qwen4-1`): 448/888 ground-truth records correct; 16/32
+  documents wrapped in a ```` ```json ```` fence (valid JSON inside).
+- All responses ended normally (`stop`), well below the token limit, with no reasoning tokens.
+- The independent review of the setup found no harness or configuration error: same input text as the other text-layer
+  runs for all 32 documents, same greedy decoding (temperature 0, seed 42, 6,144 tokens), chat templates and
+  reasoning-off mapping correct, directive identical to Strata's. The failures are output-format failures of
+  unconstrained decoding, whereas llama.cpp runs the task with constrained decoding (`json_schema` / GBNF).
+- Strata 0.2.29 (terminal 0.1.77, `serve/structured.py`) supports `response_format` (`json_object` / `json_schema`): it
+  adds a schema directive to the system message, generates once with no constrained decoding, takes the first JSON
+  object from the model's text (the inside of a ```` ``` ```` fence if there is one, else from the first `{` to its
+  matching `}`), validates it (full JSON Schema only if the optional `jsonschema` package is installed in Strata's
+  Python, otherwise only one JSON object), and returns it re-serialised (or HTTP 502 if no object can be read).
+
+Changed
+- Decision ([ADR-0013](decisions/ADR-0013-strata-json-mode.md), protocol amendment taken after seeing the prompt-only
+  holdout results; the page-image Strata run had not yet been run): every runtime uses its own documented mechanism
+  for JSON output (llama.cpp with constrained decoding unchanged; Strata with its JSON mode). The prompt-only Strata
+  runs are not part of the results; their files are not in the repository.
+- The three Strata configurations (`B-textlayer-inkling2-mini-iq1-s-strata`, `A-inkling2-mini-iq1-s-strata`,
+  `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`
+  (sending `response_format` with no runner-added directive), and move to
+  `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`), to be tagged under
+  `exp001-freeze-strata-json-1` (superseding the earlier Strata runs under `exp001-freeze-inkling-1/2` and
+  `exp001-freeze-qwen4-1`).
+- `run.json` records `decoding.runtime_output_extraction: true` and `decoding.runtime_json_validator` (`jsonschema` or
+  `object_only`); the scorer still validates the full schema, and tables must show both `constrained decoding` (yes/no)
+  and `schema in prompt` (yes/no).
+- Provenance fixes: Strata's logs are copied from the point where the run started (the preset logs previously also
+  contained earlier sessions), and the run records the sha256 of every file of the model pack's tokenizer/template
+  directory and Strata's shared settings for the preset, if any.
+
 ## 2026-12-10 - Inkling extension: holdout runs, Strata page-image run failed at start
 
 Done

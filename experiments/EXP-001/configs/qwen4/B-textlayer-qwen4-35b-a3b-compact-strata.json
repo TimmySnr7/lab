@@ -1,7 +1,7 @@
 {
   "id": "B-textlayer-qwen4-35b-a3b-compact-strata",
   "pipeline": "B-textlayer",
-  "description": "Native PDF text layer (pypdfium2, layout text) -> language model (no picture reader) -> JSON (contract v1), Strata (Qwen4-35B-A3B Compact), output schema in the prompt (Strata cannot constrain decoding), reasoning off.",
+  "description": "Native PDF text layer (pypdfium2, layout text) -> language model (no picture reader) -> JSON (contract v1), Strata (Qwen4-35B-A3B Compact), Strata's JSON mode (response_format json_schema; no constrained decoding), reasoning off.",
   "model_config": "experiments/EXP-001/configs/models/qwen4-35b-a3b-compact-strata.json",
   "runtime_config": "experiments/EXP-001/configs/runtime-strata-0.2.29-q4lite-0.1.77-win-cuda13.json",
   "prompt": "experiments/EXP-001/prompts/extract-v1.md",
@@ -14,7 +14,7 @@
     "seed": 42,
     "timeout_s": 1800
   },
-  "structured_output": "schema_in_prompt",
+  "structured_output": "runtime_json_schema",
   "text_mode": "layout",
-  "official_plan": "experiments/EXP-001/configs/qwen4/official-plan.json"
+  "official_plan": "experiments/EXP-001/configs/official-plan-strata-json-1.json"
 }

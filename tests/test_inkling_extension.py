@@ -102,10 +102,10 @@ def test_strata_launch_is_local_single_slot_and_declared():
     assert cfg.stop_args()[-5:] == ["--stop", "--preset", "omai-x", "--no-tui", "--yes"]
 
 
-def test_strata_server_never_sends_a_response_format(tmp_path):
+def test_strata_server_refuses_a_grammar(tmp_path):
     cfg = StrataConfig(root=tmp_path, terminal_dir="t", model=Path("m"), family="f", preset="p")
-    with pytest.raises(ValueError, match="never send response_format"):
-        StrataServer(cfg, tmp_path / "log").chat([], json_schema={"type": "object"}, max_tokens=1)
+    with pytest.raises(ValueError, match="grammar"):
+        StrataServer(cfg, tmp_path / "log").chat([], json_schema=None, max_tokens=1, grammar="root ::= \"x\"")
 
 
 def test_extension_plan_lists_its_configurations_and_records_a_relative_path():
@@ -117,6 +117,8 @@ def test_extension_plan_lists_its_configurations_and_records_a_relative_path():
         cfg = _load(REPO / entry["config"])
         rerun = cfg["id"] == "A-inkling2-mini-iq1-s-strata"      # re-planned after the first attempt failed at start
         expected = (INK / ("official-plan-rerun-1.json" if rerun else "official-plan.json")).relative_to(REPO)
+        if "strata" in cfg["id"]:         # the Strata configurations were re-planned for Strata's JSON mode
+            expected = (CFG / "official-plan-strata-json-1.json").relative_to(REPO)
         assert cfg["id"] == entry["id"] and cfg["official_plan"] == expected.as_posix()
     recorded = _official_plan(plan_path, ids[0])
     assert recorded["path"] == "experiments/EXP-001/configs/inkling/official-plan.json"
@@ -130,7 +132,7 @@ def test_rerun_plan_lists_only_the_strata_page_image_configuration():
     assert plan["batch"] == "inkling-extension-rerun-1"
     assert [c["id"] for c in plan["configurations"]] == ["A-inkling2-mini-iq1-s-strata"]
     cfg = _load(REPO / plan["configurations"][0]["config"])
-    assert cfg["official_plan"] == plan_path.relative_to(REPO).as_posix()
+    assert cfg["official_plan"].endswith("official-plan-strata-json-1.json")     # re-planned for Strata's JSON mode
     assert _official_plan(plan_path, cfg["id"])["path"].endswith("official-plan-rerun-1.json")
 
 
@@ -265,7 +267,7 @@ def test_engines_share_weights_prompt_decoding_and_schema():
     assert {c["structured_output"] for c in configs if "llamacpp" in c["id"]} == {"gbnf_constrained"}
     assert {c.get("grammar") for c in configs if "llamacpp" in c["id"]} == {
         "experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf"}
-    assert {c["structured_output"] for c in configs if "strata" in c["id"]} == {"schema_in_prompt"}
+    assert {c["structured_output"] for c in configs if "strata" in c["id"]} == {"runtime_json_schema"}
     def image_cap(model: dict) -> str:
         args = model["server"]["extra_args"]
         return args[args.index("--image-max-tokens") + 1]
@@ -324,6 +326,7 @@ def test_strata_start_failure_ends_the_run_with_the_attempts_recorded(tmp_path, 
                                                 reader: mcfg["strata"]["vision_reader"]["sha256"]}.get(p)
                         or original_sha(p))
     monkeypatch.setattr(r, "verify_strata_runtime", lambda _rcfg: {"verified": True})
+    monkeypatch.setattr(r, "pack_digest", lambda _root, pack: {"pack": pack, "tokenizer_files": {}})
     attempts = [{"attempt": i, "vision_enabled": False, "load_time_s": 1.0} for i in (1, 2, 3)]
     chats = []
 

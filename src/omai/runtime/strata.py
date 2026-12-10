@@ -6,13 +6,16 @@ server) and an engine process, then returns. The harness therefore:
 * verifies the pinned launcher version, the terminal commit and every file of the pinned engine component;
 * starts one launch under a fixed preset name, loopback only, one slot, no drafter, no tuning;
 * waits for ``/health``, records ``/v1/status`` and the run config Strata derived (expert placement);
-* never sends ``response_format``: Strata's structured output rewrites the prompt and returns re-serialised JSON
-  (``prompt_and_validate``), which would hide the model's raw text. A run that wants the schema in the prompt says
-  so in its run config, and the runner adds it to the messages itself (see ``omai.runner``);
+* uses Strata's JSON mode (``response_format`` json_schema) when the run config asks for ``runtime_json_schema``:
+  Strata adds the schema directive to the prompt, generates without constrained decoding, extracts the first JSON
+  object from the model's text, validates it and returns it re-serialised (HTTP 502 if it cannot). The model's own
+  text is therefore not returned, and the runner records that. ``schema_in_prompt`` remains available: the runner
+  then adds the directive itself and sends no ``response_format`` (see ``omai.runner``);
 * for page images, requires ``/v1/status`` to report the picture reader active: Strata drops ``--vision`` silently
   when its probe of the engine times out (low free RAM), so a start without the reader is stopped and repeated
   (``launch_attempts`` in total) before any request is sent;
-* stops the launch and copies its logs into the run directory.
+* stops the launch and copies its logs into the run directory (only what this run wrote, not earlier sessions of
+  the same preset).
 """
 
 from __future__ import annotations
@@ -43,6 +46,14 @@ def strata_root(rcfg: dict) -> Path:
 
 def _tree_files(root: Path) -> dict[str, str]:
     return {p.relative_to(root).as_posix(): sha256(p) for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def pack_digest(root: Path, pack: str) -> dict:
+    """The sha256 of every file of a model pack's tokenizer folder (tokenizer and chat template Strata loads)."""
+    tok = root / "Strata-data" / "packs" / pack / "tokenizer"
+    if not tok.is_dir():
+        raise SystemExit(f"Strata pack tokenizer folder missing: {tok}")
+    return {"pack": pack, "tokenizer_files": _tree_files(tok)}
 
 
 def verify_strata_runtime(rcfg: dict) -> dict:
@@ -124,6 +135,7 @@ class StrataServer:
         self.launch_epoch: float = 0.0
         self.launch_attempts: list[dict] = []
         self.time_to_ready_s: float | None = None     # first attempt start to the accepted attempt, with retries
+        self._log_offsets: dict[Path, int] = {}       # size of each preset log before this run's first launch
 
     @property
     def base_url(self) -> str:
@@ -134,6 +146,12 @@ class StrataServer:
 
     def _launch_name(self) -> str:
         return self.cfg.preset.lower()
+
+    def _log_sources(self) -> list[tuple[Path, str]]:
+        name = self._launch_name()
+        return [(self.cfg.root / "launch" / f"{name}.engine.log", "strata-engine.log"),
+                (self.cfg.root / "runtime" / f"launch-{name}.server.log", "strata-server.log"),
+                (self.cfg.root / "runtime" / f"launch-{name}.host.log", "strata-host.log")]
 
     def _find_pids(self) -> None:
         """The newest engine process record (``procs/<pid>.json``) of this launch names its host as parent.
@@ -181,6 +199,7 @@ class StrataServer:
         need_vision = self.cfg.vision != "off"
         total = max(1, self.cfg.launch_attempts) if need_vision else 1
         self.launch_attempts = []
+        self._log_offsets = {src: (src.stat().st_size if src.exists() else 0) for src, _ in self._log_sources()}
         first_start = time.perf_counter()
         for attempt in range(1, total + 1):
             try:
@@ -300,12 +319,16 @@ class StrataServer:
         self._copy_logs()
 
     def _copy_logs(self) -> None:
-        name = self._launch_name()
-        for src, dst in ((self.cfg.root / "launch" / f"{name}.engine.log", "strata-engine.log"),
-                         (self.cfg.root / "runtime" / f"launch-{name}.server.log", "strata-server.log"),
-                         (self.cfg.root / "runtime" / f"launch-{name}.host.log", "strata-host.log")):
-            if src.exists():
-                shutil.copyfile(src, self.log_path.parent / dst)
+        """Copy the bytes each preset log gained since ``start()``; a log now smaller than before is copied whole."""
+        for src, dst in self._log_sources():
+            if not src.exists():
+                continue
+            offset = self._log_offsets.get(src, 0)
+            if src.stat().st_size < offset:
+                offset = 0
+            with src.open("rb") as fin, (self.log_path.parent / dst).open("wb") as fout:
+                fin.seek(offset)
+                shutil.copyfileobj(fin, fout)
 
     def __enter__(self) -> StrataServer:
         return self.start()
@@ -318,8 +341,5 @@ class StrataServer:
              grammar: str | None = None) -> dict:
         if grammar is not None:
             raise ValueError("Strata has no grammar-constrained decoding")
-        if json_schema is not None:
-            raise ValueError("Strata runs never send response_format (its structured output re-serialises the "
-                             "model's text); put the schema in the prompt through the run config instead")
-        body = chat_body(messages, json_schema=None, max_tokens=max_tokens, seed=seed, extra_body=extra_body)
+        body = chat_body(messages, json_schema=json_schema, max_tokens=max_tokens, seed=seed, extra_body=extra_body)
         return post_chat(self.base_url, body, timeout_s)

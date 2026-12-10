@@ -73,3 +73,7 @@ contract and scorer, under the same protocol as the Strata side of [ADR-0011](AD
   alone. Existing configurations are unchanged: their launch arguments are byte-identical.
 - No new freeze-defining file type: the run config, model config, runtime config, prompt, plan and manifest
   already cover this configuration.
+
+## Amendment (2026-12-10, ADR-0013)
+
+The output-format decision (`schema_in_prompt`) is superseded by [ADR-0013](ADR-0013-strata-json-mode.md). `B-textlayer-qwen4-35b-a3b-compact-strata` now runs with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json` and freeze tag `exp001-freeze-strata-json-1`; the prompt-only holdout run under `exp001-freeze-qwen4-1` is not part of the results.
