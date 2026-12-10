@@ -120,6 +120,7 @@ class StrataServer:
         self.status: dict | None = None
         self.launch_epoch: float = 0.0
         self.launch_attempts: list[dict] = []
+        self.time_to_ready_s: float | None = None     # first attempt start to the accepted attempt, with retries
 
     @property
     def base_url(self) -> str:
@@ -157,6 +158,10 @@ class StrataServer:
         vision = status.get("vision") if isinstance(status, dict) else None
         return isinstance(vision, dict) and vision.get("enabled") is True
 
+    @staticmethod
+    def model_loaded(status: object) -> bool:
+        return isinstance(status, dict) and status.get("loaded") is True
+
     def _vision_note(self) -> str | None:
         """The text of Strata's "without the image reader" line in the copied server logs, if there is one."""
         for name in ("strata-server.log", "strata-host.log", "strata-engine.log"):
@@ -173,25 +178,45 @@ class StrataServer:
         need_vision = self.cfg.vision != "off"
         total = max(1, self.cfg.launch_attempts) if need_vision else 1
         self.launch_attempts = []
+        first_start = time.perf_counter()
         for attempt in range(1, total + 1):
-            self._launch_once(append=attempt > 1)
-            active = self.vision_enabled(self.status)
-            record = {"attempt": attempt, "vision_enabled": active, "load_time_s": self.load_time_s}
-            self.launch_attempts.append(record)
-            if active or not need_vision:
-                return self
+            try:
+                self._launch_once(append=attempt > 1)
+            except BaseException as exc:      # a failed start is recorded and not retried
+                self.launch_attempts.append({"attempt": attempt, "vision_enabled": False, "loaded": None,
+                                             "load_time_s": None, "error": repr(exc)})
+                raise
             vision = self.status.get("vision") if isinstance(self.status, dict) else None
+            loaded = self.model_loaded(self.status)
+            active = self.vision_enabled(self.status)
+            record = {"attempt": attempt, "vision_enabled": active, "loaded": loaded,
+                      "load_time_s": self.load_time_s}
+            self.launch_attempts.append(record)
+            if not need_vision or (active and loaded):
+                self.time_to_ready_s = time.perf_counter() - first_start
+                return self
             record["status_vision"] = vision
             self.stop()
             record["server_log_line"] = self._vision_note()
             with self.log_path.open("a", encoding="utf-8", errors="replace") as log:
-                log.write(f"[omai] attempt {attempt} of {total}: Strata reports the picture reader inactive "
-                          f"(vision status: {vision!r})\n")
-            self._reset_attempt()
+                log.write(f"[omai] attempt {attempt} of {total}: Strata reports the picture reader inactive or the "
+                          f"model not loaded (loaded: {loaded}, vision status: {vision!r})\n")
             if attempt < total:
+                if not self._wait_until_gone():
+                    raise RuntimeError("previous Strata start did not stop; not relaunching")
                 time.sleep(self.cfg.retry_wait_s)
+            self._reset_attempt()
         raise RuntimeError(f"Strata started without the picture reader in {total} attempts; "
                            "see strata-launch.log")
+
+    def _wait_until_gone(self, polls: int = 60) -> bool:
+        """After ``stop()``: /health no longer answers and the recorded host and engine pids no longer exist."""
+        for _ in range(polls):
+            pids = [p for p in (self.host_pid, self.engine_pid) if p]
+            if not self.alive() and not any(psutil.pid_exists(p) for p in pids):
+                return True
+            time.sleep(1.0)
+        return False
 
     def _reset_attempt(self) -> None:
         self.rss = None
@@ -201,6 +226,7 @@ class StrataServer:
         self.engine_pid = None
         self.derived_run_config = None
         self.status = None
+        self.time_to_ready_s = None
 
     def _launch_once(self, append: bool) -> None:
         self.t_start = time.perf_counter()

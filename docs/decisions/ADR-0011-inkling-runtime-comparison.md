@@ -121,3 +121,9 @@ Decisions:
 - The Strata page-image configuration is rerun under its own plan
   (`configs/inkling/official-plan-rerun-1.json`, batch `inkling-extension-rerun-1`) and a new freeze tag,
   `exp001-freeze-inkling-2`. The failed first attempt stays in `runs/official` and is reported.
+- The start gate also requires `loaded` in `/v1/status`. The runner waits for the previous start to be gone
+  before relaunching, records failed starts as attempts, and records the time to validated readiness
+  (`strata_time_to_validated_ready_s`, including failed attempts and waits) next to the accepted attempt's
+  `load_time_s`.
+- Limitation, not changed: the official plan matches configurations by id; the run config path and any
+  runtime-config override are recorded in `run.json`.

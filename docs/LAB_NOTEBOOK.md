@@ -25,6 +25,13 @@ Changed
   page images. Otherwise it stops Strata, waits 30 s and launches again, at most 3 launch attempts
   (`launch_attempts` in the Strata config), and raises before any request if the reader is still inactive.
   `run.json` records every attempt (`runtime_properties.launch_attempts`); `strata-launch.log` keeps all of them.
+- The start gate also requires `loaded` in `/v1/status`; before a relaunch the runner waits for the previous start
+  to be gone (no `/health` answer, host and engine pids gone) and refuses to relaunch otherwise. Failed starts
+  are recorded as attempts too, and `strata_time_to_validated_ready_s` (with failed attempts and waits) is
+  recorded next to `load_time_s` (accepted attempt only). A pipeline A run whose model config sets Strata vision
+  off stops before anything starts.
+- Limitation, not changed: the official plan matches configurations by id; the run config path and any
+  runtime-config override are recorded in `run.json`.
 - Rerun plan `experiments/EXP-001/configs/inkling/official-plan-rerun-1.json` (batch
   `inkling-extension-rerun-1`) for the Strata page-image configuration only; new freeze tag
   `exp001-freeze-inkling-2` for that configuration. The failed run stays in `runs/official` and is reported.

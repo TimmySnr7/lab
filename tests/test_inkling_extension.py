@@ -134,15 +134,19 @@ def test_rerun_plan_lists_only_the_strata_page_image_configuration():
     assert _official_plan(plan_path, cfg["id"])["path"].endswith("official-plan-rerun-1.json")
 
 
-def _fake_strata(monkeypatch, tmp_path, vision, enabled_by_attempt):
+def _fake_strata(monkeypatch, tmp_path, vision, enabled_by_attempt, loaded_by_attempt=(True,), launch_rc=0,
+                 lingers=False):
     """A StrataServer whose subprocess, HTTP and sleep calls are replaced; returns it with the call records."""
     import omai.runtime.strata as st
 
     calls = {"launch": 0, "stop": 0, "sleeps": [], "requests": []}
+    state = {"running": False}
 
     def run_proc(args, **_kw):
-        calls["launch" if "--stop" not in args else "stop"] += 1
-        return types.SimpleNamespace(returncode=0)
+        stopping = "--stop" in args
+        calls["stop" if stopping else "launch"] += 1
+        state["running"] = (not stopping and launch_rc == 0) or (stopping and lingers)
+        return types.SimpleNamespace(returncode=0 if stopping else launch_rc)
 
     class Reply:
         status = 200
@@ -161,14 +165,19 @@ def _fake_strata(monkeypatch, tmp_path, vision, enabled_by_attempt):
 
     def urlopen(url, timeout=None):
         calls["requests"].append(url)
+        if url.endswith("/health") and not state["running"]:
+            raise st.urllib.error.URLError("down")
         if url.endswith("/v1/status"):
-            n = min(calls["launch"], len(enabled_by_attempt)) - 1
-            return Reply(json.dumps({"vision": {"enabled": enabled_by_attempt[n]}}).encode())
+            n = calls["launch"] - 1
+            status = {"loaded": loaded_by_attempt[min(n, len(loaded_by_attempt) - 1)],
+                      "vision": {"enabled": enabled_by_attempt[min(n, len(enabled_by_attempt) - 1)]}}
+            return Reply(json.dumps(status).encode())
         return Reply()
 
     monkeypatch.setattr(st.subprocess, "run", run_proc)
     monkeypatch.setattr(st.urllib.request, "urlopen", urlopen)
     monkeypatch.setattr(st.time, "sleep", lambda s: calls["sleeps"].append(s))
+    monkeypatch.setattr(st.psutil, "pid_exists", lambda _pid: lingers)
     cfg = StrataConfig(root=tmp_path, terminal_dir="t", model=Path("m"), family="f", preset="p", vision=vision)
     return StrataServer(cfg, tmp_path / "run" / "strata-launch.log"), calls
 
@@ -180,8 +189,52 @@ def test_strata_start_retries_until_the_picture_reader_is_active(tmp_path, monke
     assert [a["vision_enabled"] for a in srv.launch_attempts] == [False, True]
     assert [a["attempt"] for a in srv.launch_attempts] == [1, 2]
     assert srv.load_time_s is not None and srv.launch_attempts[1]["load_time_s"] == srv.load_time_s
+    assert all(a["loaded"] is True for a in srv.launch_attempts)
+    assert srv.time_to_ready_s is not None and srv.time_to_ready_s >= srv.load_time_s
     log = (tmp_path / "run" / "strata-launch.log").read_text(encoding="utf-8")
     assert log.count("$ ") == 3 and "picture reader inactive" in log     # both launches and the stop are kept
+
+
+def test_strata_start_retries_when_the_model_is_not_loaded(tmp_path, monkeypatch):
+    srv, calls = _fake_strata(monkeypatch, tmp_path, "cpu", [True], loaded_by_attempt=[False, True])
+    srv.start()
+    assert calls["launch"] == 2
+    assert [(a["vision_enabled"], a["loaded"]) for a in srv.launch_attempts] == [(True, False), (True, True)]
+
+
+def test_strata_start_records_a_failed_start_and_does_not_retry(tmp_path, monkeypatch):
+    srv, calls = _fake_strata(monkeypatch, tmp_path, "cpu", [True], launch_rc=3)
+    with pytest.raises(RuntimeError, match="exited with code 3"):
+        srv.start()
+    assert calls["launch"] == 1 and calls["sleeps"] == []
+    [attempt] = srv.launch_attempts
+    assert attempt["attempt"] == 1 and attempt["vision_enabled"] is False and attempt["loaded"] is None
+    assert attempt["load_time_s"] is None and "exited with code 3" in attempt["error"]
+
+
+def test_strata_start_does_not_relaunch_while_the_previous_server_is_alive(tmp_path, monkeypatch):
+    srv, calls = _fake_strata(monkeypatch, tmp_path, "cpu", [False], lingers=True)
+    with pytest.raises(RuntimeError, match="previous Strata start did not stop; not relaunching"):
+        srv.start()
+    assert calls["launch"] == 1 and calls["stop"] == 1
+    assert 30.0 not in calls["sleeps"]
+
+
+def test_strata_page_image_run_needs_the_picture_reader_in_the_model_config(tmp_path, monkeypatch):
+    import omai.runner as r
+
+    cfg_path = INK / "A-inkling2-mini-iq1-s-strata.json"
+    mcfg = _load(REPO / _load(cfg_path)["model_config"])
+    mcfg["strata"]["vision"] = "off"
+    model_path = tmp_path / "model.json"
+    model_path.write_text(json.dumps(mcfg), encoding="utf-8")
+    cfg = _load(cfg_path) | {"model_config": str(model_path)}
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setattr(r, "model_path", lambda *_a: pytest.fail("checked the model before the vision setting"))
+    doc_id = next(d["doc_id"] for d in _load(DATASET / "manifest.json")["documents"] if d["split"] == "dev")
+    with pytest.raises(SystemExit, match="needs Strata's picture reader"):
+        run(path, DATASET, "dev", tmp_path / "runs", [doc_id], ["png"], False, 1)
 
 
 def test_strata_start_without_the_picture_reader_fails_before_any_request(tmp_path, monkeypatch):

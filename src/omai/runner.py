@@ -782,6 +782,10 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         raise SystemExit("model config request.assistant_prefill must be a string")
     extra_body = request_cfg.get("extra_body") or None
 
+    if engine == "strata" and cfg["pipeline"] == "A":
+        strata_cfg = mcfg.get("strata") or {}
+        if strata_cfg.get("vision", "off") == "off" or not strata_cfg.get("vision_reader"):
+            raise SystemExit("pipeline A needs Strata's picture reader; the model config sets vision off")
     weights = model_path(mcfg, "weights")
     mmproj = vision_reader = None
     if cfg["pipeline"] == "A":
@@ -941,6 +945,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
             measurements |= {"load_time_s": srv.load_time_s,
                              "vram_peak_mib_during_load": gpu.peak_between(t_start, time.perf_counter())}
             if engine == "strata":
+                measurements["strata_time_to_validated_ready_s"] = srv.time_to_ready_s
                 derived = srv.derived_run_config or {}
                 meta["runtime_properties"] = {
                     "status": srv.status, "engine_args": derived.get("args"),
