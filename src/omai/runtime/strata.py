@@ -9,6 +9,9 @@ server) and an engine process, then returns. The harness therefore:
 * never sends ``response_format``: Strata's structured output rewrites the prompt and returns re-serialised JSON
   (``prompt_and_validate``), which would hide the model's raw text. A run that wants the schema in the prompt says
   so in its run config, and the runner adds it to the messages itself (see ``omai.runner``);
+* for page images, requires ``/v1/status`` to report the picture reader active: Strata drops ``--vision`` silently
+  when its probe of the engine times out (low free RAM), so a start without the reader is stopped and repeated
+  (``launch_attempts`` in total) before any request is sent;
 * stops the launch and copies its logs into the run directory.
 """
 
@@ -76,6 +79,8 @@ class StrataConfig:
     vision: str = "off"                     # "off" for text pipelines, "cpu"/"gpu" for page images
     settings: list[str] = field(default_factory=list)   # ``--set KEY=VALUE`` entries, declared in the model config
     load_timeout_s: float = 900.0
+    launch_attempts: int = 3                # a start that needs the picture reader is retried up to this many times
+    retry_wait_s: float = 30.0
 
     @property
     def python(self) -> Path:
@@ -114,6 +119,7 @@ class StrataServer:
         self.derived_run_config: dict | None = None
         self.status: dict | None = None
         self.launch_epoch: float = 0.0
+        self.launch_attempts: list[dict] = []
 
     @property
     def base_url(self) -> str:
@@ -145,12 +151,62 @@ class StrataServer:
             self.engine_pid = newest.get("pid")
             self.host_pid = (newest.get("parent") or {}).get("pid")
 
+    @staticmethod
+    def vision_enabled(status: object) -> bool:
+        """True only if ``/v1/status`` says the picture reader is active; any other shape counts as not active."""
+        vision = status.get("vision") if isinstance(status, dict) else None
+        return isinstance(vision, dict) and vision.get("enabled") is True
+
+    def _vision_note(self) -> str | None:
+        """The text of Strata's "without the image reader" line in the copied server logs, if there is one."""
+        for name in ("strata-server.log", "strata-host.log", "strata-engine.log"):
+            path = self.log_path.parent / name
+            if not path.exists():
+                continue
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if "without the image reader" in line:
+                    return line.strip()
+        return None
+
     def start(self) -> StrataServer:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        need_vision = self.cfg.vision != "off"
+        total = max(1, self.cfg.launch_attempts) if need_vision else 1
+        self.launch_attempts = []
+        for attempt in range(1, total + 1):
+            self._launch_once(append=attempt > 1)
+            active = self.vision_enabled(self.status)
+            record = {"attempt": attempt, "vision_enabled": active, "load_time_s": self.load_time_s}
+            self.launch_attempts.append(record)
+            if active or not need_vision:
+                return self
+            vision = self.status.get("vision") if isinstance(self.status, dict) else None
+            record["status_vision"] = vision
+            self.stop()
+            record["server_log_line"] = self._vision_note()
+            with self.log_path.open("a", encoding="utf-8", errors="replace") as log:
+                log.write(f"[omai] attempt {attempt} of {total}: Strata reports the picture reader inactive "
+                          f"(vision status: {vision!r})\n")
+            self._reset_attempt()
+            if attempt < total:
+                time.sleep(self.cfg.retry_wait_s)
+        raise RuntimeError(f"Strata started without the picture reader in {total} attempts; "
+                           "see strata-launch.log")
+
+    def _reset_attempt(self) -> None:
+        self.rss = None
+        self.load_time_s = None
+        self.t_start = None
+        self.host_pid = None
+        self.engine_pid = None
+        self.derived_run_config = None
+        self.status = None
+
+    def _launch_once(self, append: bool) -> None:
         self.t_start = time.perf_counter()
         self.launch_epoch = time.time() - 5
         try:
-            with self.log_path.open("w", encoding="utf-8", errors="replace") as log:
+            with self.log_path.open("a" if append else "w", encoding="utf-8", errors="replace") as log:
                 log.write("$ " + " ".join(self.cfg.launch_args(self.port)) + "\n")
                 log.flush()
                 done = subprocess.run(self.cfg.launch_args(self.port), stdout=log, stderr=subprocess.STDOUT,
@@ -180,7 +236,6 @@ class StrataServer:
             if run_config.exists():
                 self.derived_run_config = json.loads(run_config.read_text(encoding="utf-8"))
             self.status = self.get_json("/v1/status")
-            return self
         except BaseException:
             self.stop()
             raise

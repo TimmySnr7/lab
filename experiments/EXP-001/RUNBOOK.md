@@ -135,6 +135,19 @@ uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling
 uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
 ```
 
+Rerun of the Strata page-image configuration only. The first holdout attempt under `exp001-freeze-inkling-1`
+failed at start because Strata dropped its picture reader (likely a probe timeout at low free RAM); it stays in
+`runs/official` and is reported. Close other programs first so that as much RAM as possible is free, then commit,
+tag and run:
+```
+git status                      # must be clean
+git tag -a exp001-freeze-inkling-2 -m "EXP-001 Inkling extension rerun 1 (Strata page images)"
+uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
+```
+The runner checks that Strata reports the picture reader active and otherwise relaunches it (at most 3 launch
+attempts, 30 s apart). `run.json` (`runtime_properties.launch_attempts`) records every attempt and
+`strata-launch.log` keeps all launch output; if all attempts fail, the run stops before any request.
+
 ## 7. Reports (md + png + html + csv + json, one source)
 ```
 uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..." --publication --dataset datasets/labsynth/v1

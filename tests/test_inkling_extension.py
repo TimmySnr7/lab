@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import types
 from pathlib import Path
 
 import pytest
@@ -114,11 +115,88 @@ def test_extension_plan_lists_its_configurations_and_records_a_relative_path():
     assert len(ids) == 4
     for entry in plan["configurations"]:
         cfg = _load(REPO / entry["config"])
-        assert cfg["id"] == entry["id"] and cfg["official_plan"] == plan_path.relative_to(REPO).as_posix()
+        rerun = cfg["id"] == "A-inkling2-mini-iq1-s-strata"      # re-planned after the first attempt failed at start
+        expected = (INK / ("official-plan-rerun-1.json" if rerun else "official-plan.json")).relative_to(REPO)
+        assert cfg["id"] == entry["id"] and cfg["official_plan"] == expected.as_posix()
     recorded = _official_plan(plan_path, ids[0])
     assert recorded["path"] == "experiments/EXP-001/configs/inkling/official-plan.json"
     with pytest.raises(SystemExit, match="not in the official plan"):
         _official_plan(plan_path, "A-gemma4-e2b")
+
+
+def test_rerun_plan_lists_only_the_strata_page_image_configuration():
+    plan_path = INK / "official-plan-rerun-1.json"
+    plan = _load(plan_path)
+    assert plan["batch"] == "inkling-extension-rerun-1"
+    assert [c["id"] for c in plan["configurations"]] == ["A-inkling2-mini-iq1-s-strata"]
+    cfg = _load(REPO / plan["configurations"][0]["config"])
+    assert cfg["official_plan"] == plan_path.relative_to(REPO).as_posix()
+    assert _official_plan(plan_path, cfg["id"])["path"].endswith("official-plan-rerun-1.json")
+
+
+def _fake_strata(monkeypatch, tmp_path, vision, enabled_by_attempt):
+    """A StrataServer whose subprocess, HTTP and sleep calls are replaced; returns it with the call records."""
+    import omai.runtime.strata as st
+
+    calls = {"launch": 0, "stop": 0, "sleeps": [], "requests": []}
+
+    def run_proc(args, **_kw):
+        calls["launch" if "--stop" not in args else "stop"] += 1
+        return types.SimpleNamespace(returncode=0)
+
+    class Reply:
+        status = 200
+
+        def __init__(self, body=b"{}"):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_exc):
+            return False
+
+        def read(self):
+            return self.body
+
+    def urlopen(url, timeout=None):
+        calls["requests"].append(url)
+        if url.endswith("/v1/status"):
+            n = min(calls["launch"], len(enabled_by_attempt)) - 1
+            return Reply(json.dumps({"vision": {"enabled": enabled_by_attempt[n]}}).encode())
+        return Reply()
+
+    monkeypatch.setattr(st.subprocess, "run", run_proc)
+    monkeypatch.setattr(st.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(st.time, "sleep", lambda s: calls["sleeps"].append(s))
+    cfg = StrataConfig(root=tmp_path, terminal_dir="t", model=Path("m"), family="f", preset="p", vision=vision)
+    return StrataServer(cfg, tmp_path / "run" / "strata-launch.log"), calls
+
+
+def test_strata_start_retries_until_the_picture_reader_is_active(tmp_path, monkeypatch):
+    srv, calls = _fake_strata(monkeypatch, tmp_path, "cpu", [False, True])
+    srv.start()
+    assert calls["launch"] == 2 and calls["stop"] == 1 and 30.0 in calls["sleeps"]
+    assert [a["vision_enabled"] for a in srv.launch_attempts] == [False, True]
+    assert [a["attempt"] for a in srv.launch_attempts] == [1, 2]
+    assert srv.load_time_s is not None and srv.launch_attempts[1]["load_time_s"] == srv.load_time_s
+    log = (tmp_path / "run" / "strata-launch.log").read_text(encoding="utf-8")
+    assert log.count("$ ") == 3 and "picture reader inactive" in log     # both launches and the stop are kept
+
+
+def test_strata_start_without_the_picture_reader_fails_before_any_request(tmp_path, monkeypatch):
+    srv, calls = _fake_strata(monkeypatch, tmp_path, "cpu", [False])
+    with pytest.raises(RuntimeError, match="without the picture reader in 3 attempts"):
+        srv.start()
+    assert calls["launch"] == 3 and len(srv.launch_attempts) == 3
+    assert not any(url.endswith("/v1/chat/completions") for url in calls["requests"])
+
+
+def test_strata_text_start_is_one_attempt_without_a_picture_check(tmp_path, monkeypatch):
+    srv, calls = _fake_strata(monkeypatch, tmp_path, "off", [False])
+    srv.start()
+    assert calls["launch"] == 1 and calls["stop"] == 0 and calls["sleeps"] == []
+    assert len(srv.launch_attempts) == 1
 
 
 def test_engines_share_weights_prompt_decoding_and_schema():
@@ -173,6 +251,46 @@ def test_strata_a_run_checks_the_picture_reader_not_an_mmproj(tmp_path, monkeypa
     doc_id = next(d["doc_id"] for d in _load(DATASET / "manifest.json")["documents"] if d["split"] == "dev")
     with pytest.raises(RuntimeError, match="stop"):
         run(cfg_path, DATASET, "dev", tmp_path / "runs", [doc_id], ["png"], False, 1)
+
+
+def test_strata_start_failure_ends_the_run_with_the_attempts_recorded(tmp_path, monkeypatch):
+    import omai.runner as r
+    import omai.runtime.strata as st
+
+    cfg_path = INK / "A-inkling2-mini-iq1-s-strata.json"
+    mcfg = _load(REPO / _load(cfg_path)["model_config"])
+    weights = tmp_path / "weights.gguf"
+    weights.write_bytes(b"w")
+    reader = tmp_path / mcfg["strata"]["vision_reader"]["path"]
+    reader.parent.mkdir(parents=True)
+    reader.write_bytes(b"r")
+    original_sha = r.sha256
+    monkeypatch.setattr(r, "model_path", lambda _cfg, key: weights if key == "weights" else pytest.fail(key))
+    monkeypatch.setattr(r, "strata_root", lambda _rcfg: tmp_path)
+    monkeypatch.setattr(r, "sha256", lambda p: {weights: mcfg["weights"]["sha256"],
+                                                reader: mcfg["strata"]["vision_reader"]["sha256"]}.get(p)
+                        or original_sha(p))
+    monkeypatch.setattr(r, "verify_strata_runtime", lambda _rcfg: {"verified": True})
+    attempts = [{"attempt": i, "vision_enabled": False, "load_time_s": 1.0} for i in (1, 2, 3)]
+    chats = []
+
+    def failing_start(self):
+        self.launch_attempts = attempts
+        raise RuntimeError("Strata started without the picture reader in 3 attempts")
+
+    monkeypatch.setattr(StrataServer, "start", failing_start)
+    monkeypatch.setattr(StrataServer, "chat", lambda self, *a, **k: chats.append(a) or pytest.fail("chat sent"))
+    monkeypatch.setattr(st, "post_chat", lambda *a, **k: chats.append(a) or pytest.fail("chat sent"))
+    doc_id = next(d["doc_id"] for d in _load(DATASET / "manifest.json")["documents"] if d["split"] == "dev")
+    with pytest.raises(RuntimeError, match="without the picture reader in 3 attempts"):
+        run(cfg_path, DATASET, "dev", tmp_path / "runs", [doc_id], ["png"], False, 1)
+    run_dir = next((tmp_path / "runs").iterdir())
+    prediction = _load(next((run_dir / "predictions").glob("*.json")))
+    meta = _load(run_dir / "run.json")
+    assert chats == []
+    assert prediction["status"] == "not_run" and "without the picture reader" in prediction["error"]
+    assert meta["runtime_properties"]["launch_attempts"] == attempts
+    assert "without the picture reader" in meta["measurements"]["failure"]
 
 
 def test_inkling_grammar_keeps_only_the_answer():

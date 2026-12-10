@@ -104,3 +104,20 @@ output contract and scorer, and asks a second question: with the same file, how 
   a freeze-defining file, so the tag must cover it. `run.json` records `decoding.structured_output`,
   `decoding.json_schema_constrained` (true), `decoding.grammar_file` and `decoding.grammar_sha256`. Existing
   configurations are unchanged: their defaults reproduce the earlier behaviour and server arguments.
+
+## Amendment (2026-12-10)
+
+The Strata page-image holdout run under `exp001-freeze-inkling-1` failed at start: all 64 requests returned
+HTTP 400 ("this Inkling-2-Mini engine does not read images yet"). Strata 0.2.29 probes the engine with
+`strata-inkling.exe --info <model> --vision <shard>` under a 30 s timeout and, when the probe returns nothing,
+drops `--vision` silently. Free RAM at that start was 3.6 GB (4.5 GB at the dev smoke). The probe timeout is the
+likely cause, inferred from Strata's code and the free RAM; Strata does not log the probe's result. `/v1/status`
+reported `"vision": {"enabled": false, "available": false}`, which the runner did not check.
+
+Decisions:
+- A Strata start that needs page images must end with `/v1/status` reporting the picture reader active.
+  Otherwise the runner stops Strata, waits 30 s and launches again, at most 3 launch attempts, and raises before
+  any request if the reader is still inactive. Text pipelines are unchanged. `run.json` records every attempt.
+- The Strata page-image configuration is rerun under its own plan
+  (`configs/inkling/official-plan-rerun-1.json`, batch `inkling-extension-rerun-1`) and a new freeze tag,
+  `exp001-freeze-inkling-2`. The failed first attempt stays in `runs/official` and is reported.

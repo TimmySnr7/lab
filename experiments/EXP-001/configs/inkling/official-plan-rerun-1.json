@@ -1,0 +1,11 @@
+{
+  "experiment": "EXP-001",
+  "batch": "inkling-extension-rerun-1",
+  "description": "Rerun of the Strata page-image configuration only, after the runner learned to check that Strata starts with its picture reader. The first attempt under exp001-freeze-inkling-1 is kept and reported.",
+  "configurations": [
+    {
+      "id": "A-inkling2-mini-iq1-s-strata",
+      "config": "experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json"
+    }
+  ]
+}

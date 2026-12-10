@@ -16,5 +16,5 @@
     "timeout_s": 1800
   },
   "structured_output": "schema_in_prompt",
-  "official_plan": "experiments/EXP-001/configs/inkling/official-plan.json"
+  "official_plan": "experiments/EXP-001/configs/inkling/official-plan-rerun-1.json"
 }

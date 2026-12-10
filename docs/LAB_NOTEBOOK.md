@@ -2,6 +2,36 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-10 - Inkling extension: holdout runs, Strata page-image run failed at start
+
+Done
+- Holdout runs completed under `exp001-freeze-inkling-1` for llama.cpp B-textlayer, llama.cpp A and Strata
+  B-textlayer. Results are reported separately.
+
+Observed
+- The Strata page-image run (`A-inkling2-mini-iq1-s-strata`) failed: all 64 requests returned HTTP 400
+  "this Inkling-2-Mini engine does not read images yet; update Strata or attach the Vision shard".
+- Strata's host (`serve/inkling_kind.py`, Strata 0.2.29) probes the engine with
+  `strata-inkling.exe --info <model> --vision <shard>` under a 30 s timeout. When the probe returns nothing it
+  removes `--vision` from the engine arguments and logs "[strata] Inkling-2-Mini: this engine does not read
+  images yet, so it starts without the image reader". At the start of this run 3.6 GB of RAM was free (4.5 GB
+  at the dev smoke, where the reader worked). The probe timeout is the likely cause, inferred from Strata's code
+  and the free RAM; Strata does not log the probe's result.
+- The runner did not notice: `/v1/status` at start reported `"vision": {"enabled": false, "available": false}`
+  and the run sent all jobs.
+
+Changed
+- The runner now requires `/v1/status` to report the picture reader active after a Strata start that needs
+  page images. Otherwise it stops Strata, waits 30 s and launches again, at most 3 launch attempts
+  (`launch_attempts` in the Strata config), and raises before any request if the reader is still inactive.
+  `run.json` records every attempt (`runtime_properties.launch_attempts`); `strata-launch.log` keeps all of them.
+- Rerun plan `experiments/EXP-001/configs/inkling/official-plan-rerun-1.json` (batch
+  `inkling-extension-rerun-1`) for the Strata page-image configuration only; new freeze tag
+  `exp001-freeze-inkling-2` for that configuration. The failed run stays in `runs/official` and is reported.
+- Dev smoke of the check (C001-L1, PNG and scan): the first launch again started without the picture reader and
+  was stopped; the second launch had it, and both jobs ran (`runs/dev/20261210T121931Z_...`). Strata's start
+  without the reader is therefore not rare on this machine.
+
 ## 2026-12-09 - Inkling 2 Mini extension set up (llama.cpp and Strata), not yet run
 
 Done

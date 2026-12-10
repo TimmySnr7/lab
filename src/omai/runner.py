@@ -936,6 +936,8 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         pipeline_rss.start()       # root descendants include llama-server as soon as it starts
         t_start = time.perf_counter()
         with srv:
+            if engine == "strata" and srv.t_start is not None:
+                t_start = srv.t_start        # the successful launch attempt only, not failed attempts and waits
             measurements |= {"load_time_s": srv.load_time_s,
                              "vram_peak_mib_during_load": gpu.peak_between(t_start, time.perf_counter())}
             if engine == "strata":
@@ -943,7 +945,8 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                 meta["runtime_properties"] = {
                     "status": srv.status, "engine_args": derived.get("args"),
                     "engine_env": derived.get("env"), "model_name": derived.get("model_name"),
-                    "arch": derived.get("arch"), "engine_pid_found": srv.engine_pid is not None}
+                    "arch": derived.get("arch"), "engine_pid_found": srv.engine_pid is not None,
+                    "launch_attempts": srv.launch_attempts}
                 _write(run_dir / "run.json", meta)
             ocr_engine = None
             if cfg["pipeline"] == "B-OCR" and ocr_artifacts is None:
@@ -1052,6 +1055,9 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                                                   "ocr_artifact_digest": blank_ocr_info["digest"]}
     except BaseException as e:  # includes interruption: preserve ledger outcomes, then re-raise
         measurements["failure"] = repr(e)
+        if engine == "strata" and getattr(srv, "launch_attempts", None):
+            meta["runtime_properties"] = (meta.get("runtime_properties") or {}) | {
+                "launch_attempts": srv.launch_attempts}      # run.json is written in the finally block below
         for doc_id, rendition in jobs:
             if (doc_id, rendition) not in done:
                 _write(run_dir / "predictions" / f"{doc_id}__{rendition}.json",
