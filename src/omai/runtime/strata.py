@@ -76,6 +76,8 @@ class StrataConfig:
     vision: str = "off"                     # "off" for text pipelines, "cpu"/"gpu" for page images
     settings: list[str] = field(default_factory=list)   # ``--set KEY=VALUE`` entries, declared in the model config
     load_timeout_s: float = 900.0
+    model_name: str | None = None           # Strata's own run config for an official build (``--model NAME``)
+    extra_launch_args: list[str] = field(default_factory=list)   # declared in the model config, before the settings
 
     @property
     def python(self) -> Path:
@@ -86,10 +88,11 @@ class StrataConfig:
         return self.root / self.terminal_dir / "strata.py"
 
     def launch_args(self, port: int) -> list[str]:
-        a = [str(self.python), str(self.script), "launch", "--model-path", str(self.model),
+        model = ["--model", self.model_name] if self.model_name else ["--model-path", str(self.model)]
+        a = [str(self.python), str(self.script), "launch", *model,
              "--family", self.family, "--context", str(self.ctx_size), "--kv", self.kv, "--vision", self.vision,
              "--parallel", "1", "--drafting", "off", "--tune", "skip", "--access", "local", "--port", str(port),
-             "--no-api-key"]
+             "--no-api-key", *self.extra_launch_args]
         for setting in self.settings:
             a += ["--set", setting]
         return a + ["--save-preset", self.preset, "--restart", "--no-tui", "--yes"]

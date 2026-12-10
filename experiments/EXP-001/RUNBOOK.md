@@ -135,6 +135,31 @@ uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling
 uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
 ```
 
+## 6c. Qwen4-35B-A3B on Strata ([ADR-0012](../../docs/decisions/ADR-0012-qwen4-strata.md))
+One configuration in `configs/qwen4/` (B-textlayer only: the engine cannot read images), own official plan and own
+freeze tag. The Strata install must match `configs/runtime-strata-0.2.29-q4lite-0.1.77-win-cuda13.json` (terminal
+build, commit and every engine file are checked before each run). The model files are installed by Strata itself,
+once, into its data folder (`Strata-data/models/qwen4-35b-a3b/`); the run checks their sha256:
+```
+strata launch --family qwen4-35b-a3b --model Compact --context 16384 --kv fp16 --vision off --parallel 1 --mtp off --drafting off --tune skip --access local --port 8080 --no-api-key --save-preset qwen4-install --no-tui --yes
+strata launch --stop --preset qwen4-install --no-tui --yes
+```
+Strata warns that this machine is below what Compact needs (about 24 GB), and expert placement depends on the free
+RAM at start; close other programs before a run and keep the engine log of each run (`strata-engine.log` in the run
+directory). No other Strata launch may be running during a run.
+
+Dev smoke (one document):
+```
+uv run omai run --config experiments/EXP-001/configs/qwen4/B-textlayer-qwen4-35b-a3b-compact-strata.json --split dev --docs C001-L1
+```
+Check in `responses/*.json`: `reasoning_content` empty, schema-valid output. Then commit, tag and run the
+configuration once on the holdout:
+```
+git status                      # must be clean
+git tag -a exp001-freeze-qwen4-1 -m "EXP-001 Qwen4-35B-A3B extension (Strata, text layer)"
+uv run omai run --config experiments/EXP-001/configs/qwen4/B-textlayer-qwen4-35b-a3b-compact-strata.json --split holdout --allow-holdout
+```
+
 ## 7. Reports (md + png + html + csv + json, one source)
 ```
 uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..." --publication --dataset datasets/labsynth/v1

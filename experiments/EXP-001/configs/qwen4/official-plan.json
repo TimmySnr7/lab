@@ -1,0 +1,11 @@
+{
+  "experiment": "EXP-001",
+  "batch": "qwen4-extension",
+  "description": "Qwen4-35B-A3B (Strata Compact build) on Strata, text layer only, on the published LabSynth v1 reference split.",
+  "configurations": [
+    {
+      "id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+      "config": "experiments/EXP-001/configs/qwen4/B-textlayer-qwen4-35b-a3b-compact-strata.json"
+    }
+  ]
+}

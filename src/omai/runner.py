@@ -782,17 +782,24 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         raise SystemExit("model config request.assistant_prefill must be a string")
     extra_body = request_cfg.get("extra_body") or None
 
-    weights = model_path(mcfg, "weights")
+    strata_cfg = mcfg.get("strata") or {}
+    if cfg["pipeline"] == "A" and (mcfg.get("vision") is False
+                                   or (engine == "strata" and strata_cfg.get("vision") == "off"
+                                       and not strata_cfg.get("vision_reader"))):
+        raise SystemExit(f"{mcfg['id']} has no picture reader; pipeline A is not available for it")
+    strata_path = mcfg["weights"].get("strata_path")
+    weights = strata_root(rcfg) / strata_path if engine == "strata" and strata_path else model_path(mcfg, "weights")
     mmproj = vision_reader = None
     if cfg["pipeline"] == "A":
         if engine == "llama.cpp":
             mmproj = model_path(mcfg, "mmproj")
         else:
-            vision_reader = strata_root(rcfg) / mcfg["strata"]["vision_reader"]["path"]
-    used_model_files = [p for p in (weights, mmproj, vision_reader) if p is not None]
+            vision_reader = strata_root(rcfg) / strata_cfg["vision_reader"]["path"]
+    extra_files = [(strata_root(rcfg) / f["path"], f["sha256"]) for f in strata_cfg.get("extra_files", [])]
+    used_model_files = [p for p in (weights, mmproj, vision_reader, *(p for p, _ in extra_files)) if p is not None]
     for p, digest in ((weights, mcfg["weights"]["sha256"]),
                       (mmproj, (mcfg.get("mmproj") or {}).get("sha256")),
-                      (vision_reader, ((mcfg.get("strata") or {}).get("vision_reader") or {}).get("sha256"))):
+                      (vision_reader, (strata_cfg.get("vision_reader") or {}).get("sha256")), *extra_files):
         if p is not None:
             if not p.exists():
                 raise SystemExit(f"missing {p}; run: uv run omai fetch-model --config {cfg['model_config']}")
@@ -834,7 +841,8 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         scfg = StrataConfig(root=root, terminal_dir=rcfg["terminal"]["dir"], model=weights, family=st["family"],
                             preset=f"omai-{cfg['id']}", ctx_size=st["ctx_size"], kv=st["kv"],
                             vision=st["vision"] if cfg["pipeline"] == "A" else "off",
-                            settings=list(st.get("settings", [])))
+                            settings=list(st.get("settings", [])), model_name=st.get("model_name"),
+                            extra_launch_args=list(st.get("launch_args", [])))
         server_args = scfg.launch_args(0)[2:]
         version_cmd, version_cwd = [str(scfg.python), str(scfg.script), "--version"], scfg.script.parent
     dec = cfg["decoding"]
