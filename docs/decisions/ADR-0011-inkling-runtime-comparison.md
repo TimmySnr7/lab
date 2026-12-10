@@ -130,4 +130,4 @@ Decisions:
 
 ## Amendment (2026-12-10, ADR-0013)
 
-The output-format decision for Strata (`schema_in_prompt`) and the rerun plan under `exp001-freeze-inkling-2` are superseded by [ADR-0013](ADR-0013-strata-json-mode.md). The Strata configurations now run with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json` and freeze tag `exp001-freeze-strata-json-1`; the prompt-only Strata holdout runs are not part of the results.
+The output-format decision for Strata (`schema_in_prompt`) and the rerun plan under `exp001-freeze-inkling-2` are superseded by [ADR-0013](ADR-0013-strata-json-mode.md). The Strata configurations now run with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json` and freeze tag `exp001-freeze-strata-json-2`; the prompt-only Strata holdout runs are not part of the results.

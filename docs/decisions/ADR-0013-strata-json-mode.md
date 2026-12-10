@@ -1,6 +1,6 @@
 # ADR-0013 - Strata JSON mode (`response_format`) instead of prompt-only extraction
 
-Status: accepted (2026-12-10); supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md); becomes part of freeze `exp001-freeze-strata-json-1` when tagged
+Status: accepted (2026-12-10); supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md); becomes part of freeze `exp001-freeze-strata-json-2` when tagged
 
 ## Context
 
@@ -25,7 +25,7 @@ Every runtime is run with its own documented mechanism for JSON output, so that 
 
 Equalising the conditions by running Strata prompt-only would penalise it for lacking a mechanism it replaces with another one.
 
-This decision supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md). The three Strata configurations (`B-textlayer-inkling2-mini-iq1-s-strata`, `A-inkling2-mini-iq1-s-strata`, `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`, and run under a new plan, `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`), and freeze tag `exp001-freeze-strata-json-1`.
+This decision supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md). The three Strata configurations (`B-textlayer-inkling2-mini-iq1-s-strata`, `A-inkling2-mini-iq1-s-strata`, `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`, and run under a new plan, `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`), and freeze tag `exp001-freeze-strata-json-2`.
 
 Two provenance fixes come with the change: Strata's logs are copied from the point where the run started (the preset logs previously also contained earlier sessions), and the run records the sha256 of every file of the model pack's tokenizer/template directory and Strata's shared settings for the preset, if any.
 

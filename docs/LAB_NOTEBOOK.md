@@ -35,11 +35,15 @@ Changed
   `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`
   (sending `response_format` with no runner-added directive), and move to
   `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`), to be tagged under
-  `exp001-freeze-strata-json-1` (superseding the earlier Strata runs under `exp001-freeze-inkling-1/2` and
+  `exp001-freeze-strata-json-2` (superseding the earlier Strata runs under `exp001-freeze-inkling-1/2` and
   `exp001-freeze-qwen4-1`).
 - `run.json` records `decoding.runtime_output_extraction: true` and `decoding.runtime_json_validator` (`jsonschema` or
   `object_only`); the scorer still validates the full schema, and tables must show both `constrained decoding` (yes/no)
   and `schema in prompt` (yes/no).
+- A first freeze of these changes (`exp001-freeze-strata-json-1`, commit `7ce1a73`) was not used: its first
+  holdout run (`B-textlayer-inkling2-mini-iq1-s-strata`) was stopped by hand about one minute after start, while
+  the model was still loading and before any request, to restart the machine and run with more free RAM. No
+  response was produced. All Strata JSON-mode holdout runs use `exp001-freeze-strata-json-2`.
 - Provenance fixes: Strata's logs are copied from the point where the run started (the preset logs previously also
   contained earlier sessions), and the run records the sha256 of every file of the model pack's tokenizer/template
   directory and Strata's shared settings for the preset, if any.
