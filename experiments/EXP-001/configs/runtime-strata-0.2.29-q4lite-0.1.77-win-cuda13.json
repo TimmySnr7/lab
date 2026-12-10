@@ -1,0 +1,37 @@
+{
+  "id": "strata-0.2.29-terminal-0.1.77-q4lite-engine-0.1.77-win-cuda13",
+  "runtime_engine": "strata",
+  "project": "https://github.com/Niko1221/Strata",
+  "license": "MIT",
+  "release": "v0.2.29",
+  "terminal": {
+    "dir": "terminal/0.1.77",
+    "build": "0.1.77",
+    "commit": "c6957016d3345de2c4e1c8121cbf5f11dc6e0250",
+    "version_output": "strata 0.2.29 (build 0.1.77; python 3.12.15)"
+  },
+  "engine_component": {
+    "dir": "components/shapes/q4_lite/engine/0.1.77-windows-x86_64-cuda-cuda13",
+    "version": "0.1.77",
+    "source": "BUILD.json commit 84b1e8307f54",
+    "cuda": "13.0",
+    "files": {
+      "BUILD.json": "f5a2a3a9a2759daca606c2ac61ffb55fe2db9ae7e667b70e1f5ffbec337b9d79",
+      "MSVCP140.dll": "20076bc0e3fcb1842cab77dfe8ef816bc099b887c25329847a83e71c98765639",
+      "VCRUNTIME140.dll": "b23a5c9ee132fbb72d970165de052f332209992eb4568616b7802052edc4f398",
+      "VCRUNTIME140_1.dll": "c3feb5700b1cbe6ace93e64e286b6394970e52d36b3b643d8243a1771077d210",
+      "cublas64_13.dll": "b5846446f2a151ca24b74b8113d4ca32c52105ad89d4c2f1bc56a4ccffa9ea61",
+      "cublasLt64_13.dll": "680561bdc5d8a8c921e9ae974e6b60a6608c9d9fca8c0fd125e9da08c5c33ff1",
+      "engine-component.json": "1af380761003de9aa809cf1843a85351fb959fca3ad8d76bdf25bf9b9bb477ae",
+      "licenses/microsoft-vc-runtime.txt": "e02e451759799a067911e6212514f734ed00f4a9b42d6808614f6b836b732725",
+      "licenses/nvidia-cuda-runtime.txt": "119821dbcfec261b8874373d9110615e93c0409aab5526fecdda0b0078289d9e",
+      "licenses/strata-static-components.txt": "f97bbda06aaa8aac6160b93afbbf02f92b7982e02f837d5dcea71d8481e88107",
+      "strata-q4-lite.exe": "7016d4bb7d0a38fd2f7f5debaf2d1a35c41adf48a1e8034bbea2d0531115d63c",
+      "strata-vision.exe": "d268ba43633c6f8c9708e567f55c85fcc70caa32d7424d91bcee701b030be27d",
+      "strata.exe": "b0d4e9bca17a823753905d8aa49218fdb7f7fcad15318150362c542c8d4816f3"
+    }
+  },
+  "install_dir_default": "%LOCALAPPDATA%/Strata",
+  "env_override": "OMAI_STRATA_DIR",
+  "notes": "Installed with Strata's own Windows installer and by `strata launch` (not fetched by omai); same terminal as the Inkling runtime, a different engine component. The runner checks the terminal VERSION and COMMIT files and re-hashes every engine file before each run. Strata's structured output is prompt rewriting plus server-side validation (method prompt_and_validate), not constrained decoding."
+}

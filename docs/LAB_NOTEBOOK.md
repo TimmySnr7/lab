@@ -39,6 +39,30 @@ Changed
   was stopped; the second launch had it, and both jobs ran (`runs/dev/20261210T121931Z_...`). Strata's start
   without the reader is therefore not rare on this machine.
 
+## 2026-12-10 - Qwen4-35B-A3B extension set up (Strata, text layer), not yet run
+
+Done
+- Qwen4-35B-A3B in Strata's own `Compact` build (`strata-engine/Qwen4-35B-A3B-Strata`, revision
+  `be0314cb8e869650794a139c336a62af475ec561`): the model file and the PLE table were downloaded at that revision
+  into Strata's data folder; their sha256 match the values Strata pins for them. The engine component `q4_lite` 0.1.77 was installed by `strata launch`.
+- A probe launch (`--model Compact`, `--mtp off`, drafting off, fp16 KV cache) answered with
+  `reasoning_effort` none: `reasoning_content` empty, zero reasoning tokens.
+- One configuration, B-textlayer only (this engine cannot read images), in `experiments/EXP-001/configs/qwen4/`,
+  with its own official plan; decisions in ADR-0012.
+- Runner: `StrataConfig` takes an optional `model_name` and `extra_launch_args`; a model config may give weights a
+  `strata_path`, list `strata.extra_files` (sha256 checked, counted in the disk measurement) and declare
+  `"vision": false` (pipeline A refused). Existing configurations keep their launch arguments.
+
+Observed
+- Strata's setup warns that this machine (6 GB VRAM, 16 GB RAM) is below what Compact needs (about 24 GB).
+- Expert placement depends on free RAM at start: "pinning 7508 MiB of RAM failed for the RAM tier: the RAM tier
+  shrinks to 6256 MiB and the coldest experts stay on the drive"; on that start 40.6 % of experts stayed in the
+  model file and were read from disk. Both are declared limitations; the engine log of each run is the record.
+
+Next
+- Dev smoke on C001-L1 with B-textlayer, then commit, tag `exp001-freeze-qwen4-1` and run once on the holdout
+  (RUNBOOK section 6c).
+
 ## 2026-12-09 - Inkling 2 Mini extension set up (llama.cpp and Strata), not yet run
 
 Done

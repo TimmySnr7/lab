@@ -190,6 +190,9 @@ def fetch_model(cfg_path: Path) -> None:
     for key in ("weights", "mmproj"):
         if not cfg.get(key):
             continue
+        if cfg[key].get("strata_path"):
+            print(f"{key}: installed by Strata ({cfg[key]['strata_path']}); not fetched by omai")
+            continue
         rel = cfg[key]["file"]
         url = f"https://huggingface.co/{cfg['source']['repo']}/resolve/{cfg['source']['revision']}/{rel}"
         download(url, model_path(cfg, key), cfg[key]["sha256"])

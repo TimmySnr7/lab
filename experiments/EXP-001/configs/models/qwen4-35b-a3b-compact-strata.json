@@ -1,0 +1,25 @@
+{
+  "id": "qwen4-35b-a3b-compact-strata",
+  "family": "Qwen4-35B-A3B",
+  "license": "Apache-2.0",
+  "vision": false,
+  "source": {"repo": "strata-engine/Qwen4-35B-A3B-Strata", "revision": "be0314cb8e869650794a139c336a62af475ec561"},
+  "weights": {"file": "Qwen4-35B-A3B-Compact.strata", "strata_path": "Strata-data/models/qwen4-35b-a3b/Qwen4-35B-A3B-Compact.strata",
+              "sha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829", "bytes": 11489329152},
+  "quantization": "Compact (Strata's own .strata quantization of Qwen/Qwen4-35B-A3B), with the PLE n-gram table as a GGUF file",
+  "strata": {
+    "family": "qwen4-35b-a3b",
+    "model_name": "Compact",
+    "ctx_size": 16384,
+    "kv": "fp16",
+    "vision": "off",
+    "settings": ["conversation_cache_gb=0"],
+    "launch_args": ["--mtp", "off"],
+    "extra_files": [
+      {"path": "Strata-data/models/qwen4-35b-a3b/Qwen4-35B-A3B-PLE-Q4.gguf",
+       "sha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60", "bytes": 11520226288}
+    ]
+  },
+  "request": {"extra_body": {"reasoning_effort": "none"}},
+  "notes": "Both files are downloaded from the Hugging Face repository and revision above into the folder where `strata launch` looks for them (Strata's data folder; paths relative to the Strata install folder), not into the Hugging Face cache; the runner checks their sha256. The launch uses Strata's own run config for the official build (`--model Compact`), not `--model-path`. The PLE file is the n-gram table the engine loads (`--ple-gguf`). The engine reads text only: pipeline A is refused for this model. KV cache fp16 (Strata's default is 8-bit); multi-token prediction (`--mtp off`) and drafting are off; conversation_cache_gb=0 turns off Strata's on-disk conversation cache. reasoning_effort none turns reasoning off (probe: reasoning_content empty, reasoning_tokens 0). Declared limitations: Strata's setup warns that this machine (6 GB VRAM, 16 GB RAM) is below what Compact needs (about 24 GB), and expert placement depends on the free RAM at start (the engine log recorded 'pinning 7508 MiB of RAM failed for the RAM tier: the RAM tier shrinks to 6256 MiB and the coldest experts stay on the drive'; on that start 40.6 % of experts stayed in the model file and were read from disk). Speed therefore depends on the free memory at start; the engine log of each run is kept in the run directory and is the record. Nothing is tuned to this."
+}
