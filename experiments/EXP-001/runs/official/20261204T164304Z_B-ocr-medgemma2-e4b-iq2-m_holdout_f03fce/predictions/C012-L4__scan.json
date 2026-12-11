@@ -1,0 +1,339 @@
+{
+  "doc_id": "C012-L4",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"CedarHollow Community Lab\",\n    \"collection_date\": \"10-JUL-2026\",\n    \"report_date\": \"12-JUL-2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"WHITE CELL COUNT\",\n      \"value\": \"6.3\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RED CELL COUNT\",\n      \"value\": \"5.34\",\n      \"unit\": \"10*12/L\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HAEMOGLOBIN\",\n      \"value\": \"165\",\n      \"unit\": \"G/L\",\n      \"reference_range\": \"135-180\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HAEMATOCRIT\",\n      \"value\": \"50.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MEAN CELL VOLUME\",\n      \"value\": \"93.9\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MEANCELL HAEMOGLOBIN\",\n      \"value\": \"30.9\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"PLATELET COUNT\",\n      \"value\": \"311\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": \"Platelet clumps seen; count may be underestimated.\"\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS %\",\n      \"value\": \"62.8\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES %\",\n      \"value\": \"27.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES %\",\n      \"value\": \"5.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS %\",\n      \"value\": \"3.2\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS %\",\n      \"value\": \"0.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS, ABSOLUTE\",\n      \"value\": \"3.96\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"2.00-7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES, ABSOLUTE\",\n      \"value\": \"1.74\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES, ABSOLUTE\",\n      \"value\": \"0.36\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.20-1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS, ABSOLUTE\",\n      \"value\": \"0.20\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.04-0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS, ABSOLUTE\",\n      \"value\": \"0.04\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"COLOR\",\n      \"value\": \"Dark Yellow\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"APPEARANCE\",\n      \"value\": \"Clear\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"SPECIFIC GRAVITY\",\n      \"value\": \"1.009\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"PH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"PROTEIN\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"GLUCOSE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"KETONES\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"BLOOD\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"NITRITE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"LEUKOCYTE ESTERASE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"WBC\",\n      \"value\": \"0\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"RBC\",\n      \"value\": \"0\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\"notes\": [\n    \"Platelet clumps seen; count may be underestimated.\",\n    \"Microscopy performed on request.\"\n  ],\"inconsistencies\": []\n}",
+  "output": {
+    "document": {
+      "lab_name": "CedarHollow Community Lab",
+      "collection_date": "10-JUL-2026",
+      "report_date": "12-JUL-2026"
+    },
+    "results": [
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "WHITE CELL COUNT",
+        "value": "6.3",
+        "unit": "10*9/L",
+        "reference_range": "4.0-11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "RED CELL COUNT",
+        "value": "5.34",
+        "unit": "10*12/L",
+        "reference_range": "4.20-6.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HAEMOGLOBIN",
+        "value": "165",
+        "unit": "G/L",
+        "reference_range": "135-180",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HAEMATOCRIT",
+        "value": "50.1",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MEAN CELL VOLUME",
+        "value": "93.9",
+        "unit": "FL",
+        "reference_range": "80.0-98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MEANCELL HAEMOGLOBIN",
+        "value": "30.9",
+        "unit": "PG",
+        "reference_range": "27.0-35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "PLATELET COUNT",
+        "value": "311",
+        "unit": "10*9/L",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": "Platelet clumps seen; count may be underestimated."
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "NEUTROPHILS %",
+        "value": "62.8",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "LYMPHOCYTES %",
+        "value": "27.6",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "MONOCYTES %",
+        "value": "5.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "EOSINOPHILS %",
+        "value": "3.2",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "BASOPHILS %",
+        "value": "0.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "NEUTROPHILS, ABSOLUTE",
+        "value": "3.96",
+        "unit": "10*9/L",
+        "reference_range": "2.00-7.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "LYMPHOCYTES, ABSOLUTE",
+        "value": "1.74",
+        "unit": "10*9/L",
+        "reference_range": "1.10-4.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "MONOCYTES, ABSOLUTE",
+        "value": "0.36",
+        "unit": "10*9/L",
+        "reference_range": "0.20-1.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "EOSINOPHILS, ABSOLUTE",
+        "value": "0.20",
+        "unit": "10*9/L",
+        "reference_range": "0.04-0.40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "BASOPHILS, ABSOLUTE",
+        "value": "0.04",
+        "unit": "10*9/L",
+        "reference_range": "<0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "COLOR",
+        "value": "Dark Yellow",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "APPEARANCE",
+        "value": "Clear",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "SPECIFIC GRAVITY",
+        "value": "1.009",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "PH",
+        "value": "7.0",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "PROTEIN",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "GLUCOSE",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "KETONES",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "BLOOD",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "NITRITE",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "LEUKOCYTE ESTERASE",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "WBC",
+        "value": "0",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "RBC",
+        "value": "0",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Platelet clumps seen; count may be underestimated.",
+      "Microscopy performed on request."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"CedarHollow Community Lab\",\n    \"collection_date\": \"10-JUL-2026\",\n    \"report_date\": \"12-JUL-2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"WHITE CELL COUNT\",\n      \"value\": \"6.3\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RED CELL COUNT\",\n      \"value\": \"5.34\",\n      \"unit\": \"10*12/L\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HAEMOGLOBIN\",\n      \"value\": \"165\",\n      \"unit\": \"G/L\",\n      \"reference_range\": \"135-180\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HAEMATOCRIT\",\n      \"value\": \"50.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MEAN CELL VOLUME\",\n      \"value\": \"93.9\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MEANCELL HAEMOGLOBIN\",\n      \"value\": \"30.9\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"PLATELET COUNT\",\n      \"value\": \"311\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": \"Platelet clumps seen; count may be underestimated.\"\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS %\",\n      \"value\": \"62.8\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES %\",\n      \"value\": \"27.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES %\",\n      \"value\": \"5.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS %\",\n      \"value\": \"3.2\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS %\",\n      \"value\": \"0.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS, ABSOLUTE\",\n      \"value\": \"3.96\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"2.00-7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES, ABSOLUTE\",\n      \"value\": \"1.74\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES, ABSOLUTE\",\n      \"value\": \"0.36\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.20-1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS, ABSOLUTE\",\n      \"value\": \"0.20\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.04-0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS, ABSOLUTE\",\n      \"value\": \"0.04\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"COLOR\",\n      \"value\": \"Dark Yellow\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"APPEARANCE\",\n      \"value\": \"Clear\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"SPECIFIC GRAVITY\",\n      \"value\": \"1.009\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"PH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"PROTEIN\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"GLUCOSE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"KETONES\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"BLOOD\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"NITRITE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"LEUKOCYTE ESTERASE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"WBC\",\n      \"value\": \"0\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"RBC\",\n      \"value\": \"0\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\"notes\": [\n    \"Platelet clumps seen; count may be underestimated.\",\n    \"Microscopy performed on request.\"\n  ],\"inconsistencies\": []\n}",
+      "finish_reason": "stop",
+      "wall_s": 51.55675540000084,
+      "t0": 68205.7537796,
+      "t1": 68257.310535,
+      "usage": {
+        "completion_tokens": 2250,
+        "prompt_tokens": 1289,
+        "total_tokens": 3539,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1289,
+        "prompt_ms": 416.195,
+        "prompt_per_token_ms": 0.3228820791311094,
+        "prompt_per_second": 3097.105923905862,
+        "predicted_n": 2250,
+        "predicted_ms": 51093.941,
+        "predicted_per_token_ms": 22.71851534015118,
+        "predicted_per_second": 44.01696083690236
+      },
+      "vram_peak_mib": 3051,
+      "rss_peak_bytes": 9330872320,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 5.660716500002309,
+    "inference_s": 51.57687039999291,
+    "end_to_end_s": 57.23758689999522,
+    "end_to_end_s_per_page": 57.23758689999522,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 57.23758689999522,
+  "ocr_artifact": {
+    "path": "ocr/C012-L4__scan.ocr.json",
+    "digest": "fc515a4a2fe796c8a89eff92431c1b8e44237c8a97014d0479fa4666dc6d4182",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C012-L4_p1.jpg": "698c8980d0119927fdaf529f33901609b75968eafb925dbb01e177e5d47e2ab7"
+    },
+    "page_skew_deg": [
+      -1.0
+    ]
+  },
+  "input_text_sha256": "303d2ea89476b5f5adf5f438a2ef9001efb7a52c6a1b4eb870fff35656d4e38e"
+}

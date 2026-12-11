@@ -1,0 +1,19 @@
+{
+  "id": "A-medgemma2-e4b-iq2-m",
+  "pipeline": "A",
+  "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp, constrained decoding.",
+  "model_config": "experiments/EXP-001/configs/models/medgemma-2-e4b-it-ud-iq2_m.json",
+  "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "decoding": {
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900
+  },
+  "official_plan": "experiments/EXP-001/configs/medgemma/official-plan.json"
+}

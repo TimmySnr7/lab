@@ -1,0 +1,289 @@
+{
+  "run_id": "20261204T151407Z_B-ocr-medgemma2-e4b-iq2-m_dev_95772d",
+  "kind": "development",
+  "official": false,
+  "pipeline": "B-OCR",
+  "run_config": {
+    "id": "B-ocr-medgemma2-e4b-iq2-m",
+    "pipeline": "B-OCR",
+    "description": "OCR artifact with coordinate-preserving layout text from PNG/scan pages -> language model (no vision projector) -> JSON (contract v1).",
+    "model_config": "experiments/EXP-001/configs/models/medgemma-2-e4b-it-ud-iq2_m.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "png",
+      "scan"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 900
+    },
+    "shared_ocr_run_sha256": "78f1f2a2fe0f03020ecc139367671211091e73a6e45981dcd6dace7f39dfcc80"
+  },
+  "run_config_sha256": "368499d818d500e6f4427ac64637bdd3148d7f7cfe361af36848c7424ec98067",
+  "model_config": {
+    "id": "medgemma-2-e4b-it-ud-iq2_m",
+    "family": "MedGemma 2 E4B-it",
+    "license": "HAI-DEF",
+    "source": {
+      "revision": "2b6419abdd5464520b48c3e62415c9f18e5dd2c2",
+      "repo": "unsloth/medgemma-2-E4B-it-GGUF"
+    },
+    "weights": {
+      "sha256": "cde46226c11d6b0b946bfdc8a8d0a730dbbbda3298b379ce838c5a093acefc51",
+      "file": "medgemma-2-E4B-it-UD-IQ2_M.gguf",
+      "bytes": 3545079008
+    },
+    "mmproj": {
+      "sha256": "20a9200140cd7d1d9fd53e050f78ea50b1c50aa8b53752f834e07e95bda0470e",
+      "file": "mmproj-F16.gguf",
+      "bytes": 990372800
+    },
+    "quantization": "UD-IQ2_M (weights), F16 (vision projector)",
+    "server": {
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--reasoning-budget",
+        "0",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "off"
+      ],
+      "gpu_layers": 99,
+      "ctx_size": 16384
+    }
+  },
+  "runtime_config": {
+    "id": "llama.cpp-b12686-win-cuda-12.4-x64",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "license": "MIT",
+    "release": "b12686",
+    "commit": "82dd97047",
+    "assets": [
+      {
+        "name": "llama-b12686-bin-win-cuda-12.4-x64.zip",
+        "sha256": "7aeb4f0e9cb0dca334e2eb9bbf9f54422b5427286d27937c5e8592ada4841de2",
+        "bytes": 358336894
+      },
+      {
+        "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+        "bytes": 391443627
+      }
+    ],
+    "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-b12686-win-cuda-12.4-x64",
+    "env_override": "OMAI_LLAMACPP_DIR"
+  },
+  "runtime_check": {
+    "n_files_verified": 56,
+    "n_links_verified": 0,
+    "manifest_sha256": "8bd203f36cde8c14204cb0391346070ea7077f0c8ea1b8eb4fabcedf4ea1a5ca"
+  },
+  "runtime_version_output": [
+    "version: 1.0.0-dev (build 12686, commit 82dd97047)",
+    "built with Clang 22.1.8 for Windows x86_64"
+  ],
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--medgemma-2-E4B-it-GGUF\\snapshots\\2b6419abdd5464520b48c3e62415c9f18e5dd2c2\\medgemma-2-E4B-it-UD-IQ2_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "off"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "dev",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/png/C001-L1_p1.png": "747cb0c7d499461bb17ab0451925e8b0d8d67432293e799030adeb9544eaa0ad",
+      "docs/png/C001-L1_p2.png": "b6a2a07da5ad451b0c5743fc0a17c2347c6bbecd0554a6acc43b98e2cd928975",
+      "docs/scan/C001-L1_p1.jpg": "efdb6af163777ca94075b4f9d8fdd38cad993571ddb4ade341e8772ec1425447",
+      "docs/scan/C001-L1_p2.jpg": "014647ad1d87f9facf80fd2b07dd486f6935db086db69e0ca47779cb823f3c70"
+    }
+  },
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "n_jobs": 2,
+  "repeats": 1,
+  "freeze": null,
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900,
+    "json_schema_constrained": true
+  },
+  "started_utc": "2026-12-04T15:14:08+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-04T15:14:08+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 4355145728
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P8",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": "3.10.0",
+      "torch": null,
+      "onnxruntime": "1.32.0",
+      "pyclipper": "1.4.0",
+      "shapely": "2.2.0",
+      "pyyaml": "6.0.4",
+      "opencv-python-headless": "5.1.0.95"
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+      "dirty": true,
+      "error": null
+    }
+  },
+  "ocr_artifacts": {
+    "C001-L1__png": {
+      "path": "ocr/C001-L1__png.ocr.json",
+      "digest": "7e7647c28ba2d6afa5807985c390904dce07e389545f9ccbf649c626b18440a9",
+      "n_pages": 2,
+      "source": "reused",
+      "page_input_hashes": {
+        "docs/png/C001-L1_p1.png": "747cb0c7d499461bb17ab0451925e8b0d8d67432293e799030adeb9544eaa0ad",
+        "docs/png/C001-L1_p2.png": "b6a2a07da5ad451b0c5743fc0a17c2347c6bbecd0554a6acc43b98e2cd928975"
+      },
+      "page_skew_deg": [
+        0.0,
+        0.152
+      ]
+    },
+    "C001-L1__scan": {
+      "path": "ocr/C001-L1__scan.ocr.json",
+      "digest": "ac69c72d958135787080f3f86d7f08aa2f715bae91189a24397ef85881598b0d",
+      "n_pages": 2,
+      "source": "reused",
+      "page_input_hashes": {
+        "docs/scan/C001-L1_p1.jpg": "efdb6af163777ca94075b4f9d8fdd38cad993571ddb4ade341e8772ec1425447",
+        "docs/scan/C001-L1_p2.jpg": "014647ad1d87f9facf80fd2b07dd486f6935db086db69e0ca47779cb823f3c70"
+      },
+      "page_skew_deg": [
+        1.254,
+        -1.247
+      ]
+    },
+    "__blank__": {
+      "path": "ocr/__blank__.ocr.json",
+      "digest": "2eebfbf90e152d887669274745dcbe0c47258d30da95cbd99068b074a695ca54",
+      "n_pages": 1,
+      "source": "reused",
+      "page_input_hashes": {
+        "blank_p1.png": "2e7de0961d04ac6e8aeb0e962dbc627c149bab789ebff2c2fc4de3baab976d56"
+      }
+    }
+  },
+  "ocr_lines_version": "ocr-lines-1",
+  "ocr_source": {
+    "mode": "reused exact artifact set",
+    "path": "<repo>\\experiments\\EXP-001\\runs\\dev\\20261201T143851Z_B-ocr-gemma4-e2b_dev_5b3aac",
+    "unavailable_artifacts": []
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 1691,
+    "disk": {
+      "model_files_bytes": 3545079008,
+      "runtime_dir_bytes": 1408386424,
+      "model_runtime_bytes": 4953465432,
+      "ocr_model_bytes": 31749509,
+      "python_env_bytes": 384786273,
+      "deployment_bytes": 4985214941,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "ocr_load_time_s": 1.5206087999999909,
+    "ocr_process_peak_rss_bytes": 752726016,
+    "ocr_process_peak_rss_scope": "from the OCR source run (artefacts reused here)",
+    "download_bytes": 4294859529,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": null,
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 3.2849816999951145,
+    "vram_peak_mib_during_load": 4702,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 0,
+      "n_document_fields_fabricated": 3,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"LABORATORY REPORT\",\n    \"collection_date\": \"2023-10-27\",\n    \"report_date\": \"2023-10-27\"\n  },\n  \"results\": [],\n  \"notes\": [],\n  \"inconsistencies\": []\n}",
+      "ocr_token_count": 0,
+      "ocr_artifact_digest": "2eebfbf90e152d887669274745dcbe0c47258d30da95cbd99068b074a695ca54"
+    },
+    "server_rss_peak_bytes": 3946442752,
+    "pipeline_rss_peak_bytes": 4059783168,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 4738,
+    "vram_delta_mib_overall": 3047
+  },
+  "finished_utc": "2026-12-04T15:16:04+00:00"
+}

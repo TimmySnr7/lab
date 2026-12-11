@@ -1,0 +1,289 @@
+{
+  "doc_id": "C007-L2",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"17 Dec 2025\",\n    \"report_date\": \"17 Dec 2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"9.8\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"(4.0-11)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.79\",\n      \"unit\": \"x10^6/uL\",\n      \"reference_range\": \"(4.20-6.00)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"16.3\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"(13.5-18)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"50.3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"(38.0-52)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"74.1\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"(80-98)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"24.0\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"(27.0-35)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"352\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"(150-450)\",\n      \"flag\": null,\n      \"comment\": \"Note: Platelet clumps seen; count may be underestimated.\"\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"146\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(137-147)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"4.4\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(3.5-5)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"103\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(96-109)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"27\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(25-33)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"20\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(4-17)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"104\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(54-139)\",\n      \"flag\": null,\n      \"comment\": \"Note: Non-fasting specimen.\"\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea Nitrogen (BUN)\",\n      \"value\": \"17\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(6-20)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.96\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(0.45-1.24)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \">90\",\n      \"unit\": \"mL/min/1.73m2\",\n      \"reference_range\": \"(>60)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"10.7\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(9.0-10)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"2.3\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(2.5-4)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"191\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(<174)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"146\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(<177)\",\n      \"flag\": null,\n      \"comment\": \"Note: Non-fasting specimen; interpret with caution.\"\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"38\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(>58)\",\n      \"flag\": \"Critical Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"124\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(<116)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"Results should be interpreted in conjunction with clinical findings.\",\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\"\n  ],\"inconsistencies\": []\n}",
+  "output": {
+    "document": {
+      "lab_name": "Meridian Pathology Services",
+      "collection_date": "17 Dec 2025",
+      "report_date": "17 Dec 2025"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "9.8",
+        "unit": "x10^3/uL",
+        "reference_range": "(4.0-11)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "6.79",
+        "unit": "x10^6/uL",
+        "reference_range": "(4.20-6.00)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "16.3",
+        "unit": "g/dL",
+        "reference_range": "(13.5-18)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "50.3",
+        "unit": "%",
+        "reference_range": "(38.0-52)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "74.1",
+        "unit": "fL",
+        "reference_range": "(80-98)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "24.0",
+        "unit": "pg",
+        "reference_range": "(27.0-35)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "352",
+        "unit": "x10^3/uL",
+        "reference_range": "(150-450)",
+        "flag": null,
+        "comment": "Note: Platelet clumps seen; count may be underestimated."
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "146",
+        "unit": "mmol/L",
+        "reference_range": "(137-147)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "4.4",
+        "unit": "mmol/L",
+        "reference_range": "(3.5-5)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "103",
+        "unit": "mmol/L",
+        "reference_range": "(96-109)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "27",
+        "unit": "mmol/L",
+        "reference_range": "(25-33)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "20",
+        "unit": "mmol/L",
+        "reference_range": "(4-17)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "104",
+        "unit": "mg/dL",
+        "reference_range": "(54-139)",
+        "flag": null,
+        "comment": "Note: Non-fasting specimen."
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea Nitrogen (BUN)",
+        "value": "17",
+        "unit": "mg/dL",
+        "reference_range": "(6-20)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "0.96",
+        "unit": "mg/dL",
+        "reference_range": "(0.45-1.24)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": ">90",
+        "unit": "mL/min/1.73m2",
+        "reference_range": "(>60)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "10.7",
+        "unit": "mg/dL",
+        "reference_range": "(9.0-10)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "2.3",
+        "unit": "mg/dL",
+        "reference_range": "(2.5-4)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Cholesterol, Total",
+        "value": "191",
+        "unit": "mg/dL",
+        "reference_range": "(<174)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Triglycerides",
+        "value": "146",
+        "unit": "mg/dL",
+        "reference_range": "(<177)",
+        "flag": null,
+        "comment": "Note: Non-fasting specimen; interpret with caution."
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "HDL Cholesterol",
+        "value": "38",
+        "unit": "mg/dL",
+        "reference_range": "(>58)",
+        "flag": "Critical Low",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "LDL Cholesterol (calc)",
+        "value": "124",
+        "unit": "mg/dL",
+        "reference_range": "(<116)",
+        "flag": "High",
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "Results should be interpreted in conjunction with clinical findings.",
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation.",
+      "LDL cholesterol calculated using the Friedewald equation.",
+      "Critical values were communicated to the requesting clinician."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"17 Dec 2025\",\n    \"report_date\": \"17 Dec 2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"9.8\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"(4.0-11)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.79\",\n      \"unit\": \"x10^6/uL\",\n      \"reference_range\": \"(4.20-6.00)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"16.3\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"(13.5-18)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"50.3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"(38.0-52)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"74.1\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"(80-98)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"24.0\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"(27.0-35)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"352\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"(150-450)\",\n      \"flag\": null,\n      \"comment\": \"Note: Platelet clumps seen; count may be underestimated.\"\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"146\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(137-147)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"4.4\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(3.5-5)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"103\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(96-109)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"27\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(25-33)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"20\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(4-17)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"104\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(54-139)\",\n      \"flag\": null,\n      \"comment\": \"Note: Non-fasting specimen.\"\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea Nitrogen (BUN)\",\n      \"value\": \"17\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(6-20)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.96\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(0.45-1.24)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \">90\",\n      \"unit\": \"mL/min/1.73m2\",\n      \"reference_range\": \"(>60)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"10.7\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(9.0-10)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"2.3\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(2.5-4)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"191\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(<174)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"146\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(<177)\",\n      \"flag\": null,\n      \"comment\": \"Note: Non-fasting specimen; interpret with caution.\"\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"38\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(>58)\",\n      \"flag\": \"Critical Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"124\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(<116)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"Results should be interpreted in conjunction with clinical findings.\",\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\"\n  ],\"inconsistencies\": []\n}",
+      "finish_reason": "stop",
+      "wall_s": 42.618244199999026,
+      "t0": 60895.0542166,
+      "t1": 60937.6724608,
+      "usage": {
+        "completion_tokens": 1840,
+        "prompt_tokens": 1589,
+        "total_tokens": 3429,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1589,
+        "prompt_ms": 1454.041,
+        "prompt_per_token_ms": 0.9150667086217746,
+        "prompt_per_second": 1092.8165024232467,
+        "predicted_n": 1840,
+        "predicted_ms": 41026.276,
+        "predicted_per_token_ms": 22.30901359434475,
+        "predicted_per_second": 44.824931222127006
+      },
+      "vram_peak_mib": 4523,
+      "rss_peak_bytes": 3993837568,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.004361400002380833,
+    "inference_s": 42.623575799996615,
+    "end_to_end_s": 42.627937199998996,
+    "end_to_end_s_per_page": 42.627937199998996,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 42.627937199998996
+}

@@ -442,11 +442,16 @@ def _ocr_artifact_filename(doc_id: str, rendition: str) -> str:
 
 
 def _verify_shared_ocr_source(source: Path, split: str, jobs: list[tuple[str, str]],
-                              freeze: dict | None = None) -> dict:
+                              freeze: dict | None = None, pinned_run_sha256: str | None = None) -> dict:
+    if freeze is not None and pinned_run_sha256 is not None:
+        run_file = _ocr_source_dir(source).parent / "run.json"
+        if not run_file.is_file() or sha256(run_file) != pinned_run_sha256:
+            raise ValueError("shared OCR source metadata does not match the frozen run configuration")
     source_run = _ocr_source_run(source)
     if source_run.get("split") != split:
         raise ValueError(f"shared OCR source split {source_run.get('split')!r} does not match {split!r}")
-    if freeze is not None and (source_run.get("freeze") or {}).get("commit") != freeze.get("commit"):
+    if (freeze is not None and pinned_run_sha256 is None
+            and (source_run.get("freeze") or {}).get("commit") != freeze.get("commit")):
         raise ValueError("shared OCR source was produced under a different freeze commit")
     from .ocr import LINES_VERSION
     if source_run.get("ocr_lines_version", LINES_VERSION) != LINES_VERSION:
@@ -750,7 +755,10 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         raise SystemExit("nothing to run")
 
     input_documents = _verify_input_documents(dataset, manifest, cfg["pipeline"], jobs)
-    shared_ocr_run = (_verify_shared_ocr_source(ocr_artifacts, split, jobs, freeze)
+    pinned_ocr = cfg.get("shared_ocr_run_sha256")
+    if freeze is not None and pinned_ocr is not None and ocr_artifacts is None:
+        raise SystemExit("this frozen configuration requires its pinned --ocr-artifacts source")
+    shared_ocr_run = (_verify_shared_ocr_source(ocr_artifacts, split, jobs, freeze, pinned_ocr)
                       if ocr_artifacts is not None else None)
 
     if cfg["pipeline"] == "C-ocr-rules":

@@ -1,0 +1,20 @@
+{
+  "id": "B-ocr-medgemma2-e4b-iq2-m",
+  "pipeline": "B-OCR",
+  "description": "OCR artifact with coordinate-preserving layout text from PNG/scan pages -> language model (no vision projector) -> JSON (contract v1).",
+  "model_config": "experiments/EXP-001/configs/models/medgemma-2-e4b-it-ud-iq2_m.json",
+  "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "decoding": {
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900
+  },
+  "shared_ocr_run_sha256": "78f1f2a2fe0f03020ecc139367671211091e73a6e45981dcd6dace7f39dfcc80",
+  "official_plan": "experiments/EXP-001/configs/medgemma/official-plan.json"
+}

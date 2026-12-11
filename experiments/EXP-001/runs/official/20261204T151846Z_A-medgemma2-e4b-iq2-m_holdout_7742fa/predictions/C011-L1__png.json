@@ -1,0 +1,35 @@
+{
+  "doc_id": "C011-L1",
+  "rendition": "png",
+  "status": "error",
+  "raw_output": null,
+  "output": null,
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "error",
+      "error": "URLError(TimeoutError(10060, 'A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond', None, 10060, None))",
+      "raw_output": null,
+      "finish_reason": null,
+      "wall_s": 21.056303199999093,
+      "t0": 62433.7084821,
+      "t1": 62454.7647853,
+      "usage": null,
+      "timings": null,
+      "vram_peak_mib": 4529,
+      "rss_peak_bytes": 7371956224,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.005658199996105395,
+    "inference_s": 21.08073680000234,
+    "end_to_end_s": 21.086394999998447,
+    "end_to_end_s_per_page": 21.086394999998447,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 21.086394999998447
+}

@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "doc_id": "C001-L1",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "C001-L1",
+      "rendition": "scan"
+    }
+  ],
+  "repeats": 1
+}

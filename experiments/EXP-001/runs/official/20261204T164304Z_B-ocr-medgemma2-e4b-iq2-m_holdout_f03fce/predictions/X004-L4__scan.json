@@ -1,0 +1,329 @@
+{
+  "doc_id": "X004-L4",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"29-NOV-2025\",\n    \"report_date\": \"30-NOV-2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"WHITE CELL COUNT.\",\n      \"value\": \"6.1\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"RED CELL COUNT.\",\n      \"value\": \"3.65\",\n      \"unit\": \"10*12/L\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"HAEMOGLOBIN.\",\n      \"value\": \"141\",\n      \"unit\": \"G/L\",\n      \"reference_range\": \"135-180\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"HAEMATOCRIT.\",\n      \"value\": \"41.4\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"MEAN CELL VOLUME\",\n      \"value\": \"113.5\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"MEAN CELL HAEMOGLOBIN.\",\n      \"value\": \"44.6\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"PLATELET COUNT..\",\n      \"value\": \"302\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS %\",\n      \"value\": \"61.0\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES %\",\n      \"value\": \"29.2\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES %\",\n      \"value\": \"6.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS %\",\n      \"value\": \"2.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS %\",\n      \"value\": \"0.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS,ABSOLUTE.\",\n      \"value\": \"3.72\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"2.00-7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES, ABSOLUTE\",\n      \"value\": \"1.78\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES, ABSOLUTE.\",\n      \"value\": \"0.40\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.20-1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS, ABSOLUTE.\",\n      \"value\": \"0.16\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.04-0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS, ABSOLUTE.\",\n      \"value\": \"0.04\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"SODIUM..\",\n      \"value\": \"15\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"137-147\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"POTASSIUM...\",\n      \"value\": \"12.8\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"3.5-5.0\",\n      \"flag\": \"H\",\n      \"comment\": \">> Specimen slightly hemolyzed; potassium may be falsely elevated.\"\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"CHLORIDE..\",\n      \"value\": \"108\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"96-109\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"BICARBONATE\",\n      \"value\": \"35\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"25-33\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"ANION GAP.\",\n      \"value\": \"11\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"4-17\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"GLUCOSE.\",\n      \"value\": \"12.0\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": \"3.0-7.7\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"UREA.\",\n      \"value\": \"4.1\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"2.0-7.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"CREATININE\",\n      \"value\": \"105\",\n      \"unit\": \"UMOL/L\",\n      \"reference_range\": \"40-110\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"EGFR..\",\n      \"value\": \"54\",\n      \"unit\": \"ML/MIN/1.73M2\",\n      \"reference_range\": \">60\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"CALCIUM..\",\n      \"value\": \"2.50\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"2.25-2.65\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"PHOSPHATE.\",\n      \"value\": \"1.93\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"0.80-1.50\",\n      \"flag\": \"H\",\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"\n  ],\"inconsistencies\": []\n}",
+  "output": {
+    "document": {
+      "lab_name": "Meridian Pathology Services",
+      "collection_date": "29-NOV-2025",
+      "report_date": "30-NOV-2025"
+    },
+    "results": [
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "WHITE CELL COUNT.",
+        "value": "6.1",
+        "unit": "10*9/L",
+        "reference_range": "4.0-11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "RED CELL COUNT.",
+        "value": "3.65",
+        "unit": "10*12/L",
+        "reference_range": "4.20-6.00",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "HAEMOGLOBIN.",
+        "value": "141",
+        "unit": "G/L",
+        "reference_range": "135-180",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "HAEMATOCRIT.",
+        "value": "41.4",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "MEAN CELL VOLUME",
+        "value": "113.5",
+        "unit": "FL",
+        "reference_range": "80.0-98.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "MEAN CELL HAEMOGLOBIN.",
+        "value": "44.6",
+        "unit": "PG",
+        "reference_range": "27.0-35.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETEBLOOD COUNT",
+        "analyte": "PLATELET COUNT..",
+        "value": "302",
+        "unit": "10*9/L",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "NEUTROPHILS %",
+        "value": "61.0",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "LYMPHOCYTES %",
+        "value": "29.2",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "MONOCYTES %",
+        "value": "6.5",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "EOSINOPHILS %",
+        "value": "2.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "BASOPHILS %",
+        "value": "0.6",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "NEUTROPHILS,ABSOLUTE.",
+        "value": "3.72",
+        "unit": "10*9/L",
+        "reference_range": "2.00-7.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "LYMPHOCYTES, ABSOLUTE",
+        "value": "1.78",
+        "unit": "10*9/L",
+        "reference_range": "1.10-4.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "MONOCYTES, ABSOLUTE.",
+        "value": "0.40",
+        "unit": "10*9/L",
+        "reference_range": "0.20-1.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "EOSINOPHILS, ABSOLUTE.",
+        "value": "0.16",
+        "unit": "10*9/L",
+        "reference_range": "0.04-0.40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "BASOPHILS, ABSOLUTE.",
+        "value": "0.04",
+        "unit": "10*9/L",
+        "reference_range": "<0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "SODIUM..",
+        "value": "15",
+        "unit": "MMOL/L",
+        "reference_range": "137-147",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "POTASSIUM...",
+        "value": "12.8",
+        "unit": "MMOL/L",
+        "reference_range": "3.5-5.0",
+        "flag": "H",
+        "comment": ">> Specimen slightly hemolyzed; potassium may be falsely elevated."
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "CHLORIDE..",
+        "value": "108",
+        "unit": "MMOL/L",
+        "reference_range": "96-109",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "BICARBONATE",
+        "value": "35",
+        "unit": "MMOL/L",
+        "reference_range": "25-33",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "ANION GAP.",
+        "value": "11",
+        "unit": "MMOL/L",
+        "reference_range": "4-17",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "GLUCOSE.",
+        "value": "12.0",
+        "unit": "MG/DL",
+        "reference_range": "3.0-7.7",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "UREA.",
+        "value": "4.1",
+        "unit": "MMOL/L",
+        "reference_range": "2.0-7.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "CREATININE",
+        "value": "105",
+        "unit": "UMOL/L",
+        "reference_range": "40-110",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "EGFR..",
+        "value": "54",
+        "unit": "ML/MIN/1.73M2",
+        "reference_range": ">60",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "CALCIUM..",
+        "value": "2.50",
+        "unit": "MMOL/L",
+        "reference_range": "2.25-2.65",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CHEMISTRY PANEL",
+        "analyte": "PHOSPHATE.",
+        "value": "1.93",
+        "unit": "MMOL/L",
+        "reference_range": "0.80-1.50",
+        "flag": "H",
+        "comment": null
+      }
+    ],
+    "notes": [
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"29-NOV-2025\",\n    \"report_date\": \"30-NOV-2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"WHITE CELL COUNT.\",\n      \"value\": \"6.1\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"RED CELL COUNT.\",\n      \"value\": \"3.65\",\n      \"unit\": \"10*12/L\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"HAEMOGLOBIN.\",\n      \"value\": \"141\",\n      \"unit\": \"G/L\",\n      \"reference_range\": \"135-180\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"HAEMATOCRIT.\",\n      \"value\": \"41.4\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"MEAN CELL VOLUME\",\n      \"value\": \"113.5\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"MEAN CELL HAEMOGLOBIN.\",\n      \"value\": \"44.6\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETEBLOOD COUNT\",\n      \"analyte\": \"PLATELET COUNT..\",\n      \"value\": \"302\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS %\",\n      \"value\": \"61.0\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES %\",\n      \"value\": \"29.2\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES %\",\n      \"value\": \"6.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS %\",\n      \"value\": \"2.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS %\",\n      \"value\": \"0.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS,ABSOLUTE.\",\n      \"value\": \"3.72\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"2.00-7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES, ABSOLUTE\",\n      \"value\": \"1.78\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES, ABSOLUTE.\",\n      \"value\": \"0.40\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.20-1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS, ABSOLUTE.\",\n      \"value\": \"0.16\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"0.04-0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"BASOPHILS, ABSOLUTE.\",\n      \"value\": \"0.04\",\n      \"unit\": \"10*9/L\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"SODIUM..\",\n      \"value\": \"15\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"137-147\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"POTASSIUM...\",\n      \"value\": \"12.8\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"3.5-5.0\",\n      \"flag\": \"H\",\n      \"comment\": \">> Specimen slightly hemolyzed; potassium may be falsely elevated.\"\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"CHLORIDE..\",\n      \"value\": \"108\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"96-109\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"BICARBONATE\",\n      \"value\": \"35\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"25-33\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"ANION GAP.\",\n      \"value\": \"11\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"4-17\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"GLUCOSE.\",\n      \"value\": \"12.0\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": \"3.0-7.7\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"UREA.\",\n      \"value\": \"4.1\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"2.0-7.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"CREATININE\",\n      \"value\": \"105\",\n      \"unit\": \"UMOL/L\",\n      \"reference_range\": \"40-110\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"EGFR..\",\n      \"value\": \"54\",\n      \"unit\": \"ML/MIN/1.73M2\",\n      \"reference_range\": \">60\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"CALCIUM..\",\n      \"value\": \"2.50\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"2.25-2.65\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY PANEL\",\n      \"analyte\": \"PHOSPHATE.\",\n      \"value\": \"1.93\",\n      \"unit\": \"MMOL/L\",\n      \"reference_range\": \"0.80-1.50\",\n      \"flag\": \"H\",\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"\n  ],\"inconsistencies\": []\n}",
+      "finish_reason": "stop",
+      "wall_s": 53.172846399989794,
+      "t0": 69042.8914973,
+      "t1": 69096.0643437,
+      "usage": {
+        "completion_tokens": 2334,
+        "prompt_tokens": 1424,
+        "total_tokens": 3758,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1424,
+        "prompt_ms": 445.932,
+        "prompt_per_token_ms": 0.3131544943820225,
+        "prompt_per_second": 3193.311984786918,
+        "predicted_n": 2334,
+        "predicted_ms": 52661.571,
+        "predicted_per_token_ms": 22.57246935276468,
+        "predicted_per_second": 44.301754689392
+      },
+      "vram_peak_mib": 3051,
+      "rss_peak_bytes": 8236453888,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 3.6567932999932964,
+    "inference_s": 53.191125799989095,
+    "end_to_end_s": 56.84791909998239,
+    "end_to_end_s_per_page": 56.84791909998239,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 56.84791909998239,
+  "ocr_artifact": {
+    "path": "ocr/X004-L4__scan.ocr.json",
+    "digest": "86ed991949e33041536005b2cd4d5f09daa02f68b2e53cb89172be30047ac584",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/X004-L4_p1.jpg": "61feb0c012d92ed6853c6e5491810a90daf5ae18d4500fa559e6f19629411574"
+    },
+    "page_skew_deg": [
+      0.843
+    ]
+  },
+  "input_text_sha256": "e73724675cb04ebc6705e09fb7a899090a47785c2cf2b6f7e6850cb7c9060ee0"
+}

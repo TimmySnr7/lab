@@ -1,0 +1,240 @@
+{
+  "run_id": "20261204T150909Z_A-medgemma2-e4b-iq2-m_dev_f73322",
+  "kind": "development",
+  "official": false,
+  "pipeline": "A",
+  "run_config": {
+    "id": "A-medgemma2-e4b-iq2-m",
+    "pipeline": "A",
+    "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp, constrained decoding.",
+    "model_config": "experiments/EXP-001/configs/models/medgemma-2-e4b-it-ud-iq2_m.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "png",
+      "scan"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 900
+    }
+  },
+  "run_config_sha256": "e40462f7299108414fbcc6e29ff4283c6caa8cde1ca809deac8f7a4449563d86",
+  "model_config": {
+    "id": "medgemma-2-e4b-it-ud-iq2_m",
+    "family": "MedGemma 2 E4B-it",
+    "license": "HAI-DEF",
+    "source": {
+      "revision": "2b6419abdd5464520b48c3e62415c9f18e5dd2c2",
+      "repo": "unsloth/medgemma-2-E4B-it-GGUF"
+    },
+    "weights": {
+      "sha256": "cde46226c11d6b0b946bfdc8a8d0a730dbbbda3298b379ce838c5a093acefc51",
+      "file": "medgemma-2-E4B-it-UD-IQ2_M.gguf",
+      "bytes": 3545079008
+    },
+    "mmproj": {
+      "sha256": "20a9200140cd7d1d9fd53e050f78ea50b1c50aa8b53752f834e07e95bda0470e",
+      "file": "mmproj-F16.gguf",
+      "bytes": 990372800
+    },
+    "quantization": "UD-IQ2_M (weights), F16 (vision projector)",
+    "server": {
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--reasoning-budget",
+        "0",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "off"
+      ],
+      "gpu_layers": 99,
+      "ctx_size": 16384
+    }
+  },
+  "runtime_config": {
+    "id": "llama.cpp-b12686-win-cuda-12.4-x64",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "license": "MIT",
+    "release": "b12686",
+    "commit": "82dd97047",
+    "assets": [
+      {
+        "name": "llama-b12686-bin-win-cuda-12.4-x64.zip",
+        "sha256": "7aeb4f0e9cb0dca334e2eb9bbf9f54422b5427286d27937c5e8592ada4841de2",
+        "bytes": 358336894
+      },
+      {
+        "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+        "bytes": 391443627
+      }
+    ],
+    "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-b12686-win-cuda-12.4-x64",
+    "env_override": "OMAI_LLAMACPP_DIR"
+  },
+  "runtime_check": {
+    "n_files_verified": 56,
+    "n_links_verified": 0,
+    "manifest_sha256": "8bd203f36cde8c14204cb0391346070ea7077f0c8ea1b8eb4fabcedf4ea1a5ca"
+  },
+  "runtime_version_output": [
+    "version: 1.0.0-dev (build 12686, commit 82dd97047)",
+    "built with Clang 22.1.8 for Windows x86_64"
+  ],
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--medgemma-2-E4B-it-GGUF\\snapshots\\2b6419abdd5464520b48c3e62415c9f18e5dd2c2\\medgemma-2-E4B-it-UD-IQ2_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "--mmproj",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--medgemma-2-E4B-it-GGUF\\snapshots\\2b6419abdd5464520b48c3e62415c9f18e5dd2c2\\mmproj-F16.gguf",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "off"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "dev",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/png/C001-L1_p1.png": "747cb0c7d499461bb17ab0451925e8b0d8d67432293e799030adeb9544eaa0ad",
+      "docs/png/C001-L1_p2.png": "b6a2a07da5ad451b0c5743fc0a17c2347c6bbecd0554a6acc43b98e2cd928975",
+      "docs/scan/C001-L1_p1.jpg": "efdb6af163777ca94075b4f9d8fdd38cad993571ddb4ade341e8772ec1425447",
+      "docs/scan/C001-L1_p2.jpg": "014647ad1d87f9facf80fd2b07dd486f6935db086db69e0ca47779cb823f3c70"
+    }
+  },
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "n_jobs": 2,
+  "repeats": 1,
+  "freeze": null,
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900,
+    "json_schema_constrained": true
+  },
+  "started_utc": "2026-12-04T15:09:09+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-04T15:09:10+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 5998239744
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P8",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": "3.10.0",
+      "torch": null,
+      "onnxruntime": "1.32.0",
+      "pyclipper": "1.4.0",
+      "shapely": "2.2.0",
+      "pyyaml": "6.0.4",
+      "opencv-python-headless": "5.1.0.95"
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+      "dirty": true,
+      "error": null
+    }
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 4891,
+    "disk": {
+      "model_files_bytes": 4535451808,
+      "runtime_dir_bytes": 1408386424,
+      "model_runtime_bytes": 5943838232,
+      "ocr_model_bytes": 0,
+      "python_env_bytes": 375509793,
+      "deployment_bytes": 5943838232,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "download_bytes": 5285232329,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": null,
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 9.86864959999366,
+    "vram_peak_mib_during_load": 5910,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 47,
+      "n_document_fields_fabricated": 3,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"LABORATORY REPORT\",\n    \"collection_date\": \"2023-10-27\",\n    \"report_date\": \"2023-10-27\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"WBC\",\n      \"value\": \"5.2\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4.8\",\n      \"unit\": \"x10^6/uL\",\n      \"reference_range\": \"4.2-5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"HGB\",\n      \"value\": \"13.5\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"12.0-16.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"HCT\",\n      \"value\": \"41.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"36.0-48.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MCV\",\n      \"value\": \"88.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0-100.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MCH\",\n      \"value\": \"30.1\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-33.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MCHC\",\n      \"value\": \"33.5\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"32.0-36.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"RDW\",\n      \"value\": \"13.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"11.5-15.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"PLT\",\n      \"value\": \"250\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MPV\",\n      \"value\": \"8.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"7.5-11.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Neutrophils\",\n      \"value\": \"55\",\n      \"unit\": \"%\",\n      \"reference_range\": \"40-70\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Lymphocytes\",\n      \"value\": \"25\",\n      \"unit\": \"%\",\n      \"reference_range\": \"20-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Monocytes\",\n      \"value\": \"10\",\n      \"unit\": \"%\",\n      \"reference_range\": \"2-10\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Eosinophils\",\n      \"value\": \"3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"1-5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Basophils\",\n      \"value\": \"2\",\n      \"unit\": \"%\",\n      \"reference_range\": \"0-1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"95\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"70-100\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"BUN\",\n      \"value\": \"15\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"7-20\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.8\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.7-1.3\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Total Protein\",\n      \"value\": \"7.2\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"6.0-8.3\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Albumin\",\n      \"value\": \"4.1\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"3.5-5.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Bilirubin\",\n      \"value\": \"0.6\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.1-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"ALT\",\n      \"value\": \"25\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"7-56\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"AST\",\n      \"value\": \"22\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"10-40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"TSH\",\n      \"value\": \"1.5\",\n      \"unit\": \"mIU/L\",\n      \"reference_range\": \"0.4-4.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T4\",\n      \"value\": \"1.1\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.8-1.8\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T3\",\n      \"value\": \"0.7\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.6-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"9.5\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"8.5-10.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"4.2\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"3.5-5.1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"140\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"135-145\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"102\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"98-107\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"CO2\",\n      \"value\": \"28\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"22-30\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"10\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"8-12\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Urea\",\n      \"value\": \"15\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"7-20\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.8\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.7-1.3\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Bilirubin\",\n      \"value\": \"0.6\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.1-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"ALT\",\n      \"value\": \"25\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"7-56\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"AST\",\n      \"value\": \"22\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"10-40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"TSH\",\n      \"value\": \"1.5\",\n      \"unit\": \"mIU/L\",\n      \"reference_range\": \"0.4-4.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T4\",\n      \"value\": \"1.1\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.8-1.8\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T3\",\n      \"value\": \"0.7\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.6-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"9.5\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"8.5-10.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"4.2\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"3.5-5.1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"140\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"135-145\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"102\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"98-107\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"CO2\",\n      \"value\": \"28\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"22-30\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"10\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"8-12\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Urea\",\n      \"value\": \"15\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"7-20\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\"notes\": [],\"inconsistencies\": []\n}"
+    },
+    "server_rss_peak_bytes": 3796254720,
+    "pipeline_rss_peak_bytes": 3893219328,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 5914,
+    "vram_delta_mib_overall": 1023
+  },
+  "finished_utc": "2026-12-04T15:12:47+00:00"
+}

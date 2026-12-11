@@ -1,0 +1,19 @@
+{
+  "experiment": "EXP-001",
+  "batch": "medgemma-extension",
+  "description": "Three MedGemma configurations on the published LabSynth v1 reference split.",
+  "configurations": [
+    {
+      "id": "A-medgemma2-e4b-iq2-m",
+      "config": "experiments/EXP-001/configs/medgemma/A-medgemma2-e4b-iq2-m.json"
+    },
+    {
+      "id": "B-textlayer-medgemma2-e4b-iq2-m",
+      "config": "experiments/EXP-001/configs/medgemma/B-textlayer-medgemma2-e4b-iq2-m.json"
+    },
+    {
+      "id": "B-ocr-medgemma2-e4b-iq2-m",
+      "config": "experiments/EXP-001/configs/medgemma/B-ocr-medgemma2-e4b-iq2-m.json"
+    }
+  ]
+}
