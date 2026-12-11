@@ -43,7 +43,12 @@ Changed
 - A first freeze of these changes (`exp001-freeze-strata-json-1`, commit `7ce1a73`) was not used: its first
   holdout run (`B-textlayer-inkling2-mini-iq1-s-strata`) was stopped by hand about one minute after start, while
   the model was still loading and before any request, to restart the machine and run with more free RAM. No
-  response was produced. All Strata JSON-mode holdout runs use `exp001-freeze-strata-json-2`.
+  response was produced.
+- Under `exp001-freeze-strata-json-2` (commit `53cd325`), `B-textlayer-inkling2-mini-iq1-s-strata` completed. The
+  next run, `B-textlayer-qwen4-35b-a3b-compact-strata`, was interrupted after 31 of 32 documents by an automatic
+  operating-system restart for a security update (Windows Update, 2026-12-11 01:29); it was not scored. Nothing
+  was changed: the Qwen4 and page-image runs use `exp001-freeze-strata-json-3`, with operating-system updates
+  paused for the duration of the runs.
 - Provenance fixes: Strata's logs are copied from the point where the run started (the preset logs previously also
   contained earlier sessions), and the run records the sha256 of every file of the model pack's tokenizer/template
   directory and Strata's shared settings for the preset, if any.
