@@ -1,0 +1,330 @@
+{
+  "run_id": "20261204T151846Z_A-medgemma2-e4b-iq2-m_holdout_7742fa",
+  "kind": "official",
+  "official": true,
+  "pipeline": "A",
+  "run_config": {
+    "id": "A-medgemma2-e4b-iq2-m",
+    "pipeline": "A",
+    "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp, constrained decoding.",
+    "model_config": "experiments/EXP-001/configs/models/medgemma-2-e4b-it-ud-iq2_m.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "png",
+      "scan"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 900
+    },
+    "official_plan": "experiments/EXP-001/configs/medgemma/official-plan.json"
+  },
+  "run_config_sha256": "c4540404312ba600035e18fdac0a4a65e8d4da171ffa5b5d5833a34097eeae4f",
+  "model_config": {
+    "id": "medgemma-2-e4b-it-ud-iq2_m",
+    "family": "MedGemma 2 E4B-it",
+    "license": "HAI-DEF",
+    "source": {
+      "revision": "2b6419abdd5464520b48c3e62415c9f18e5dd2c2",
+      "repo": "unsloth/medgemma-2-E4B-it-GGUF"
+    },
+    "weights": {
+      "sha256": "cde46226c11d6b0b946bfdc8a8d0a730dbbbda3298b379ce838c5a093acefc51",
+      "file": "medgemma-2-E4B-it-UD-IQ2_M.gguf",
+      "bytes": 3545079008
+    },
+    "mmproj": {
+      "sha256": "20a9200140cd7d1d9fd53e050f78ea50b1c50aa8b53752f834e07e95bda0470e",
+      "file": "mmproj-F16.gguf",
+      "bytes": 990372800
+    },
+    "quantization": "UD-IQ2_M (weights), F16 (vision projector)",
+    "server": {
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--reasoning-budget",
+        "0",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "off"
+      ],
+      "gpu_layers": 99,
+      "ctx_size": 16384
+    }
+  },
+  "runtime_config": {
+    "id": "llama.cpp-b12686-win-cuda-12.4-x64",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "license": "MIT",
+    "release": "b12686",
+    "commit": "82dd97047",
+    "assets": [
+      {
+        "name": "llama-b12686-bin-win-cuda-12.4-x64.zip",
+        "sha256": "7aeb4f0e9cb0dca334e2eb9bbf9f54422b5427286d27937c5e8592ada4841de2",
+        "bytes": 358336894
+      },
+      {
+        "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+        "bytes": 391443627
+      }
+    ],
+    "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-b12686-win-cuda-12.4-x64",
+    "env_override": "OMAI_LLAMACPP_DIR"
+  },
+  "runtime_check": {
+    "n_files_verified": 56,
+    "n_links_verified": 0,
+    "manifest_sha256": "8bd203f36cde8c14204cb0391346070ea7077f0c8ea1b8eb4fabcedf4ea1a5ca"
+  },
+  "runtime_version_output": [
+    "version: 1.0.0-dev (build 12686, commit 82dd97047)",
+    "built with Clang 22.1.8 for Windows x86_64"
+  ],
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--medgemma-2-E4B-it-GGUF\\snapshots\\2b6419abdd5464520b48c3e62415c9f18e5dd2c2\\medgemma-2-E4B-it-UD-IQ2_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "--mmproj",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--medgemma-2-E4B-it-GGUF\\snapshots\\2b6419abdd5464520b48c3e62415c9f18e5dd2c2\\mmproj-F16.gguf",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "off"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "holdout",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/png/C007-L1_p1.png": "2c64e8399b60a9b524d8a60451bfe19d44e6f0e8386631b366eec250e8393ec1",
+      "docs/png/C007-L2_p1.png": "65a994b2be8c1b10cfbe5b7d6b86e1e13ba495d82cf821bc79422c79431f3c7e",
+      "docs/png/C007-L3_p1.png": "69e893d0da3cd0d4a6d1c108a1eff9e4d70a01d0a5ead96cf06957628ef81e24",
+      "docs/png/C007-L4_p1.png": "13b167a6ced3e8389367f062b012b94197c9d56a77cfa4fbeaab00d955d20b5e",
+      "docs/png/C008-L1_p1.png": "494c10039fb0ae2943089d36c00eeadc1387ea5b8e4f43b9c86715df00fe5eb6",
+      "docs/png/C008-L2_p1.png": "c7a61888b6fdfad2ebd0436b8bc8d15b5c7ebca103d2f81c98d3f4a152fd09df",
+      "docs/png/C008-L3_p1.png": "26cf77f6f0b58ebd7b9d09bbdb6da486e418e301d074d7d136091268e1ff0061",
+      "docs/png/C008-L4_p1.png": "5982434eb8a04d20987ac088c2a5c8cbd8c562998ac3a9fd79aa5ad247b3938c",
+      "docs/png/C009-L1_p1.png": "433f0ba808d3fb1a6e48d568bf5d8b76ff302803e24b48182d2ce6fb88cd48ac",
+      "docs/png/C009-L1_p2.png": "8420e83b7bbebc5062d755ba5b5ef37b4282ce698385d6287e19e2b3f5cdc523",
+      "docs/png/C009-L2_p1.png": "0ab4cc1cb6c02e61241bfd3f99e4aef9078366ac09de4f532499a48bd8f183fe",
+      "docs/png/C009-L2_p2.png": "5dc3add463698997c0b22eb8b64c6b52dd98d17e5b13b64ff37de2c14df4e45f",
+      "docs/png/C009-L3_p1.png": "8f222a8162ba465381e17187feb7ed5c48dae92b05eb00197d11915ecca58bdb",
+      "docs/png/C009-L3_p2.png": "8dc828cf7f20e65a5b4ad60bda9e603a3bd3be44fded31dfc8c9cb6e5cde5eb9",
+      "docs/png/C009-L4_p1.png": "b88862943819978e3d636357f3dedfff7610209986c00b09d9f0828d43ef1c9d",
+      "docs/png/C010-L1_p1.png": "c961b35a5d742d78b2df60ca6d73e6c37a01dfb811c65acd0727e07daad4c2d6",
+      "docs/png/C010-L2_p1.png": "48580eb61fd9ab54aaeae05289a312604fb467e63f41e30ba86dabbc20d51fb6",
+      "docs/png/C010-L3_p1.png": "22a9402cc7430fb000d42a4de10c2eff86e1d3b972c043873d90a793d5ece5bd",
+      "docs/png/C010-L4_p1.png": "1a5a809d41fda6bebd0feca679ec8c56815316b006e232ffc51c00b3e7a40dd5",
+      "docs/png/C011-L1_p1.png": "028779dfde3507e3bd95ae528e6c7c5b65831eb59bd4b02cbc8085ad5a0bd2c5",
+      "docs/png/C011-L2_p1.png": "a6916e5e22fd6110338344d516f1fa3b230f6d1da15fa2d1e98e9cacb7e7f506",
+      "docs/png/C011-L3_p1.png": "639064d648e5e8023369fb7061bb6ee03e08331e6abad40e439007bfd1ead24d",
+      "docs/png/C011-L4_p1.png": "62d3221c55bf4d75f48af169e6bf6346fbae070e417a34d97941ec192a54703d",
+      "docs/png/C012-L1_p1.png": "90969a87be47cf3047c640a44e97bc2a7fc169cd222a9d6b86c9fb012f14634f",
+      "docs/png/C012-L2_p1.png": "eb7c381667f006ed2d649531809671b220c56f633550dfb35ca819918dfe68a1",
+      "docs/png/C012-L3_p1.png": "7ba2c3b7de3ef1cfb40a1f6caf2b00307529ea58c4f5166a012b34d744645c62",
+      "docs/png/C012-L4_p1.png": "a6febb9fc236f85502307754f1924bf9da7b9d8452c8d28d398f8e780535b09e",
+      "docs/png/X003-L1_p1.png": "5ea520ad3837be576445a55342fc9960125c3b7ecdf2126235b34cbe147a73ba",
+      "docs/png/X003-L2_p1.png": "d7747512bee8da83336476568609aa0b7b7b4b7d499aabc39e3a164927cc94f3",
+      "docs/png/X003-L3_p1.png": "3a71bbfb80b22150951b5c78c2066e063f819a90f98a2710ac009b09db6ec2ed",
+      "docs/png/X003-L4_p1.png": "5eae89eaf26a17fd364c7d984bbf2d3d2a93c1fdb19efc17fa6d98163709b30a",
+      "docs/png/X004-L1_p1.png": "212695fbb9872bc8427f6c11c5e348aabd1d89da025fcf36612725619a47e7fb",
+      "docs/png/X004-L2_p1.png": "6e0abe9e745e73632f3843ec0177e3c4fcbe70ec6df660906051e4a23b261e55",
+      "docs/png/X004-L3_p1.png": "ac91ed585dc1c1722623552da283a33f64df75505dc33fc5402969aee2730d8c",
+      "docs/png/X004-L4_p1.png": "45216c03d70a44bb82feb0ff932c1bd35c53309d4567002142e8802db589ddcf",
+      "docs/scan/C007-L1_p1.jpg": "625a6623e4964451841ce4d5d2fddcb402e07bd3aa69764afe84c291c53260e8",
+      "docs/scan/C007-L2_p1.jpg": "ec57db2a7a1ea692dc333132f612d1b74509326ed1d52129f8fb17f59cf59ba1",
+      "docs/scan/C007-L3_p1.jpg": "9552d6e04778ebb8cf11b267d79e968defcfdfd2a3df51e9119e6beafae1f3d1",
+      "docs/scan/C007-L4_p1.jpg": "1c609f7629543a3e25d147be8f7e777ef195797f72d1e982c8d98800bb8d90b7",
+      "docs/scan/C008-L1_p1.jpg": "16e2533cd7f9064843d25fbb90ece48c5ee51d09ae9c4deac6f520bb8445588e",
+      "docs/scan/C008-L2_p1.jpg": "00ce1ece123fe104f5cec0147cc00e16537371d357968499d58a9dce218662a1",
+      "docs/scan/C008-L3_p1.jpg": "6c2c00fdbd53704880417bf3f9e95173bf00fa82986548542428f8c10486d9e3",
+      "docs/scan/C008-L4_p1.jpg": "d9019b92fc2af299bdf7c0b9fafb996c14286101dc040ddd6c5324fd91309fd4",
+      "docs/scan/C009-L1_p1.jpg": "d463d04e7ad3c2dab8cda21a4084fe512bcb44f6d1e48f94aba0c85a6820ea38",
+      "docs/scan/C009-L1_p2.jpg": "05297945af26aae897000c88da439165cd7099737bda60f8a3d5da85fd78563e",
+      "docs/scan/C009-L2_p1.jpg": "dc222cd718bf6abca9cc3062c9f1385314a8a4e599c9eef195a15410f4939721",
+      "docs/scan/C009-L2_p2.jpg": "fb6a1fc085e24c08e98f8faf49dccab01d2c9e395506a2a21f2adbaf71244293",
+      "docs/scan/C009-L3_p1.jpg": "a00291d8fec061fb08b5fc5ce08de5c0ff792636b0c771e158274766b1203d3a",
+      "docs/scan/C009-L3_p2.jpg": "1b126e9f289f4b9b485cdcf88bedcf4fac7641c2cfa1aca2aaaedaf869368bb1",
+      "docs/scan/C009-L4_p1.jpg": "83f689927d07fd8a2462525a747c6e6d4b8eaa4034f11f106f8e2fca6a1e2c96",
+      "docs/scan/C010-L1_p1.jpg": "332955ce331431aa9b0b0f88759427d70b796fbeb7711dc7949a34f9b81eece5",
+      "docs/scan/C010-L2_p1.jpg": "616ee1a4828f5f8b75ef72f6aedc8c96d4b38df477401e80e5d1baac3ba78f71",
+      "docs/scan/C010-L3_p1.jpg": "4b3b7a9e17279dc2a964dcc016f605f1b898147ac63e0184d7957aacf6fcbb2a",
+      "docs/scan/C010-L4_p1.jpg": "269f34a5f1112b2c309d1fbc4829459e505d0eb03b38a8f404ed389748d6005a",
+      "docs/scan/C011-L1_p1.jpg": "d88cd877aa806917075b04e7287da9651b8f5aa82d0723851058719e3cf08602",
+      "docs/scan/C011-L2_p1.jpg": "a078510d1bad4cb4dfee72e64f5584767847a04b7e2ca2611873e41498b7cfe5",
+      "docs/scan/C011-L3_p1.jpg": "fe110e518541b8562f6b9f34bcd9ae7222401efd171baff2cfea6bbad2982964",
+      "docs/scan/C011-L4_p1.jpg": "5305626ac21565a4c3052fa23b3ad238e7eb1858b0774add7b473df142bcee09",
+      "docs/scan/C012-L1_p1.jpg": "71261258903a57a1577fc8759a1ec5662218b81f3afefc32b7d4a2061a05db2d",
+      "docs/scan/C012-L2_p1.jpg": "b26f3ea38add5eee3150814a19f3f8b4b729327fe700fbe865696480deb751f1",
+      "docs/scan/C012-L3_p1.jpg": "4a5fb2390573ffda7a232ca08e859eb71bf0254bc8763673e9659beb4759d66a",
+      "docs/scan/C012-L4_p1.jpg": "698c8980d0119927fdaf529f33901609b75968eafb925dbb01e177e5d47e2ab7",
+      "docs/scan/X003-L1_p1.jpg": "384f31b83ed13d4398c20de4fcfacdc38dd36b803778fff75c5c98c4b57f9712",
+      "docs/scan/X003-L2_p1.jpg": "89612a464d677126f3ad80d281ca540cbce2fca2fb6261f2b597434129dfb51f",
+      "docs/scan/X003-L3_p1.jpg": "4ebe37e71573c21b687382b07fd0aafa6376f1098606d855321e23b66b4dc11b",
+      "docs/scan/X003-L4_p1.jpg": "799f87b584d12980e51e2b55bb970b2734d4d1200b54382a9b52ede90c1e1bdb",
+      "docs/scan/X004-L1_p1.jpg": "d806274280d16ea77864eedf9b03ddac21c060c10da69a32ce804aa943e104f6",
+      "docs/scan/X004-L2_p1.jpg": "677b5685df2bac7280b0d0ef4479b6e2775d0e1bb0ba66f74e8ce5b93d5b150d",
+      "docs/scan/X004-L3_p1.jpg": "57e053514205f06ea726900088b108ce552514119974e238084027e43e757cd1",
+      "docs/scan/X004-L4_p1.jpg": "61feb0c012d92ed6853c6e5491810a90daf5ae18d4500fa559e6f19629411574"
+    }
+  },
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "n_jobs": 64,
+  "repeats": 1,
+  "freeze": {
+    "freeze_tags": [
+      "exp001-freeze-medgemma-1"
+    ],
+    "commit": "184684d7e9f7b497a575e59e4d439dd43a7fe050",
+    "tag_objects": {
+      "exp001-freeze-medgemma-1": "52bc23fe78c114548ef5ff0fe39b2b1655c4392c"
+    },
+    "official_plan": {
+      "path": "experiments/EXP-001/configs/medgemma/official-plan.json",
+      "sha256": "2950b295757d307b54bd2cf8f38396bb0cbb76147c027cf8cb7d5a81baf4fd7a",
+      "config_ids": [
+        "A-medgemma2-e4b-iq2-m",
+        "B-textlayer-medgemma2-e4b-iq2-m",
+        "B-ocr-medgemma2-e4b-iq2-m"
+      ]
+    },
+    "scoring": {
+      "scorer_version": "1.0.0",
+      "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+      "output_schema": "extraction-1",
+      "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2"
+    }
+  },
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900,
+    "json_schema_constrained": true
+  },
+  "started_utc": "2026-12-04T15:18:46+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-04T15:18:48+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 8597676032
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P3",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": "3.10.0",
+      "torch": null,
+      "onnxruntime": "1.32.0",
+      "pyclipper": "1.4.0",
+      "shapely": "2.2.0",
+      "pyyaml": "6.0.4",
+      "opencv-python-headless": "5.1.0.95"
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "184684d7e9f7b497a575e59e4d439dd43a7fe050",
+      "dirty": false,
+      "error": null
+    }
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 0,
+    "disk": {
+      "model_files_bytes": 4535451808,
+      "runtime_dir_bytes": 1408386424,
+      "model_runtime_bytes": 5943838232,
+      "ocr_model_bytes": 0,
+      "python_env_bytes": 384786273,
+      "deployment_bytes": 5943838232,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "download_bytes": 5285232329,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": null,
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 4.863404900002934,
+    "vram_peak_mib_during_load": 4115,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 47,
+      "n_document_fields_fabricated": 3,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"LABORATORY REPORT\",\n    \"collection_date\": \"2023-10-27\",\n    \"report_date\": \"2023-10-27\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"WBC\",\n      \"value\": \"5.2\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4.8\",\n      \"unit\": \"x10^6/uL\",\n      \"reference_range\": \"4.2-5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"HGB\",\n      \"value\": \"13.5\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"12.0-16.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"HCT\",\n      \"value\": \"41.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"36.0-48.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MCV\",\n      \"value\": \"88.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0-100.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MCH\",\n      \"value\": \"30.1\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-33.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MCHC\",\n      \"value\": \"33.5\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"32.0-36.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"RDW\",\n      \"value\": \"13.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"11.5-15.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"PLT\",\n      \"value\": \"250\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"MPV\",\n      \"value\": \"8.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"7.5-11.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Neutrophils\",\n      \"value\": \"55\",\n      \"unit\": \"%\",\n      \"reference_range\": \"40-70\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Lymphocytes\",\n      \"value\": \"25\",\n      \"unit\": \"%\",\n      \"reference_range\": \"20-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Monocytes\",\n      \"value\": \"10\",\n      \"unit\": \"%\",\n      \"reference_range\": \"2-10\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Eosinophils\",\n      \"value\": \"3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"1-5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"HEMATOLOGY\",\n      \"analyte\": \"Basophils\",\n      \"value\": \"2\",\n      \"unit\": \"%\",\n      \"reference_range\": \"0-1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"95\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"70-100\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"BUN\",\n      \"value\": \"15\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"7-20\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.8\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.7-1.3\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Total Protein\",\n      \"value\": \"7.2\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"6.0-8.3\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Albumin\",\n      \"value\": \"4.1\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"3.5-5.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Bilirubin\",\n      \"value\": \"0.6\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.1-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"ALT\",\n      \"value\": \"25\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"7-56\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"AST\",\n      \"value\": \"22\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"10-40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"TSH\",\n      \"value\": \"1.5\",\n      \"unit\": \"mIU/L\",\n      \"reference_range\": \"0.4-4.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T4\",\n      \"value\": \"1.1\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.8-1.8\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T3\",\n      \"value\": \"0.7\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.6-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"9.5\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"8.5-10.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"4.2\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"3.5-5.1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"140\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"135-145\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"102\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"98-107\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"CO2\",\n      \"value\": \"28\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"22-30\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"10\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"8-12\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Urea\",\n      \"value\": \"15\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"7-20\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.8\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.7-1.3\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Bilirubin\",\n      \"value\": \"0.6\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"0.1-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"ALT\",\n      \"value\": \"25\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"7-56\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"AST\",\n      \"value\": \"22\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"10-40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"TSH\",\n      \"value\": \"1.5\",\n      \"unit\": \"mIU/L\",\n      \"reference_range\": \"0.4-4.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T4\",\n      \"value\": \"1.1\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.8-1.8\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"T3\",\n      \"value\": \"0.7\",\n      \"unit\": \"ng/dL\",\n      \"reference_range\": \"0.6-1.2\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"9.5\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"8.5-10.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"4.2\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"3.5-5.1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"140\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"135-145\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"102\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"98-107\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"CO2\",\n      \"value\": \"28\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"22-30\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"10\",\n      \"unit\": \"mEq/L\",\n      \"reference_range\": \"8-12\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CHEMISTRY\",\n      \"analyte\": \"Urea\",\n      \"value\": \"15\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"7-20\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\"notes\": [],\"inconsistencies\": []\n}"
+    },
+    "server_rss_peak_bytes": 8439967744,
+    "pipeline_rss_peak_bytes": 8521830400,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 4529,
+    "vram_delta_mib_overall": 4529
+  },
+  "finished_utc": "2026-12-04T16:15:30+00:00"
+}

@@ -1,0 +1,43 @@
+{
+ "scorer_version": "1.0.0",
+ "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+ "output_schema": "extraction-1",
+ "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2",
+ "dataset": {
+  "dir": "<repo>/datasets/labsynth/v1",
+  "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "expected_by_run": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "files_used": {
+   "annotations/C001-L1.layout.json": "4597603c7a6dc57b55fe1bff7bbc505b9616515dbcb54c0dff05e069948c954d",
+   "gt/C001-L1.json": "68b0b125aef1f5a104e7e1d870ec728937ddc9955c9407a72ebd93c97e3acfb7"
+  }
+ },
+ "run": {
+  "run.json": "2955ba3751bcbc6037121ff0986e6fd386bea9325ff69c9937ae2e376aeeee8e",
+  "jobs.json": "9eedb3edcf28ba0efd21ec723e1b223ceae662285a628290b88d65fd531ecfbd"
+ },
+ "predictions": {
+  "C001-L1__png.json": "eecb40ea2f668d9491298479142f1e3bb7220fffe1479d999d4920b0b8f59fa2",
+  "C001-L1__scan.json": "6d8d7d818c386e1e9e45192a4cd8fa4ed95b64210883dbb980be189e0e9990b1"
+ },
+ "artifacts": {
+  "ocr/C001-L1__png.ocr.json": "2b4d6db66122587d7a240c5861c389d02c5d8fc93efa4dba7e5d0565f9efe3dc",
+  "ocr/C001-L1__scan.ocr.json": "50b41f209ffdb179549ace0a82cbb927572a22f95018e8e50c6ce37ec833c6d2",
+  "ocr/__blank__.ocr.json": "7a0e566fd6659a5e9f06046c274051df650b59cda287c2ea3a11936e08f27ae0"
+ },
+ "outputs": {
+  "records.jsonl": "4c3e70f14d794d35f52d020ce31d1e12cde2ea82fc0114f17bbe6752c155149e",
+  "documents.jsonl": "e4e87452caedbcbab37cfa45ed28cd394a6883fb2d08bfc3dc717911937639f5",
+  "anomalies.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "aggregate.json": "6664c8b2352e2d6027af22b3071de39f32f1b18f5b89b20980ca0554e77fb0f7"
+ },
+ "input_documents": {
+  "verified_at_score_time": true,
+  "n_files": 4,
+  "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e"
+ },
+ "responses": {
+  "C001-L1__png__a1_p1.json": "e5089be24b93388a77a06086e0f9034c5ceeee7c7b09744329527a1dabd1bc8f",
+  "C001-L1__scan__a1_p1.json": "176c1a148ea5c7b3300d44ff1e904f2864c6d86f156db9333578587e811086c2"
+ }
+}
