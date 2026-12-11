@@ -1,0 +1,337 @@
+{
+  "doc_id": "C012-L1",
+  "rendition": "pdf",
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":\"Cedar Hollow Community Lab\",\"collection_date\":\"2026-07-10\",\"report_date\":\"2026-07-12\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"White Cell Count\",\"value\":\"6.3\",\"unit\":\"10^9/L\",\"reference_range\":\"4.0 - 11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Red Cell Count\",\"value\":\"5.34\",\"unit\":\"10^12/L\",\"reference_range\":\"4.20 - 6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haemoglobin\",\"value\":\"165\",\"unit\":\"g/L\",\"reference_range\":\"135 - 180\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haematocrit\",\"value\":\"50.1\",\"unit\":\"%\",\"reference_range\":\"38.0 - 52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Volume\",\"value\":\"93.9\",\"unit\":\"fL\",\"reference_range\":\"80.0 - 98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Haemoglobin\",\"value\":\"30.9\",\"unit\":\"pg\",\"reference_range\":\"27.0 - 35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelet Count\",\"value\":\"311\",\"unit\":\"10^9/L\",\"reference_range\":\"150 - 450\",\"flag\":null,\"comment\":\"Platelet clumps seen; count may be underestimated.\"},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils %\",\"value\":\"62.8\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes %\",\"value\":\"27.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes %\",\"value\":\"5.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils %\",\"value\":\"3.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils %\",\"value\":\"0.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils, Absolute\",\"value\":\"3.96\",\"unit\":\"10^9/L\",\"reference_range\":\"2.00 - 7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes, Absolute\",\"value\":\"1.74\",\"unit\":\"10^9/L\",\"reference_range\":\"1.10 - 4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes, Absolute\",\"value\":\"0.36\",\"unit\":\"10^9/L\",\"reference_range\":\"0.20 - 1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils, Absolute\",\"value\":\"0.20\",\"unit\":\"10^9/L\",\"reference_range\":\"0.04 - 0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils, Absolute\",\"value\":\"0.04\",\"unit\":\"10^9/L\",\"reference_range\":\"< 0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Color\",\"value\":\"Dark Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Appearance\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Specific Gravity\",\"value\":\"1.009\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"pH\",\"value\":\"7.0\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Protein\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Glucose\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Ketones\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Blood\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Nitrite\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Leukocyte Esterase\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"WBC\",\"value\":\"0\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"RBC\",\"value\":\"0\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\"Microscopy performed on request.\"],\"inconsistencies\":[{\"analyte\":\"Neutrophils %\",\"description\":\"The differential percentages (62.8 + 27.6 + 5.7 + 3.2 + 0.7) sum to 100.0%, which is correct; however, the absolute values do not match the percentages applied to the WBC count of 6.3 × 10^9/L. For example, Neutrophils % = 62.8% of 6.3 = 3.95, but the printed absolute value is 3.96; Lymphocytes % = 27.6% of 6.3 = 1.74, which matches; Monocytes % = 5.7% of 6.3 = 0.36, which matches; Eosinophils % = 3.2% of 6.3 = 0.20, which matches; Basophils % = 0.7% of 6.3 = 0.04, which matches. The Neutrophils absolute value (3.96) is slightly inconsistent with the percentage calculation (3.95).\"}]}",
+  "output": {
+    "document": {
+      "lab_name": "Cedar Hollow Community Lab",
+      "collection_date": "2026-07-10",
+      "report_date": "2026-07-12"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "White Cell Count",
+        "value": "6.3",
+        "unit": "10^9/L",
+        "reference_range": "4.0 - 11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Red Cell Count",
+        "value": "5.34",
+        "unit": "10^12/L",
+        "reference_range": "4.20 - 6.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haemoglobin",
+        "value": "165",
+        "unit": "g/L",
+        "reference_range": "135 - 180",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haematocrit",
+        "value": "50.1",
+        "unit": "%",
+        "reference_range": "38.0 - 52.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Volume",
+        "value": "93.9",
+        "unit": "fL",
+        "reference_range": "80.0 - 98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Haemoglobin",
+        "value": "30.9",
+        "unit": "pg",
+        "reference_range": "27.0 - 35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelet Count",
+        "value": "311",
+        "unit": "10^9/L",
+        "reference_range": "150 - 450",
+        "flag": null,
+        "comment": "Platelet clumps seen; count may be underestimated."
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils %",
+        "value": "62.8",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes %",
+        "value": "27.6",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes %",
+        "value": "5.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils %",
+        "value": "3.2",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils %",
+        "value": "0.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils, Absolute",
+        "value": "3.96",
+        "unit": "10^9/L",
+        "reference_range": "2.00 - 7.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes, Absolute",
+        "value": "1.74",
+        "unit": "10^9/L",
+        "reference_range": "1.10 - 4.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes, Absolute",
+        "value": "0.36",
+        "unit": "10^9/L",
+        "reference_range": "0.20 - 1.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils, Absolute",
+        "value": "0.20",
+        "unit": "10^9/L",
+        "reference_range": "0.04 - 0.40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils, Absolute",
+        "value": "0.04",
+        "unit": "10^9/L",
+        "reference_range": "< 0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Color",
+        "value": "Dark Yellow",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Appearance",
+        "value": "Clear",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Specific Gravity",
+        "value": "1.009",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "pH",
+        "value": "7.0",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Protein",
+        "value": "Negative",
+        "unit": "Negative",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Glucose",
+        "value": "Negative",
+        "unit": "Negative",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Ketones",
+        "value": "Negative",
+        "unit": "Negative",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Blood",
+        "value": "Negative",
+        "unit": "Negative",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Nitrite",
+        "value": "Negative",
+        "unit": "Negative",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Leukocyte Esterase",
+        "value": "Negative",
+        "unit": "Negative",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "WBC",
+        "value": "0",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "RBC",
+        "value": "0",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Microscopy performed on request."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Neutrophils %",
+        "description": "The differential percentages (62.8 + 27.6 + 5.7 + 3.2 + 0.7) sum to 100.0%, which is correct; however, the absolute values do not match the percentages applied to the WBC count of 6.3 × 10^9/L. For example, Neutrophils % = 62.8% of 6.3 = 3.95, but the printed absolute value is 3.96; Lymphocytes % = 27.6% of 6.3 = 1.74, which matches; Monocytes % = 5.7% of 6.3 = 0.36, which matches; Eosinophils % = 3.2% of 6.3 = 0.20, which matches; Basophils % = 0.7% of 6.3 = 0.04, which matches. The Neutrophils absolute value (3.96) is slightly inconsistent with the percentage calculation (3.95)."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\"document\":{\"lab_name\":\"Cedar Hollow Community Lab\",\"collection_date\":\"2026-07-10\",\"report_date\":\"2026-07-12\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"White Cell Count\",\"value\":\"6.3\",\"unit\":\"10^9/L\",\"reference_range\":\"4.0 - 11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Red Cell Count\",\"value\":\"5.34\",\"unit\":\"10^12/L\",\"reference_range\":\"4.20 - 6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haemoglobin\",\"value\":\"165\",\"unit\":\"g/L\",\"reference_range\":\"135 - 180\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haematocrit\",\"value\":\"50.1\",\"unit\":\"%\",\"reference_range\":\"38.0 - 52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Volume\",\"value\":\"93.9\",\"unit\":\"fL\",\"reference_range\":\"80.0 - 98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Haemoglobin\",\"value\":\"30.9\",\"unit\":\"pg\",\"reference_range\":\"27.0 - 35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelet Count\",\"value\":\"311\",\"unit\":\"10^9/L\",\"reference_range\":\"150 - 450\",\"flag\":null,\"comment\":\"Platelet clumps seen; count may be underestimated.\"},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils %\",\"value\":\"62.8\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes %\",\"value\":\"27.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes %\",\"value\":\"5.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils %\",\"value\":\"3.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils %\",\"value\":\"0.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils, Absolute\",\"value\":\"3.96\",\"unit\":\"10^9/L\",\"reference_range\":\"2.00 - 7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes, Absolute\",\"value\":\"1.74\",\"unit\":\"10^9/L\",\"reference_range\":\"1.10 - 4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes, Absolute\",\"value\":\"0.36\",\"unit\":\"10^9/L\",\"reference_range\":\"0.20 - 1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils, Absolute\",\"value\":\"0.20\",\"unit\":\"10^9/L\",\"reference_range\":\"0.04 - 0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils, Absolute\",\"value\":\"0.04\",\"unit\":\"10^9/L\",\"reference_range\":\"< 0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Color\",\"value\":\"Dark Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Appearance\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Specific Gravity\",\"value\":\"1.009\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"pH\",\"value\":\"7.0\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Protein\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Glucose\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Ketones\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Blood\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Nitrite\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Leukocyte Esterase\",\"value\":\"Negative\",\"unit\":\"Negative\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"WBC\",\"value\":\"0\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"RBC\",\"value\":\"0\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\"Microscopy performed on request.\"],\"inconsistencies\":[{\"analyte\":\"Neutrophils %\",\"description\":\"The differential percentages (62.8 + 27.6 + 5.7 + 3.2 + 0.7) sum to 100.0%, which is correct; however, the absolute values do not match the percentages applied to the WBC count of 6.3 × 10^9/L. For example, Neutrophils % = 62.8% of 6.3 = 3.95, but the printed absolute value is 3.96; Lymphocytes % = 27.6% of 6.3 = 1.74, which matches; Monocytes % = 5.7% of 6.3 = 0.36, which matches; Eosinophils % = 3.2% of 6.3 = 0.20, which matches; Basophils % = 0.7% of 6.3 = 0.04, which matches. The Neutrophils absolute value (3.96) is slightly inconsistent with the percentage calculation (3.95).\"}]}",
+      "finish_reason": "stop",
+      "reasoning_content": null,
+      "wall_s": 145.30607060000057,
+      "t0": 8044.3858255,
+      "t1": 8189.6918961,
+      "usage": {
+        "prompt_tokens": 2009,
+        "completion_tokens": 2436,
+        "total_tokens": 4445,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2009,
+        "prompt_ms": 19148.7,
+        "prompt_per_token_ms": 9.531,
+        "prompt_per_second": 104.9,
+        "predicted_n": 2436,
+        "predicted_ms": 126088.8,
+        "predicted_per_token_ms": 51.761,
+        "predicted_per_second": 19.3,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "vram_peak_mib": 3689,
+      "rss_peak_bytes": 7043649536,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.019351300000380434,
+    "inference_s": 145.3237810999999,
+    "end_to_end_s": 145.3431324000003,
+    "end_to_end_s_per_page": 145.3431324000003,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 145.3431324000003,
+  "input_text_sha256": "480e6e3d1f89e7f61d86e2637c7ff3172cafd5b5ca05c60dbcea685e8a5de742"
+}

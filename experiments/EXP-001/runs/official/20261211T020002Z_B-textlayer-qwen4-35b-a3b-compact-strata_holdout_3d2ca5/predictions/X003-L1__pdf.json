@@ -1,0 +1,355 @@
+{
+  "doc_id": "X003-L1",
+  "rendition": "pdf",
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":\"Harbor Point Medical Laboratory\",\"collection_date\":\"2025-09-20\",\"report_date\":\"2025-09-20\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"WBC\",\"value\":\"8.8\",\"unit\":\"10^3/uL\",\"reference_range\":\"4.0 - 11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"RBC\",\"value\":\"5.80\",\"unit\":\"10^6/uL\",\"reference_range\":\"4.20 - 6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hemoglobin\",\"value\":\"17.0\",\"unit\":\"g/dL\",\"reference_range\":\"13.5 - 18.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hematocrit\",\"value\":\"52.8\",\"unit\":\"%\",\"reference_range\":\"38.0 - 52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCV\",\"value\":\"91.1\",\"unit\":\"fL\",\"reference_range\":\"80.0 - 98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCH\",\"value\":\"35.3\",\"unit\":\"pg\",\"reference_range\":\"27.0 - 35.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelets\",\"value\":\"298\",\"unit\":\"10^3/uL\",\"reference_range\":\"150 - 450\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"15\",\"unit\":\"mmol/L\",\"reference_range\":\"137 - 147\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"6.2\",\"unit\":\"mmol/L\",\"reference_range\":\"3.5 - 5.0\",\"flag\":null,\"comment\":\"Specimen slightly hemolyzed; potassium may be falsely elevated.\"},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"97\",\"unit\":\"mmol/L\",\"reference_range\":\"96 - 109\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"31\",\"unit\":\"mmol/L\",\"reference_range\":\"25 - 33\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"24\",\"unit\":\"mmol/L\",\"reference_range\":\"4 - 17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"94\",\"unit\":\"mg/dL\",\"reference_range\":\"54 - 139\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea Nitrogen (BUN)\",\"value\":\"10\",\"unit\":\"mg/dL\",\"reference_range\":\"6 - 20\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"3.40\",\"unit\":\"mg/dL\",\"reference_range\":\"0.45 - 1.24\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\">90\",\"unit\":\"mL/min/1.73m2\",\"reference_range\":\"> 60\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"9.6\",\"unit\":\"mg/dL\",\"reference_range\":\"9.0 - 10.6\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"4.1\",\"unit\":\"mg/dL\",\"reference_range\":\"2.5 - 4.6\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Color\",\"value\":\"Dark Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Appearance\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Specific Gravity\",\"value\":\"1.017\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"pH\",\"value\":\"11.5\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Protein\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Glucose\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Ketones\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Blood\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Nitrite\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Leukocyte Esterase\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"WBC\",\"value\":\"3\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"RBC\",\"value\":\"1\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"Sodium\",\"description\":\"Value 15 is far below the reference range 137 - 147 and is flagged L, but 15 mmol/L is not a physiologically plausible sodium concentration.\"},{\"analyte\":\"eGFR\",\"description\":\"eGFR is reported as >90, but creatinine is 3.40 mg/dL (flagged H); a creatinine of 3.40 mg/dL would produce an eGFR well below 60, making >90 inconsistent.\"},{\"analyte\":\"Anion Gap\",\"description\":\"Anion Gap is reported as 24, but the printed Sodium (15), Chloride (97), and Bicarbonate (31) yield Na - Cl - HCO = 15 - 97 - 31 = -13, which does not match the printed value of 24.\"}]}",
+  "output": {
+    "document": {
+      "lab_name": "Harbor Point Medical Laboratory",
+      "collection_date": "2025-09-20",
+      "report_date": "2025-09-20"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "8.8",
+        "unit": "10^3/uL",
+        "reference_range": "4.0 - 11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "5.80",
+        "unit": "10^6/uL",
+        "reference_range": "4.20 - 6.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "17.0",
+        "unit": "g/dL",
+        "reference_range": "13.5 - 18.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "52.8",
+        "unit": "%",
+        "reference_range": "38.0 - 52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "91.1",
+        "unit": "fL",
+        "reference_range": "80.0 - 98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "35.3",
+        "unit": "pg",
+        "reference_range": "27.0 - 35.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "298",
+        "unit": "10^3/uL",
+        "reference_range": "150 - 450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "15",
+        "unit": "mmol/L",
+        "reference_range": "137 - 147",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "6.2",
+        "unit": "mmol/L",
+        "reference_range": "3.5 - 5.0",
+        "flag": null,
+        "comment": "Specimen slightly hemolyzed; potassium may be falsely elevated."
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "97",
+        "unit": "mmol/L",
+        "reference_range": "96 - 109",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "31",
+        "unit": "mmol/L",
+        "reference_range": "25 - 33",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "24",
+        "unit": "mmol/L",
+        "reference_range": "4 - 17",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "94",
+        "unit": "mg/dL",
+        "reference_range": "54 - 139",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea Nitrogen (BUN)",
+        "value": "10",
+        "unit": "mg/dL",
+        "reference_range": "6 - 20",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "3.40",
+        "unit": "mg/dL",
+        "reference_range": "0.45 - 1.24",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": ">90",
+        "unit": "mL/min/1.73m2",
+        "reference_range": "> 60",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "9.6",
+        "unit": "mg/dL",
+        "reference_range": "9.0 - 10.6",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "4.1",
+        "unit": "mg/dL",
+        "reference_range": "2.5 - 4.6",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Color",
+        "value": "Dark Yellow",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Appearance",
+        "value": "Clear",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Specific Gravity",
+        "value": "1.017",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "pH",
+        "value": "11.5",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Protein",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Glucose",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Ketones",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Blood",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Nitrite",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Leukocyte Esterase",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "WBC",
+        "value": "3",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "RBC",
+        "value": "1",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Results should be interpreted in conjunction with clinical findings.",
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Sodium",
+        "description": "Value 15 is far below the reference range 137 - 147 and is flagged L, but 15 mmol/L is not a physiologically plausible sodium concentration."
+      },
+      {
+        "analyte": "eGFR",
+        "description": "eGFR is reported as >90, but creatinine is 3.40 mg/dL (flagged H); a creatinine of 3.40 mg/dL would produce an eGFR well below 60, making >90 inconsistent."
+      },
+      {
+        "analyte": "Anion Gap",
+        "description": "Anion Gap is reported as 24, but the printed Sodium (15), Chloride (97), and Bicarbonate (31) yield Na - Cl - HCO = 15 - 97 - 31 = -13, which does not match the printed value of 24."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\"document\":{\"lab_name\":\"Harbor Point Medical Laboratory\",\"collection_date\":\"2025-09-20\",\"report_date\":\"2025-09-20\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"WBC\",\"value\":\"8.8\",\"unit\":\"10^3/uL\",\"reference_range\":\"4.0 - 11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"RBC\",\"value\":\"5.80\",\"unit\":\"10^6/uL\",\"reference_range\":\"4.20 - 6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hemoglobin\",\"value\":\"17.0\",\"unit\":\"g/dL\",\"reference_range\":\"13.5 - 18.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hematocrit\",\"value\":\"52.8\",\"unit\":\"%\",\"reference_range\":\"38.0 - 52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCV\",\"value\":\"91.1\",\"unit\":\"fL\",\"reference_range\":\"80.0 - 98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCH\",\"value\":\"35.3\",\"unit\":\"pg\",\"reference_range\":\"27.0 - 35.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelets\",\"value\":\"298\",\"unit\":\"10^3/uL\",\"reference_range\":\"150 - 450\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"15\",\"unit\":\"mmol/L\",\"reference_range\":\"137 - 147\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"6.2\",\"unit\":\"mmol/L\",\"reference_range\":\"3.5 - 5.0\",\"flag\":null,\"comment\":\"Specimen slightly hemolyzed; potassium may be falsely elevated.\"},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"97\",\"unit\":\"mmol/L\",\"reference_range\":\"96 - 109\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"31\",\"unit\":\"mmol/L\",\"reference_range\":\"25 - 33\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"24\",\"unit\":\"mmol/L\",\"reference_range\":\"4 - 17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"94\",\"unit\":\"mg/dL\",\"reference_range\":\"54 - 139\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea Nitrogen (BUN)\",\"value\":\"10\",\"unit\":\"mg/dL\",\"reference_range\":\"6 - 20\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"3.40\",\"unit\":\"mg/dL\",\"reference_range\":\"0.45 - 1.24\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\">90\",\"unit\":\"mL/min/1.73m2\",\"reference_range\":\"> 60\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"9.6\",\"unit\":\"mg/dL\",\"reference_range\":\"9.0 - 10.6\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"4.1\",\"unit\":\"mg/dL\",\"reference_range\":\"2.5 - 4.6\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Color\",\"value\":\"Dark Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Appearance\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Specific Gravity\",\"value\":\"1.017\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"pH\",\"value\":\"11.5\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Protein\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Glucose\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Ketones\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Blood\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Nitrite\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Leukocyte Esterase\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"WBC\",\"value\":\"3\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"RBC\",\"value\":\"1\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"Sodium\",\"description\":\"Value 15 is far below the reference range 137 - 147 and is flagged L, but 15 mmol/L is not a physiologically plausible sodium concentration.\"},{\"analyte\":\"eGFR\",\"description\":\"eGFR is reported as >90, but creatinine is 3.40 mg/dL (flagged H); a creatinine of 3.40 mg/dL would produce an eGFR well below 60, making >90 inconsistent.\"},{\"analyte\":\"Anion Gap\",\"description\":\"Anion Gap is reported as 24, but the printed Sodium (15), Chloride (97), and Bicarbonate (31) yield Na - Cl - HCO = 15 - 97 - 31 = -13, which does not match the printed value of 24.\"}]}",
+      "finish_reason": "stop",
+      "reasoning_content": null,
+      "wall_s": 156.36972129999958,
+      "t0": 8617.292657,
+      "t1": 8773.6623783,
+      "usage": {
+        "prompt_tokens": 2066,
+        "completion_tokens": 2509,
+        "total_tokens": 4575,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2066,
+        "prompt_ms": 20059.0,
+        "prompt_per_token_ms": 9.709,
+        "prompt_per_second": 103.0,
+        "predicted_n": 2509,
+        "predicted_ms": 136285.1,
+        "predicted_per_token_ms": 54.318,
+        "predicted_per_second": 18.4,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "vram_peak_mib": 3689,
+      "rss_peak_bytes": 7043923968,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.03845990000081656,
+    "inference_s": 156.37475990000166,
+    "end_to_end_s": 156.41321980000248,
+    "end_to_end_s_per_page": 156.41321980000248,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 156.41321980000248,
+  "input_text_sha256": "f8111a2b12c55b38585fcd26b4a0d749ea6efee8f40d570096bd3ae355e2a119"
+}

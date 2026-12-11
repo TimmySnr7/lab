@@ -1,0 +1,16 @@
+[strata] 2026-12-10 18:27:25 engine started: ~\AppData\Local\Strata\components\shapes\q4_lite\engine\0.1.77-windows-x86_64-cuda-cuda13\strata-q4-lite.exe --serve --model ~\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-Compact.strata --ple-gguf ~\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-PLE-Q4.gguf --max-ctx 16384 --kv fp16 --vram-reserve 1536 --ram-reserve-mib 3218
+q4lite tier: pinning 7507 MiB of RAM failed for the RAM tier: the RAM tier shrinks to 6256 MiB and the coldest experts stay on the drive
+model Qwen4-35B-A3B-Compact tier compact format strata_v1.2 geometry q4_lite, 894 trunk tensors
+PLE table IQ4_NL: 160003086 rows
+q4lite: mixers state arena 199.6 MiB for 1 slot(s)
+q4lite tier: the placement starts from the usage profile ~/.strata/q4lite-usage/Qwen4-35B-A3B-Compact.strata.bin (28763 tokens)
+q4lite tier: slab size classes (bytes: on the card / all): 720896: 583 / 6560; 868352: 287 / 2576; 1392640: 89 / 784; 1654784: 54 / 320;
+q4lite tier: 3657 experts (35.7 %) stay in the model file (RAM budget 12870 MiB): read through a pinned ring of 1024 slots when a layer selects them
+q4lite tier: 842 of 8189 MiB of experts on the card (9.9 % of the experts), the rest in pinned RAM; floor 1536 MiB, 9.1 s
+experts: 1013 in VRAM (0.82 GiB), 9227 in pinned host memory (7.18 GiB), ranked by STRP profile; card free before 2.32 GiB (elastic)
+kv: 0.16 of 0.31 GiB mapped under 20 pools (virtual, grows with the context)
+tier: 421 of 4095 chunks of experts on the card (9.9 % of the experts), 0 chunks given to the KV, 0 taken back; SSD tier: 0 layer calls, 0 ring hits, 0 reads (0.00 GiB), 0.00 s waiting
+q4lite: trunk 2.11 GiB, experts 8.00 GiB, 40 layers, load 2.5 s, packed S8 copies 0.00 GiB, embed_tokens on the host
+PLE table: stays on the drive (10.7 GiB needs more than the 6.5 GiB of the RAM budget left after the experts)
+usage tracking: 95 rounds, 5726 swaps, 44.3 % of the routed experts were on the card (first round 28.7 %, now 36.7 %)
+tier: 421 of 4095 chunks of experts on the card (9.9 % of the experts), 0 chunks given to the KV, 0 taken back; SSD tier: 106280 layer calls, 19040 ring hits, 16922 reads (13.13 GiB), 41.06 s waiting

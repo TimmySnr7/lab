@@ -1,0 +1,352 @@
+{
+  "run_id": "20261210T013958Z_A-inkling2-mini-iq1-s-llamacpp_holdout_d0d823",
+  "kind": "official",
+  "official": true,
+  "pipeline": "A",
+  "run_config": {
+    "id": "A-inkling2-mini-iq1-s-llamacpp",
+    "pipeline": "A",
+    "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp (Unsloth prebuild with Inkling 2 support), constrained decoding, reasoning off.",
+    "model_config": "experiments/EXP-001/configs/models/inkling-2-mini-ud-iq1_s.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-unsloth-b13019-mix-d3b4684.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "png",
+      "scan"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 1800
+    },
+    "structured_output": "gbnf_constrained",
+    "grammar": "experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf",
+    "official_plan": "experiments/EXP-001/configs/inkling/official-plan.json"
+  },
+  "run_config_sha256": "47acf9efaf8b330e5ebd7fc7181dd4fbe75cf105f65756964aedd73c44b0812c",
+  "model_config": {
+    "id": "inkling-2-mini-ud-iq1_s",
+    "family": "Inkling 2 Mini",
+    "license": "Apache-2.0",
+    "source": {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772"
+    },
+    "weights": {
+      "file": "Inkling-2-Mini-UD-IQ1_S.gguf",
+      "sha256": "c09c028b050c108624682baeb28ac6e0cdb936af021ac637c8c3609f923ea4b8",
+      "bytes": 7764291776
+    },
+    "mmproj": {
+      "file": "mmproj-F16.gguf",
+      "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f",
+      "bytes": 639348160
+    },
+    "quantization": "UD-IQ1_S (weights), F16 (vision projector)",
+    "server": {
+      "ctx_size": 16384,
+      "gpu_layers": null,
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"none\"}",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "on",
+        "--fit-target",
+        "512",
+        "--no-mmproj-offload"
+      ]
+    },
+    "request": {
+      "assistant_prefill": " "
+    },
+    "notes": "The 7.8 GB weights do not fit in 6 GB of VRAM: --fit on (no -ngl) lets llama.cpp keep what fits on the GPU and the rest in system RAM; the vision projector runs on the CPU so the fit can use the GPU for the model. Same image token cap as Gemma and Qwen. Reasoning off: --reasoning off and reasoning_effort none do not stop Inkling's thinking turn in llama.cpp, so the request pre-fills the assistant reply with one space, which renders the reply directly in the answer block (the model card notes that minimum reasoning effort does not fully disable reasoning)."
+  },
+  "runtime_config": {
+    "id": "llama.cpp-unsloth-b13019-mix-d3b4684-win-cuda13-x64",
+    "project": "https://github.com/unslothai/llama.cpp",
+    "license": "MIT",
+    "release": "b13019-mix-d3b4684",
+    "commit": "2b6867fad0f0a12fec8e8d6abf71309c70e0cd94",
+    "upstream_release": "b13019",
+    "assets": [
+      {
+        "name": "app-b13019-mix-d3b4684-windows-x64-cuda13-older.zip",
+        "url": "https://github.com/unslothai/llama.cpp/releases/download/b13019-mix-d3b4684/app-b13019-mix-d3b4684-windows-x64-cuda13-older.zip",
+        "sha256": "e684d1b4389986ccaa47ba49c2427e5a74b2859d4d77996e3a96a0ea39661c7f",
+        "bytes": 263128287
+      },
+      {
+        "name": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13019/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba",
+        "bytes": 426314199
+      }
+    ],
+    "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-unsloth-b13019-mix-d3b4684-win-cuda13-x64",
+    "env_override": "OMAI_LLAMACPP_DIR",
+    "notes": "Inkling 2 Mini extension only. No official llama.cpp release loads Inkling-2-Mini GGUF files (b12686 and b13019 stop with check_tensor_dims: tensor 'blk.24.attn_q.weight' not found; upstream support is an open pull request). This is Unsloth's public prebuild of upstream b13019 merged with the patches listed in its release notes, including the Inkling 2 architecture and CUDA MoE kernels. The CUDA archive does not ship the CUDA runtime; the official b13019 CUDA 13.5 runtime archive supplies cudart/cublas/cublasLt 13. Digests from the GitHub release asset metadata."
+  },
+  "runtime_engine": "llama.cpp",
+  "runtime_check": {
+    "n_files_verified": 53,
+    "n_links_verified": 0,
+    "manifest_sha256": "91f72cda5a084dd6ebc77f6e4758e4d7b38a2803573cfe07d83479c61ab5db58"
+  },
+  "runtime_version_output": [
+    "version: 1.1.1-dev (build 13019, commit 2b6867fad)",
+    "built with MSVC 19.44.35230.0 for Windows AMD64 (Compiled by the Unsloth team)"
+  ],
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Inkling-2-Mini-GGUF\\snapshots\\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\\Inkling-2-Mini-UD-IQ1_S.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-np",
+    "1",
+    "--mmproj",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Inkling-2-Mini-GGUF\\snapshots\\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\\mmproj-F16.gguf",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--chat-template-kwargs",
+    "{\"reasoning_effort\":\"none\"}",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "on",
+    "--fit-target",
+    "512",
+    "--no-mmproj-offload"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "holdout",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/png/C007-L1_p1.png": "2c64e8399b60a9b524d8a60451bfe19d44e6f0e8386631b366eec250e8393ec1",
+      "docs/png/C007-L2_p1.png": "65a994b2be8c1b10cfbe5b7d6b86e1e13ba495d82cf821bc79422c79431f3c7e",
+      "docs/png/C007-L3_p1.png": "69e893d0da3cd0d4a6d1c108a1eff9e4d70a01d0a5ead96cf06957628ef81e24",
+      "docs/png/C007-L4_p1.png": "13b167a6ced3e8389367f062b012b94197c9d56a77cfa4fbeaab00d955d20b5e",
+      "docs/png/C008-L1_p1.png": "494c10039fb0ae2943089d36c00eeadc1387ea5b8e4f43b9c86715df00fe5eb6",
+      "docs/png/C008-L2_p1.png": "c7a61888b6fdfad2ebd0436b8bc8d15b5c7ebca103d2f81c98d3f4a152fd09df",
+      "docs/png/C008-L3_p1.png": "26cf77f6f0b58ebd7b9d09bbdb6da486e418e301d074d7d136091268e1ff0061",
+      "docs/png/C008-L4_p1.png": "5982434eb8a04d20987ac088c2a5c8cbd8c562998ac3a9fd79aa5ad247b3938c",
+      "docs/png/C009-L1_p1.png": "433f0ba808d3fb1a6e48d568bf5d8b76ff302803e24b48182d2ce6fb88cd48ac",
+      "docs/png/C009-L1_p2.png": "8420e83b7bbebc5062d755ba5b5ef37b4282ce698385d6287e19e2b3f5cdc523",
+      "docs/png/C009-L2_p1.png": "0ab4cc1cb6c02e61241bfd3f99e4aef9078366ac09de4f532499a48bd8f183fe",
+      "docs/png/C009-L2_p2.png": "5dc3add463698997c0b22eb8b64c6b52dd98d17e5b13b64ff37de2c14df4e45f",
+      "docs/png/C009-L3_p1.png": "8f222a8162ba465381e17187feb7ed5c48dae92b05eb00197d11915ecca58bdb",
+      "docs/png/C009-L3_p2.png": "8dc828cf7f20e65a5b4ad60bda9e603a3bd3be44fded31dfc8c9cb6e5cde5eb9",
+      "docs/png/C009-L4_p1.png": "b88862943819978e3d636357f3dedfff7610209986c00b09d9f0828d43ef1c9d",
+      "docs/png/C010-L1_p1.png": "c961b35a5d742d78b2df60ca6d73e6c37a01dfb811c65acd0727e07daad4c2d6",
+      "docs/png/C010-L2_p1.png": "48580eb61fd9ab54aaeae05289a312604fb467e63f41e30ba86dabbc20d51fb6",
+      "docs/png/C010-L3_p1.png": "22a9402cc7430fb000d42a4de10c2eff86e1d3b972c043873d90a793d5ece5bd",
+      "docs/png/C010-L4_p1.png": "1a5a809d41fda6bebd0feca679ec8c56815316b006e232ffc51c00b3e7a40dd5",
+      "docs/png/C011-L1_p1.png": "028779dfde3507e3bd95ae528e6c7c5b65831eb59bd4b02cbc8085ad5a0bd2c5",
+      "docs/png/C011-L2_p1.png": "a6916e5e22fd6110338344d516f1fa3b230f6d1da15fa2d1e98e9cacb7e7f506",
+      "docs/png/C011-L3_p1.png": "639064d648e5e8023369fb7061bb6ee03e08331e6abad40e439007bfd1ead24d",
+      "docs/png/C011-L4_p1.png": "62d3221c55bf4d75f48af169e6bf6346fbae070e417a34d97941ec192a54703d",
+      "docs/png/C012-L1_p1.png": "90969a87be47cf3047c640a44e97bc2a7fc169cd222a9d6b86c9fb012f14634f",
+      "docs/png/C012-L2_p1.png": "eb7c381667f006ed2d649531809671b220c56f633550dfb35ca819918dfe68a1",
+      "docs/png/C012-L3_p1.png": "7ba2c3b7de3ef1cfb40a1f6caf2b00307529ea58c4f5166a012b34d744645c62",
+      "docs/png/C012-L4_p1.png": "a6febb9fc236f85502307754f1924bf9da7b9d8452c8d28d398f8e780535b09e",
+      "docs/png/X003-L1_p1.png": "5ea520ad3837be576445a55342fc9960125c3b7ecdf2126235b34cbe147a73ba",
+      "docs/png/X003-L2_p1.png": "d7747512bee8da83336476568609aa0b7b7b4b7d499aabc39e3a164927cc94f3",
+      "docs/png/X003-L3_p1.png": "3a71bbfb80b22150951b5c78c2066e063f819a90f98a2710ac009b09db6ec2ed",
+      "docs/png/X003-L4_p1.png": "5eae89eaf26a17fd364c7d984bbf2d3d2a93c1fdb19efc17fa6d98163709b30a",
+      "docs/png/X004-L1_p1.png": "212695fbb9872bc8427f6c11c5e348aabd1d89da025fcf36612725619a47e7fb",
+      "docs/png/X004-L2_p1.png": "6e0abe9e745e73632f3843ec0177e3c4fcbe70ec6df660906051e4a23b261e55",
+      "docs/png/X004-L3_p1.png": "ac91ed585dc1c1722623552da283a33f64df75505dc33fc5402969aee2730d8c",
+      "docs/png/X004-L4_p1.png": "45216c03d70a44bb82feb0ff932c1bd35c53309d4567002142e8802db589ddcf",
+      "docs/scan/C007-L1_p1.jpg": "625a6623e4964451841ce4d5d2fddcb402e07bd3aa69764afe84c291c53260e8",
+      "docs/scan/C007-L2_p1.jpg": "ec57db2a7a1ea692dc333132f612d1b74509326ed1d52129f8fb17f59cf59ba1",
+      "docs/scan/C007-L3_p1.jpg": "9552d6e04778ebb8cf11b267d79e968defcfdfd2a3df51e9119e6beafae1f3d1",
+      "docs/scan/C007-L4_p1.jpg": "1c609f7629543a3e25d147be8f7e777ef195797f72d1e982c8d98800bb8d90b7",
+      "docs/scan/C008-L1_p1.jpg": "16e2533cd7f9064843d25fbb90ece48c5ee51d09ae9c4deac6f520bb8445588e",
+      "docs/scan/C008-L2_p1.jpg": "00ce1ece123fe104f5cec0147cc00e16537371d357968499d58a9dce218662a1",
+      "docs/scan/C008-L3_p1.jpg": "6c2c00fdbd53704880417bf3f9e95173bf00fa82986548542428f8c10486d9e3",
+      "docs/scan/C008-L4_p1.jpg": "d9019b92fc2af299bdf7c0b9fafb996c14286101dc040ddd6c5324fd91309fd4",
+      "docs/scan/C009-L1_p1.jpg": "d463d04e7ad3c2dab8cda21a4084fe512bcb44f6d1e48f94aba0c85a6820ea38",
+      "docs/scan/C009-L1_p2.jpg": "05297945af26aae897000c88da439165cd7099737bda60f8a3d5da85fd78563e",
+      "docs/scan/C009-L2_p1.jpg": "dc222cd718bf6abca9cc3062c9f1385314a8a4e599c9eef195a15410f4939721",
+      "docs/scan/C009-L2_p2.jpg": "fb6a1fc085e24c08e98f8faf49dccab01d2c9e395506a2a21f2adbaf71244293",
+      "docs/scan/C009-L3_p1.jpg": "a00291d8fec061fb08b5fc5ce08de5c0ff792636b0c771e158274766b1203d3a",
+      "docs/scan/C009-L3_p2.jpg": "1b126e9f289f4b9b485cdcf88bedcf4fac7641c2cfa1aca2aaaedaf869368bb1",
+      "docs/scan/C009-L4_p1.jpg": "83f689927d07fd8a2462525a747c6e6d4b8eaa4034f11f106f8e2fca6a1e2c96",
+      "docs/scan/C010-L1_p1.jpg": "332955ce331431aa9b0b0f88759427d70b796fbeb7711dc7949a34f9b81eece5",
+      "docs/scan/C010-L2_p1.jpg": "616ee1a4828f5f8b75ef72f6aedc8c96d4b38df477401e80e5d1baac3ba78f71",
+      "docs/scan/C010-L3_p1.jpg": "4b3b7a9e17279dc2a964dcc016f605f1b898147ac63e0184d7957aacf6fcbb2a",
+      "docs/scan/C010-L4_p1.jpg": "269f34a5f1112b2c309d1fbc4829459e505d0eb03b38a8f404ed389748d6005a",
+      "docs/scan/C011-L1_p1.jpg": "d88cd877aa806917075b04e7287da9651b8f5aa82d0723851058719e3cf08602",
+      "docs/scan/C011-L2_p1.jpg": "a078510d1bad4cb4dfee72e64f5584767847a04b7e2ca2611873e41498b7cfe5",
+      "docs/scan/C011-L3_p1.jpg": "fe110e518541b8562f6b9f34bcd9ae7222401efd171baff2cfea6bbad2982964",
+      "docs/scan/C011-L4_p1.jpg": "5305626ac21565a4c3052fa23b3ad238e7eb1858b0774add7b473df142bcee09",
+      "docs/scan/C012-L1_p1.jpg": "71261258903a57a1577fc8759a1ec5662218b81f3afefc32b7d4a2061a05db2d",
+      "docs/scan/C012-L2_p1.jpg": "b26f3ea38add5eee3150814a19f3f8b4b729327fe700fbe865696480deb751f1",
+      "docs/scan/C012-L3_p1.jpg": "4a5fb2390573ffda7a232ca08e859eb71bf0254bc8763673e9659beb4759d66a",
+      "docs/scan/C012-L4_p1.jpg": "698c8980d0119927fdaf529f33901609b75968eafb925dbb01e177e5d47e2ab7",
+      "docs/scan/X003-L1_p1.jpg": "384f31b83ed13d4398c20de4fcfacdc38dd36b803778fff75c5c98c4b57f9712",
+      "docs/scan/X003-L2_p1.jpg": "89612a464d677126f3ad80d281ca540cbce2fca2fb6261f2b597434129dfb51f",
+      "docs/scan/X003-L3_p1.jpg": "4ebe37e71573c21b687382b07fd0aafa6376f1098606d855321e23b66b4dc11b",
+      "docs/scan/X003-L4_p1.jpg": "799f87b584d12980e51e2b55bb970b2734d4d1200b54382a9b52ede90c1e1bdb",
+      "docs/scan/X004-L1_p1.jpg": "d806274280d16ea77864eedf9b03ddac21c060c10da69a32ce804aa943e104f6",
+      "docs/scan/X004-L2_p1.jpg": "677b5685df2bac7280b0d0ef4479b6e2775d0e1bb0ba66f74e8ce5b93d5b150d",
+      "docs/scan/X004-L3_p1.jpg": "57e053514205f06ea726900088b108ce552514119974e238084027e43e757cd1",
+      "docs/scan/X004-L4_p1.jpg": "61feb0c012d92ed6853c6e5491810a90daf5ae18d4500fa559e6f19629411574"
+    }
+  },
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "n_jobs": 64,
+  "repeats": 1,
+  "freeze": {
+    "freeze_tags": [
+      "exp001-freeze-inkling-1"
+    ],
+    "commit": "e967b1375b31c0ddb207b9dd54115f9a877e3f48",
+    "tag_objects": {
+      "exp001-freeze-inkling-1": "ed1db9c03c4b11aab3648f73971b1ceeb22f0adc"
+    },
+    "official_plan": {
+      "path": "experiments/EXP-001/configs/inkling/official-plan.json",
+      "sha256": "460a064ec6aaf55b22bb85ccea9ff944d79a5285196811a43d1cf7f7c759357d",
+      "config_ids": [
+        "A-inkling2-mini-iq1-s-llamacpp",
+        "B-textlayer-inkling2-mini-iq1-s-llamacpp",
+        "A-inkling2-mini-iq1-s-strata",
+        "B-textlayer-inkling2-mini-iq1-s-strata"
+      ]
+    },
+    "scoring": {
+      "scorer_version": "1.0.0",
+      "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+      "output_schema": "extraction-1",
+      "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2"
+    }
+  },
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 1800,
+    "json_schema_constrained": true,
+    "structured_output": "gbnf_constrained",
+    "grammar_file": "experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf",
+    "grammar_sha256": "585a49d9fb7586e134cde2855b76c1abcfce260c77a78fbdd705518629c96626",
+    "schema_directive_sha256": null,
+    "assistant_prefill": " ",
+    "request_extra_body": null
+  },
+  "started_utc": "2026-12-10T01:39:58+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-10T01:40:00+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26300",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 10671366144
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P3",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": null,
+      "torch": null,
+      "onnxruntime": null,
+      "pyclipper": null,
+      "shapely": null,
+      "pyyaml": null,
+      "opencv-python": null
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "e967b1375b31c0ddb207b9dd54115f9a877e3f48",
+      "dirty": false,
+      "error": null
+    }
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 0,
+    "disk": {
+      "model_files_bytes": 8403639936,
+      "runtime_dir_bytes": 865992852,
+      "model_runtime_bytes": 9269632788,
+      "ocr_model_bytes": 0,
+      "python_env_bytes": 159114893,
+      "deployment_bytes": 9269632788,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "download_bytes": 9093082422,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": null,
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 10.225865400003386,
+    "vram_peak_mib_during_load": 4597,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 0,
+      "n_document_fields_fabricated": 0,
+      "raw_output": " {\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\n  \"notes\": [],\n  \"inconsistencies\": []\n}"
+    },
+    "server_rss_peak_bytes": 10687434752,
+    "pipeline_rss_peak_bytes": 10747559936,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 4787,
+    "vram_delta_mib_overall": 4787
+  },
+  "finished_utc": "2026-12-10T06:17:45+00:00"
+}

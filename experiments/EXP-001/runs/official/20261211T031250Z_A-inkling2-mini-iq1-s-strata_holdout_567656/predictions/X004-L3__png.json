@@ -1,0 +1,392 @@
+{
+  "doc_id": "X004-L3",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":\"Meridian Pathology Services\",\"collection_date\":\"11/29/2025\",\"report_date\":\"11/30/2025\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"White Cell Count\",\"value\":\"6.1\",\"unit\":\"x10E9/L\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Red Cell Count\",\"value\":\"3.65\",\"unit\":\"x10E12/L\",\"reference_range\":\"4.20-6.00\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haemoglobin\",\"value\":\"141\",\"unit\":\"g/L\",\"reference_range\":\"135-180\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haematocrit\",\"value\":\"41.4\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Volume\",\"value\":\"113.5\",\"unit\":\"fL\",\"reference_range\":\"80.0-98.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Haemoglobin\",\"value\":\"44.6\",\"unit\":\"pg\",\"reference_range\":\"27.0-35.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelet Count\",\"value\":\"302\",\"unit\":\"x10E9/L\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils %\",\"value\":\"61.0\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes %\",\"value\":\"29.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes %\",\"value\":\"6.5\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils %\",\"value\":\"2.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils %\",\"value\":\"0.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils, Absolute\",\"value\":\"3.72\",\"unit\":\"x10E9/L\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes, Absolute\",\"value\":\"1.78\",\"unit\":\"x10E9/L\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes, Absolute\",\"value\":\"0.40\",\"unit\":\"x10E9/L\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils, Absolute\",\"value\":\"0.16\",\"unit\":\"x10E9/L\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils, Absolute\",\"value\":\"0.04\",\"unit\":\"x10E9/L\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"15\",\"unit\":\"mmol/L\",\"reference_range\":\"137-147\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"12.8\",\"unit\":\"mmol/L\",\"reference_range\":\"3.5-5.0\",\"flag\":\"H\",\"comment\":\"Comment: Specimen slightly hemolyzed; potassium may be falsely elevated.\"},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"108\",\"unit\":\"mmol/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"35\",\"unit\":\"mmol/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"11\",\"unit\":\"mmol/L\",\"reference_range\":\"4-17\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"12.0\",\"unit\":\"mg/dL\",\"reference_range\":\"3.0-7.7\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea\",\"value\":\"4.1\",\"unit\":\"mmol/L\",\"reference_range\":\"2.0-7.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"105\",\"unit\":\"umol/L\",\"reference_range\":\"40-110\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\"54\",\"unit\":\"mL/min/1.73m2\",\"reference_range\":\">60\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"2.50\",\"unit\":\"mmol/L\",\"reference_range\":\"2.25-2.65\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"1.93\",\"unit\":\"mmol/L\",\"reference_range\":\"0.80-1.50\",\"flag\":\"H\",\"comment\":null}],\"notes\":[\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"Sodium\",\"description\":\"Value 15 mmol/L is far below the printed reference range 137-147 and flagged L; physically implausible for a sodium result.\"},{\"analyte\":\"Potassium\",\"description\":\"Value 12.8 mmol/L is far above the printed reference range 3.5-5.0 and flagged H; physically implausible for a potassium result.\"},{\"analyte\":\"Glucose\",\"description\":\"Value 12.0 mg/dL is above the printed reference range 3.0-7.7 and flagged H; physically implausible for a glucose result.\"},{\"analyte\":\"eGFR\",\"description\":\"Value 54 mL/min/1.73m2 is below the printed reference range >60 and flagged L; physically implausible for an eGFR result.\"},{\"analyte\":\"Phosphate\",\"description\":\"Value 1.93 mmol/L is above the printed reference range 0.80-1.50 and flagged H; physically implausible for a phosphate result.\"},{\"analyte\":\"Mean Cell Volume\",\"description\":\"Value 113.5 fL is above the printed reference range 80.0-98.0 and flagged H; physically implausible for a mean cell volume result.\"},{\"analyte\":\"Mean Cell Haemoglobin\",\"description\":\"Value 44.6 pg is above the printed reference range 27.0-35.0 and flagged H; physically implausible for a mean cell haemoglobin result.\"},{\"analyte\":\"Red Cell Count\",\"description\":\"Value 3.65 x10E12/L is below the printed reference range 4.20-6.00 and flagged L; physically implausible for a red cell count result.\"},{\"analyte\":\"Bicarbonate\",\"description\":\"Value 35 mmol/L is above the printed reference range 25-33 but has no flag printed.\"},{\"analyte\":\"Neutrophils %\",\"description\":\"Differential percentages do not sum to 100% (61.0 + 29.2 + 6.5 + 2.7 + 0.6 = 100.0).\"}]}",
+  "output": {
+    "document": {
+      "lab_name": "Meridian Pathology Services",
+      "collection_date": "11/29/2025",
+      "report_date": "11/30/2025"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "White Cell Count",
+        "value": "6.1",
+        "unit": "x10E9/L",
+        "reference_range": "4.0-11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Red Cell Count",
+        "value": "3.65",
+        "unit": "x10E12/L",
+        "reference_range": "4.20-6.00",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haemoglobin",
+        "value": "141",
+        "unit": "g/L",
+        "reference_range": "135-180",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haematocrit",
+        "value": "41.4",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Volume",
+        "value": "113.5",
+        "unit": "fL",
+        "reference_range": "80.0-98.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Haemoglobin",
+        "value": "44.6",
+        "unit": "pg",
+        "reference_range": "27.0-35.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelet Count",
+        "value": "302",
+        "unit": "x10E9/L",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils %",
+        "value": "61.0",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes %",
+        "value": "29.2",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes %",
+        "value": "6.5",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils %",
+        "value": "2.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils %",
+        "value": "0.6",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils, Absolute",
+        "value": "3.72",
+        "unit": "x10E9/L",
+        "reference_range": "2.00-7.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes, Absolute",
+        "value": "1.78",
+        "unit": "x10E9/L",
+        "reference_range": "1.10-4.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes, Absolute",
+        "value": "0.40",
+        "unit": "x10E9/L",
+        "reference_range": "0.20-1.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils, Absolute",
+        "value": "0.16",
+        "unit": "x10E9/L",
+        "reference_range": "0.04-0.40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils, Absolute",
+        "value": "0.04",
+        "unit": "x10E9/L",
+        "reference_range": "<0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "15",
+        "unit": "mmol/L",
+        "reference_range": "137-147",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "12.8",
+        "unit": "mmol/L",
+        "reference_range": "3.5-5.0",
+        "flag": "H",
+        "comment": "Comment: Specimen slightly hemolyzed; potassium may be falsely elevated."
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "108",
+        "unit": "mmol/L",
+        "reference_range": "96-109",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "35",
+        "unit": "mmol/L",
+        "reference_range": "25-33",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "11",
+        "unit": "mmol/L",
+        "reference_range": "4-17",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "12.0",
+        "unit": "mg/dL",
+        "reference_range": "3.0-7.7",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea",
+        "value": "4.1",
+        "unit": "mmol/L",
+        "reference_range": "2.0-7.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "105",
+        "unit": "umol/L",
+        "reference_range": "40-110",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": "54",
+        "unit": "mL/min/1.73m2",
+        "reference_range": ">60",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "2.50",
+        "unit": "mmol/L",
+        "reference_range": "2.25-2.65",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "1.93",
+        "unit": "mmol/L",
+        "reference_range": "0.80-1.50",
+        "flag": "H",
+        "comment": null
+      }
+    ],
+    "notes": [
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Sodium",
+        "description": "Value 15 mmol/L is far below the printed reference range 137-147 and flagged L; physically implausible for a sodium result."
+      },
+      {
+        "analyte": "Potassium",
+        "description": "Value 12.8 mmol/L is far above the printed reference range 3.5-5.0 and flagged H; physically implausible for a potassium result."
+      },
+      {
+        "analyte": "Glucose",
+        "description": "Value 12.0 mg/dL is above the printed reference range 3.0-7.7 and flagged H; physically implausible for a glucose result."
+      },
+      {
+        "analyte": "eGFR",
+        "description": "Value 54 mL/min/1.73m2 is below the printed reference range >60 and flagged L; physically implausible for an eGFR result."
+      },
+      {
+        "analyte": "Phosphate",
+        "description": "Value 1.93 mmol/L is above the printed reference range 0.80-1.50 and flagged H; physically implausible for a phosphate result."
+      },
+      {
+        "analyte": "Mean Cell Volume",
+        "description": "Value 113.5 fL is above the printed reference range 80.0-98.0 and flagged H; physically implausible for a mean cell volume result."
+      },
+      {
+        "analyte": "Mean Cell Haemoglobin",
+        "description": "Value 44.6 pg is above the printed reference range 27.0-35.0 and flagged H; physically implausible for a mean cell haemoglobin result."
+      },
+      {
+        "analyte": "Red Cell Count",
+        "description": "Value 3.65 x10E12/L is below the printed reference range 4.20-6.00 and flagged L; physically implausible for a red cell count result."
+      },
+      {
+        "analyte": "Bicarbonate",
+        "description": "Value 35 mmol/L is above the printed reference range 25-33 but has no flag printed."
+      },
+      {
+        "analyte": "Neutrophils %",
+        "description": "Differential percentages do not sum to 100% (61.0 + 29.2 + 6.5 + 2.7 + 0.6 = 100.0)."
+      }
+    ]
+  },
+  "row_pages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\"document\":{\"lab_name\":\"Meridian Pathology Services\",\"collection_date\":\"11/29/2025\",\"report_date\":\"11/30/2025\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"White Cell Count\",\"value\":\"6.1\",\"unit\":\"x10E9/L\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Red Cell Count\",\"value\":\"3.65\",\"unit\":\"x10E12/L\",\"reference_range\":\"4.20-6.00\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haemoglobin\",\"value\":\"141\",\"unit\":\"g/L\",\"reference_range\":\"135-180\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Haematocrit\",\"value\":\"41.4\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Volume\",\"value\":\"113.5\",\"unit\":\"fL\",\"reference_range\":\"80.0-98.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Mean Cell Haemoglobin\",\"value\":\"44.6\",\"unit\":\"pg\",\"reference_range\":\"27.0-35.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelet Count\",\"value\":\"302\",\"unit\":\"x10E9/L\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils %\",\"value\":\"61.0\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes %\",\"value\":\"29.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes %\",\"value\":\"6.5\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils %\",\"value\":\"2.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils %\",\"value\":\"0.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils, Absolute\",\"value\":\"3.72\",\"unit\":\"x10E9/L\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes, Absolute\",\"value\":\"1.78\",\"unit\":\"x10E9/L\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes, Absolute\",\"value\":\"0.40\",\"unit\":\"x10E9/L\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils, Absolute\",\"value\":\"0.16\",\"unit\":\"x10E9/L\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils, Absolute\",\"value\":\"0.04\",\"unit\":\"x10E9/L\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"15\",\"unit\":\"mmol/L\",\"reference_range\":\"137-147\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"12.8\",\"unit\":\"mmol/L\",\"reference_range\":\"3.5-5.0\",\"flag\":\"H\",\"comment\":\"Comment: Specimen slightly hemolyzed; potassium may be falsely elevated.\"},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"108\",\"unit\":\"mmol/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"35\",\"unit\":\"mmol/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"11\",\"unit\":\"mmol/L\",\"reference_range\":\"4-17\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"12.0\",\"unit\":\"mg/dL\",\"reference_range\":\"3.0-7.7\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea\",\"value\":\"4.1\",\"unit\":\"mmol/L\",\"reference_range\":\"2.0-7.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"105\",\"unit\":\"umol/L\",\"reference_range\":\"40-110\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\"54\",\"unit\":\"mL/min/1.73m2\",\"reference_range\":\">60\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"2.50\",\"unit\":\"mmol/L\",\"reference_range\":\"2.25-2.65\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"1.93\",\"unit\":\"mmol/L\",\"reference_range\":\"0.80-1.50\",\"flag\":\"H\",\"comment\":null}],\"notes\":[\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"Sodium\",\"description\":\"Value 15 mmol/L is far below the printed reference range 137-147 and flagged L; physically implausible for a sodium result.\"},{\"analyte\":\"Potassium\",\"description\":\"Value 12.8 mmol/L is far above the printed reference range 3.5-5.0 and flagged H; physically implausible for a potassium result.\"},{\"analyte\":\"Glucose\",\"description\":\"Value 12.0 mg/dL is above the printed reference range 3.0-7.7 and flagged H; physically implausible for a glucose result.\"},{\"analyte\":\"eGFR\",\"description\":\"Value 54 mL/min/1.73m2 is below the printed reference range >60 and flagged L; physically implausible for an eGFR result.\"},{\"analyte\":\"Phosphate\",\"description\":\"Value 1.93 mmol/L is above the printed reference range 0.80-1.50 and flagged H; physically implausible for a phosphate result.\"},{\"analyte\":\"Mean Cell Volume\",\"description\":\"Value 113.5 fL is above the printed reference range 80.0-98.0 and flagged H; physically implausible for a mean cell volume result.\"},{\"analyte\":\"Mean Cell Haemoglobin\",\"description\":\"Value 44.6 pg is above the printed reference range 27.0-35.0 and flagged H; physically implausible for a mean cell haemoglobin result.\"},{\"analyte\":\"Red Cell Count\",\"description\":\"Value 3.65 x10E12/L is below the printed reference range 4.20-6.00 and flagged L; physically implausible for a red cell count result.\"},{\"analyte\":\"Bicarbonate\",\"description\":\"Value 35 mmol/L is above the printed reference range 25-33 but has no flag printed.\"},{\"analyte\":\"Neutrophils %\",\"description\":\"Differential percentages do not sum to 100% (61.0 + 29.2 + 6.5 + 2.7 + 0.6 = 100.0).\"}]}",
+      "finish_reason": "stop",
+      "reasoning_content": null,
+      "wall_s": 442.7791331999979,
+      "t0": 35999.9670761,
+      "t1": 36442.7462093,
+      "usage": {
+        "prompt_tokens": 2172,
+        "completion_tokens": 2565,
+        "total_tokens": 4737,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1653,
+        "prompt_ms": 14143.0,
+        "prompt_per_token_ms": 8.556,
+        "prompt_per_second": 116.9,
+        "predicted_n": 2565,
+        "predicted_ms": 343051.3,
+        "predicted_per_token_ms": 133.743,
+        "predicted_per_second": 7.5,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "vram_peak_mib": 4509,
+      "rss_peak_bytes": 6958555136,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.004263599999831058,
+    "inference_s": 442.9067179000049,
+    "end_to_end_s": 442.9109815000047,
+    "end_to_end_s_per_page": 442.9109815000047,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 442.9109815000047
+}

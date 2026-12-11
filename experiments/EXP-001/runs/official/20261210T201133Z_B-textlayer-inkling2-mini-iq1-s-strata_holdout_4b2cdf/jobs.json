@@ -1,0 +1,133 @@
+{
+  "jobs": [
+    {
+      "doc_id": "C007-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C007-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C007-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C007-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C008-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C008-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C008-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C008-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C009-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C009-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C009-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C009-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C010-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C010-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C010-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C010-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C011-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C011-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C011-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C011-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C012-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C012-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C012-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C012-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X003-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X003-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X003-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X003-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X004-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X004-L2",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X004-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "X004-L4",
+      "rendition": "pdf"
+    }
+  ],
+  "repeats": 1
+}

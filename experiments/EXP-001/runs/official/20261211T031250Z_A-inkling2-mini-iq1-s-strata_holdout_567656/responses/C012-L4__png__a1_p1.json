@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Cedar Hollow Community Lab\",\"collection_date\":\"21-MAR-1956\",\"report_date\":\"12-JUL-2026\"},\"results\":[{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"WHITE CELL COUNT\",\"value\":\"6.3\",\"unit\":\"10*9/L\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"RED CELL COUNT\",\"value\":\"5.34\",\"unit\":\"10*12/L\",\"reference_range\":\"4.20-6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"HAEMOGLOBIN\",\"value\":\"165\",\"unit\":\"G/L\",\"reference_range\":\"135-180\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"HAEMOCRIT\",\"value\":\"50.1\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"MEAN CELL VOLUME\",\"value\":\"93.9\",\"unit\":\"FL\",\"reference_range\":\"8.0-0.98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"MEAN CELL HAEMOGLOBIN\",\"value\":\"30.9\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"PLATELET COUNT\",\"value\":\"311\",\"unit\":\"10*9/L\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":\">> Platelet clumps seen; count may be underestimated.\"},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"NEUTROPHILS %\",\"value\":\"62.8\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"LYMPHOCYTES %\",\"value\":\"27.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"MONOCYTES %\",\"value\":\"5.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"EOSINOPHILS %\",\"value\":\"3.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"BASOPHILS %\",\"value\":\"0.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"NEUTROPHILS, ABSOLUTE\",\"value\":\"3.96\",\"unit\":\"10*9/L\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"LYMPHOCYTES, ABSOLUTE\",\"value\":\"1.74\",\"unit\":\"10*9/L\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"MONOCYTES, ABSOLUTE\",\"value\":\"0.36\",\"unit\":\"10*9/L\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"EOSINOPHILS, ABSOLUTE\",\"value\":\"0.20\",\"unit\":\"10*9/L\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"*** WBC DIFFERENTIAL ***\",\"analyte\":\"BASOPHILS, ABSOLUTE\",\"value\":\"0.04\",\"unit\":\"10*9/L\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"COLOR\",\"value\":\"Dark Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"APPEARANCE\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALY ***\",\"analyte\":\"SPECIFIC GRAVITY\",\"value\":\"1.009\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"PH\",\"value\":\"7.0\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"PROTEIN\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALY ***\",\"analyte\":\"GLUCOSE\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"KETONES\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"BLOOD\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":\">> Microscopy performed on request.\"},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"NITRITE\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"LEUKOCYTE ESTERASE\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"WBC\",\"value\":\"0\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"RBC\",\"value\":\"0\",\"unit\":\"/HPF\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[],\"inconsistencies\":[{\"analyte\":\"MEAN CELL VOLUME\",\"description\":\"Reference range printed as '8.0-0.98.0' appears implausible/inconsistent.\"},{\"analyte\":\"NEUTROPHILS %\",\"description\":\"Differential percentages do not sum to 100% (62.8 + 27.6 + 5.7 + 3.2 + 0.7 = 100.0? actually 99.0).\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 412.4169557000023,
+  "t0": 30140.0968692,
+  "t1": 30552.5138249,
+  "usage": {
+    "prompt_tokens": 2165,
+    "completion_tokens": 2212,
+    "total_tokens": 4377,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1653,
+    "prompt_ms": 14135.8,
+    "prompt_per_token_ms": 8.552,
+    "prompt_per_second": 116.9,
+    "predicted_n": 2212,
+    "predicted_ms": 321244.9,
+    "predicted_per_token_ms": 145.228,
+    "predicted_per_second": 6.9,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 6955851776,
+  "phase": "subsequent"
+}

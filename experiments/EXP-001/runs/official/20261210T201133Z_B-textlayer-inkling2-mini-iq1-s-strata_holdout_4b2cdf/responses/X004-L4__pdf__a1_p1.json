@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Meridian Pathology Services\",\"collection_date\":\"29-NOV-2025\",\"report_date\":\"30-NOV-2025\"},\"results\":[{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"WHITE CELL COUNT\",\"value\":\"6.1\",\"unit\":\"10*9/L\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"RED CELL COUNT\",\"value\":\"3.65\",\"unit\":\"10*12/L\",\"reference_range\":\"4.20-6.00\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HAEMOGLOBIN\",\"value\":\"141\",\"unit\":\"G/L\",\"reference_range\":\"135-180\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HAEMATOCRIT\",\"value\":\"41.4\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MEAN CELL VOLUME\",\"value\":\"113.5\",\"unit\":\"FL\",\"reference_range\":\"80.0-98.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MEAN CELL HAEMOGLOBIN\",\"value\":\"44.6\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"PLATELET COUNT\",\"value\":\"302\",\"unit\":\"10*9/L\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"NEUTROPHILS %\",\"value\":\"61.0\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"LYMPHOCYTES %\",\"value\":\"29.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"MONOCYTES %\",\"value\":\"6.5\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"EOSINOPHILS %\",\"value\":\"2.7\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"BASOPHILS %\",\"value\":\"0.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"NEUTROPHILS, ABSOLUTE\",\"value\":\"3.72\",\"unit\":\"10*9/L\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"LYMPHOCYTES, ABSOLUTE\",\"value\":\"1.78\",\"unit\":\"10*9/L\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"MONOCYTES, ABSOLUTE\",\"value\":\"0.40\",\"unit\":\"10*9/L\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"EOSINOPHILS, ABSOLUTE\",\"value\":\"0.16\",\"unit\":\"10*9/L\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"BASOPHILS, ABSOLUTE\",\"value\":\"0.04\",\"unit\":\"10*9/L\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"SODIUM\",\"value\":\"15\",\"unit\":\"MMOL/L\",\"reference_range\":\"137-147\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"POTASSIUM\",\"value\":\"12.8\",\"unit\":\"MMOL/L\",\"reference_range\":\"3.5-5.0\",\"flag\":\"H\",\"comment\":\">> Specimen slightly hemolyzed; potassium may be falsely elevated.\"},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CHLORIDE\",\"value\":\"108\",\"unit\":\"MMOL/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"BICARBONATE\",\"value\":\"35\",\"unit\":\"MMOL/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"ANION GAP\",\"value\":\"11\",\"unit\":\"MMOL/L\",\"reference_range\":\"4-17\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"GLUCOSE\",\"value\":\"12.0\",\"unit\":\"MG/DL\",\"reference_range\":\"3.0-7.7\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"UREA\",\"value\":\"4.1\",\"unit\":\"MMOL/L\",\"reference_range\":\"2.0-7.0\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CREATININE\",\"value\":\"105\",\"unit\":\"UMOL/L\",\"reference_range\":\"40-110\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"EGFR\",\"value\":\"54\",\"unit\":\"ML/MIN/1.73M2\",\"reference_range\":\">60\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CALCIUM\",\"value\":\"2.50\",\"unit\":\"MMOL/L\",\"reference_range\":\"2.25-2.65\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"PHOSPHATE\",\"value\":\"1.93\",\"unit\":\"MMOL/L\",\"reference_range\":\"0.80-1.50\",\"flag\":\"H\",\"comment\":null}],\"notes\":[\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"SODIUM\",\"description\":\"Value 15 MMOL/L is far below the printed reference range 137-147 and flagged L.\"},{\"analyte\":\"POTASSIUM\",\"description\":\"Value 12.8 MMOL/L is far above the printed reference range 3.5-5.0 and flagged H.\"},{\"analyte\":\"GLUCOSE\",\"description\":\"Value 12.0 MG/DL is above the printed reference range 3.0-7.7 and flagged H.\"},{\"analyte\":\"EGFR\",\"description\":\"Value 54 ML/MIN/1.73M2 is below the printed reference range >60 and flagged L.\"},{\"analyte\":\"PHOSPHATE\",\"description\":\"Value 1.93 MMOL/L is above the printed reference range 0.80-1.50 and flagged H.\"},{\"analyte\":\"BICARBONATE\",\"description\":\"Value 35 MMOL/L is above the printed reference range 25-33 with no flag.\"},{\"analyte\":\"MEAN CELL VOLUME\",\"description\":\"Value 113.5 FL is above the printed reference range 80.0-98.0 and flagged H.\"},{\"analyte\":\"MEAN CELL HAEMOGLOBIN\",\"description\":\"Value 44.6 PG is above the printed reference range 27.0-35.0 and flagged H.\"},{\"analyte\":\"RED CELL COUNT\",\"description\":\"Value 3.65 10*12/L is below the printed reference range 4.20-6.00 and flagged L.\"},{\"analyte\":\"NEUTROPHILS %\",\"description\":\"Differential percentages do not sum to 100% (61.0 + 29.2 + 6.5 + 2.7 + 0.6 = 100.0).\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 399.24386930000037,
+  "t0": 11500.514957,
+  "t1": 11899.7588263,
+  "usage": {
+    "prompt_tokens": 2943,
+    "completion_tokens": 2641,
+    "total_tokens": 5584,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 2943,
+    "prompt_ms": 18555.9,
+    "prompt_per_token_ms": 6.305,
+    "prompt_per_second": 158.6,
+    "predicted_n": 2641,
+    "predicted_ms": 380633.7,
+    "predicted_per_token_ms": 144.125,
+    "predicted_per_second": 6.9,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 5660180480,
+  "phase": "subsequent"
+}

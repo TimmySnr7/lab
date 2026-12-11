@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Harbor Point Medical Laboratory\",\"collection_date\":\"20-SEP-2025\",\"report_date\":\"20-SEP-2025\"},\"results\":[{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"WBC\",\"value\":\"8.8\",\"unit\":\"10*3/uL\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"RBC\",\"value\":\"5.80\",\"unit\":\"10*6/uL\",\"reference_range\":\"4.20-6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"HEMOGLOBIN\",\"value\":\"17.0\",\"unit\":\"g/DL\",\"reference_range\":\"13.5-18.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"HEMATOCRIT\",\"value\":\"52.8\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"MCV\",\"value\":\"91.1\",\"unit\":\"FL\",\"reference_range\":\"80.0-98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"MCH\",\"value\":\"35.3\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"PLATELETS\",\"value\":\"298\",\"unit\":\"10*3/uL\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"SODIUM\",\"value\":\"15\",\"unit\":\"MMOL/L\",\"reference_range\":\"137-147\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"POTASSIUM\",\"value\":\"6.2\",\"unit\":\"MMOL/L\",\"reference_range\":\"3.5-5.0\",\"flag\":null,\"comment\":\">> Specimen slightly hemolyzed; potassium may be falsely elevated.\"},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"CHLORIDE\",\"value\":\"97\",\"unit\":\"MMOL/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"BICARBONATE\",\"value\":\"31\",\"unit\":\"MMOL/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"ANION GAP\",\"value\":\"24\",\"unit\":\"H\",\"reference_range\":\"4-17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"GLUCOSE\",\"value\":\"94\",\"unit\":\"MG/DL\",\"reference_range\":\"54-139\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"UREA NITROGEN (BUN)\",\"value\":\"10\",\"unit\":\"MG/DL\",\"reference_range\":\"6-20\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"CREATININE\",\"value\":\"3.40\",\"unit\":\"MG/DL\",\"reference_range\":\"0.45-1.24\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"eGFR\",\"value\":\">90\",\"unit\":\"ML/MIN/1.73M2\",\"reference_range\":\">60\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"CALCIUM\",\"value\":\"9.6\",\"unit\":\"MG/DL\",\"reference_range\":\"2.5-4.6\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"PHOSPHATE\",\"value\":\"4.1\",\"unit\":\"MG/DL\",\"reference_range\":\"2.5-4.6\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"COLOR\",\"value\":\"Dark Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"APPEARANCE\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"SPECIFIC GRAVITY\",\"value\":\"1.017\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"PH\",\"value\":\"11.5\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"PROTEIN\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"GLUCOSE\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"KETONES\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"BLOOD\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"NITRITE\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"LEUKOCYTE ESTERASE\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"Negative\",\"flag\":null,\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"WBC\",\"value\":\"3\",\"unit\":null,\"reference_range\":null,\"flag\":\"/HPF\",\"comment\":null},{\"panel\":\"*** URINALYSIS ***\",\"analyte\":\"RBC\",\"value\":\"1\",\"unit\":null,\"reference_range\":null,\"flag\":\"/HPF\",\"comment\":null}],\"notes\":[\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"SODIUM\",\"description\":\"Value 15 MMOL/L is far below the printed reference range 137-147.\"},{\"analyte\":\"POTASSIUM\",\"description\":\"Value 6.2 MMOL/L is above the printed reference range 3.5-5.0 but no flag is printed.\"},{\"analyte\":\"ANION GAP\",\"description\":\"Unit printed as 'H' in the unit column while the flag is also 'H'.\"},{\"analyte\":\"CREATININE\",\"description\":\"Value 3.40 MG/DL is above the printed reference range 0.45-1.24 but no flag is printed.\"},{\"analyte\":\"CALCIUM\",\"description\":\"Value 9.6 MG/DL is above the printed reference range 2.5-4.6 but no flag is printed.\"},{\"analyte\":\"PH\",\"description\":\"Value 11.5 is outside the physically plausible urine pH range.\"},{\"analyte\":\"eGFR\",\"description\":\"eGFR >90 with creatinine 3.40 MG/DL is inconsistent with the printed CKD-EPI 2021 creatinine equation.\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 422.27192889999424,
+  "t0": 33392.8151672,
+  "t1": 33815.0870961,
+  "usage": {
+    "prompt_tokens": 2165,
+    "completion_tokens": 2503,
+    "total_tokens": 4668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1653,
+    "prompt_ms": 14414.9,
+    "prompt_per_token_ms": 8.72,
+    "prompt_per_second": 114.7,
+    "predicted_n": 2503,
+    "predicted_ms": 329301.7,
+    "predicted_per_token_ms": 131.563,
+    "predicted_per_second": 7.6,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 7027523584,
+  "phase": "subsequent"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Riverbend Diagnostics\",\"collection_date\":\"20-JUL-2025\",\"report_date\":\"21-JUL-2025\"},\"results\":[{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"WHITE CELL COUNT\",\"value\":\"8.2\",\"unit\":\"10*9/L\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"RED CELL COUNT\",\"value\":\"6.40\",\"unit\":\"10*12/L\",\"reference_range\":\"4.20-6.00\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HAEMOGLOBIN\",\"value\":\"184\",\"unit\":\"G/L\",\"reference_range\":\"135-180\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HAEMATOCRIT\",\"value\":\"56.1\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MEAN CELL VOLUME\",\"value\":\"87.6\",\"unit\":\"FL\",\"reference_range\":\"80.0-98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MEAN CELL HAEMOGLOBIN\",\"value\":\"28.8\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"PLATELET COUNT\",\"value\":\"418\",\"unit\":\"10*9/L\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"NEUTROPHILS %\",\"value\":\"55.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"LYMPHOCYTES %\",\"value\":\"34.5\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"MONOCYTES %\",\"value\":\"7.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"EOSINOPHILS %\",\"value\":\"2.2\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"BASOPHILS %\",\"value\":\"0.5\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"NEUTROPHILS, ABSOLUTE\",\"value\":\"4.53\",\"unit\":\"10*9/L\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"LYMPHOCYTES, ABSOLUTE\",\"value\":\"2.83\",\"unit\":\"10*9/L\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"MONOCYTES, ABSOLUTE\",\"value\":\"0.62\",\"unit\":\"10*9/L\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"EOSINOPHILS, ABSOLUTE\",\"value\":\"0.18\",\"unit\":\"10*9/L\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"BASOPHILS, ABSOLUTE\",\"value\":\"0.04\",\"unit\":\"10*9/L\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"SODIUM\",\"value\":\"150\",\"unit\":\"MMOL/L\",\"reference_range\":\"137-147\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"POTASSIUM\",\"value\":\"4.6\",\"unit\":\"MMOL/L\",\"reference_range\":\"3.5-5.0\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CHLORIDE\",\"value\":\"108\",\"unit\":\"MMOL/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"BICARBONATE\",\"value\":\"28\",\"unit\":\"MMOL/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"ANION GAP\",\"value\":\"19\",\"unit\":\"MMOL/L\",\"reference_range\":\"4-17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"GLUCOSE\",\"value\":\"6.5\",\"unit\":\"MMOL/L\",\"reference_range\":\"3.0-7.7\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"UREA\",\"value\":\"4.9\",\"unit\":\"MMOL/L\",\"reference_range\":\"2.0-7.0\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CREATININE\",\"value\":\"65\",\"unit\":\"UMOL/L\",\"reference_range\":\"40-110\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"EGFR\",\"value\":\">90\",\"unit\":\"ML/MIN/1.73M2\",\"reference_range\":\">60\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CALCIUM\",\"value\":\"2.48\",\"unit\":\"MMOL/L\",\"reference_range\":\"2.25-2.65\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"PHOSPHATE\",\"value\":\"0.96\",\"unit\":\"MMOL/L\",\"reference_range\":\"0.80-1.50\",\"flag\":null,\"comment\":null}],\"notes\":[\"Reference intervals are method-specific and apply to adults.\",\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"HAEMOGLOBIN\",\"description\":\"Unit printed as G/L but value 184 is physiologically impossible in g/L; haemoglobin should be reported in g/dL (184 g/dL would be incompatible with life).\"},{\"analyte\":\"NEUTROPHILS %\",\"description\":\"WBC differential percentages (55.2 + 34.5 + 7.6 + 2.2 + 0.5 = 100.0) sum correctly, but the absolute values do not match the percentages applied to the WBC count of 8.2: e.g. 55.2% of 8.2 = 4.53 (matches), 34.5% of 8.2 = 2.83 (matches), 7.6% of 8.2 = 0.62 (matches), 2.2% of 8.2 = 0.18 (matches), 0.5% of 8.2 = 0.04 (matches). No inconsistency found.\"},{\"analyte\":\"ANION GAP\",\"description\":\"Anion gap printed as 19, but Na (150) − Cl (108) = 42, which does not match the printed value of 19.\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 109.86416989999998,
+  "t0": 6330.9823037,
+  "t1": 6440.8464736,
+  "usage": {
+    "prompt_tokens": 2342,
+    "completion_tokens": 1700,
+    "total_tokens": 4042,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 2342,
+    "prompt_ms": 21403.0,
+    "prompt_per_token_ms": 9.139,
+    "prompt_per_second": 109.4,
+    "predicted_n": 1700,
+    "predicted_ms": 88446.0,
+    "predicted_per_token_ms": 52.027,
+    "predicted_per_second": 19.2,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 3689,
+  "rss_peak_bytes": 7758397440,
+  "phase": "subsequent"
+}

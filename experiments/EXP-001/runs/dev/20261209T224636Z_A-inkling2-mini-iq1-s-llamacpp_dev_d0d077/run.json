@@ -1,0 +1,262 @@
+{
+  "run_id": "20261209T224636Z_A-inkling2-mini-iq1-s-llamacpp_dev_d0d077",
+  "kind": "development",
+  "official": false,
+  "pipeline": "A",
+  "run_config": {
+    "id": "A-inkling2-mini-iq1-s-llamacpp",
+    "pipeline": "A",
+    "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp (Unsloth prebuild with Inkling 2 support), constrained decoding, reasoning off.",
+    "model_config": "experiments/EXP-001/configs/models/inkling-2-mini-ud-iq1_s.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-unsloth-b13019-mix-d3b4684.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "png",
+      "scan"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 1800
+    },
+    "structured_output": "gbnf_constrained",
+    "grammar": "experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf",
+    "official_plan": "experiments/EXP-001/configs/inkling/official-plan.json"
+  },
+  "run_config_sha256": "47acf9efaf8b330e5ebd7fc7181dd4fbe75cf105f65756964aedd73c44b0812c",
+  "model_config": {
+    "id": "inkling-2-mini-ud-iq1_s",
+    "family": "Inkling 2 Mini",
+    "license": "Apache-2.0",
+    "source": {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772"
+    },
+    "weights": {
+      "file": "Inkling-2-Mini-UD-IQ1_S.gguf",
+      "sha256": "c09c028b050c108624682baeb28ac6e0cdb936af021ac637c8c3609f923ea4b8",
+      "bytes": 7764291776
+    },
+    "mmproj": {
+      "file": "mmproj-F16.gguf",
+      "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f",
+      "bytes": 639348160
+    },
+    "quantization": "UD-IQ1_S (weights), F16 (vision projector)",
+    "server": {
+      "ctx_size": 16384,
+      "gpu_layers": null,
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"none\"}",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "on",
+        "--fit-target",
+        "512",
+        "--no-mmproj-offload"
+      ]
+    },
+    "request": {
+      "assistant_prefill": " "
+    },
+    "notes": "The 7.8 GB weights do not fit in 6 GB of VRAM: --fit on (no -ngl) lets llama.cpp keep what fits on the GPU and the rest in system RAM; the vision projector runs on the CPU so the fit can use the GPU for the model. Same image token cap as Gemma and Qwen. Reasoning off: --reasoning off and reasoning_effort none do not stop Inkling's thinking turn in llama.cpp, so the request pre-fills the assistant reply with one space, which renders the reply directly in the answer block (the model card notes that minimum reasoning effort does not fully disable reasoning)."
+  },
+  "runtime_config": {
+    "id": "llama.cpp-unsloth-b13019-mix-d3b4684-win-cuda13-x64",
+    "project": "https://github.com/unslothai/llama.cpp",
+    "license": "MIT",
+    "release": "b13019-mix-d3b4684",
+    "commit": "2b6867fad0f0a12fec8e8d6abf71309c70e0cd94",
+    "upstream_release": "b13019",
+    "assets": [
+      {
+        "name": "app-b13019-mix-d3b4684-windows-x64-cuda13-older.zip",
+        "url": "https://github.com/unslothai/llama.cpp/releases/download/b13019-mix-d3b4684/app-b13019-mix-d3b4684-windows-x64-cuda13-older.zip",
+        "sha256": "e684d1b4389986ccaa47ba49c2427e5a74b2859d4d77996e3a96a0ea39661c7f",
+        "bytes": 263128287
+      },
+      {
+        "name": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13019/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba",
+        "bytes": 426314199
+      }
+    ],
+    "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-unsloth-b13019-mix-d3b4684-win-cuda13-x64",
+    "env_override": "OMAI_LLAMACPP_DIR",
+    "notes": "Inkling 2 Mini extension only. No official llama.cpp release loads Inkling-2-Mini GGUF files (b12686 and b13019 stop with check_tensor_dims: tensor 'blk.24.attn_q.weight' not found; upstream support is an open pull request). This is Unsloth's public prebuild of upstream b13019 merged with the patches listed in its release notes, including the Inkling 2 architecture and CUDA MoE kernels. The CUDA archive does not ship the CUDA runtime; the official b13019 CUDA 13.5 runtime archive supplies cudart/cublas/cublasLt 13. Digests from the GitHub release asset metadata."
+  },
+  "runtime_engine": "llama.cpp",
+  "runtime_check": {
+    "n_files_verified": 53,
+    "n_links_verified": 0,
+    "manifest_sha256": "91f72cda5a084dd6ebc77f6e4758e4d7b38a2803573cfe07d83479c61ab5db58"
+  },
+  "runtime_version_output": [
+    "version: 1.1.1-dev (build 13019, commit 2b6867fad)",
+    "built with MSVC 19.44.35230.0 for Windows AMD64 (Compiled by the Unsloth team)"
+  ],
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Inkling-2-Mini-GGUF\\snapshots\\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\\Inkling-2-Mini-UD-IQ1_S.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-np",
+    "1",
+    "--mmproj",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Inkling-2-Mini-GGUF\\snapshots\\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\\mmproj-F16.gguf",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--chat-template-kwargs",
+    "{\"reasoning_effort\":\"none\"}",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "on",
+    "--fit-target",
+    "512",
+    "--no-mmproj-offload"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "dev",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/png/C001-L1_p1.png": "747cb0c7d499461bb17ab0451925e8b0d8d67432293e799030adeb9544eaa0ad",
+      "docs/png/C001-L1_p2.png": "b6a2a07da5ad451b0c5743fc0a17c2347c6bbecd0554a6acc43b98e2cd928975",
+      "docs/scan/C001-L1_p1.jpg": "efdb6af163777ca94075b4f9d8fdd38cad993571ddb4ade341e8772ec1425447",
+      "docs/scan/C001-L1_p2.jpg": "014647ad1d87f9facf80fd2b07dd486f6935db086db69e0ca47779cb823f3c70"
+    }
+  },
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "n_jobs": 2,
+  "repeats": 1,
+  "freeze": null,
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 1800,
+    "json_schema_constrained": true,
+    "structured_output": "gbnf_constrained",
+    "grammar_file": "experiments/EXP-001/configs/inkling/extraction-1-inkling-answer.gbnf",
+    "grammar_sha256": "585a49d9fb7586e134cde2855b76c1abcfce260c77a78fbdd705518629c96626",
+    "schema_directive_sha256": null,
+    "assistant_prefill": " ",
+    "request_extra_body": null
+  },
+  "started_utc": "2026-12-09T22:46:36+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-09T22:46:38+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26300",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 6265819136
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P3",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": null,
+      "torch": null,
+      "onnxruntime": null,
+      "pyclipper": null,
+      "shapely": null,
+      "pyyaml": null,
+      "opencv-python": null
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "8be8e6b6786e391af246872440516fab2f445d35",
+      "dirty": true,
+      "error": null
+    }
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 0,
+    "disk": {
+      "model_files_bytes": 8403639936,
+      "runtime_dir_bytes": 865992852,
+      "model_runtime_bytes": 9269632788,
+      "ocr_model_bytes": 0,
+      "python_env_bytes": 159114893,
+      "deployment_bytes": 9269632788,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "download_bytes": 9093082422,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": null,
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 13.926420599998892,
+    "vram_peak_mib_during_load": 4597,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 0,
+      "n_document_fields_fabricated": 0,
+      "raw_output": " {\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\n  \"notes\": [],\n  \"inconsistencies\": []\n}"
+    },
+    "server_rss_peak_bytes": 8926228480,
+    "pipeline_rss_peak_bytes": 8980176896,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 4745,
+    "vram_delta_mib_overall": 4745
+  },
+  "finished_utc": "2026-12-09T22:57:47+00:00"
+}

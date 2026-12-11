@@ -1,0 +1,450 @@
+{
+  "run_id": "20261210T201133Z_B-textlayer-inkling2-mini-iq1-s-strata_holdout_4b2cdf",
+  "kind": "official",
+  "official": true,
+  "pipeline": "B-textlayer",
+  "run_config": {
+    "id": "B-textlayer-inkling2-mini-iq1-s-strata",
+    "pipeline": "B-textlayer",
+    "description": "Native PDF text layer (pypdfium2, layout text) -> language model (no picture reader) -> JSON (contract v1), Strata, Strata's JSON mode (response_format json_schema; no constrained decoding), reasoning off.",
+    "model_config": "experiments/EXP-001/configs/models/inkling-2-mini-ud-iq1_s-strata.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-strata-0.2.29-win-cuda13.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "pdf"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 1800
+    },
+    "structured_output": "runtime_json_schema",
+    "text_mode": "layout",
+    "official_plan": "experiments/EXP-001/configs/official-plan-strata-json-1.json"
+  },
+  "run_config_sha256": "23a4ec5da962198fd2a4baf55ea72e101ba8e12189e06644f3c4f05e2e1c7ec0",
+  "model_config": {
+    "id": "inkling-2-mini-ud-iq1_s-strata",
+    "family": "Inkling 2 Mini",
+    "license": "Apache-2.0",
+    "source": {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "45fd08764f2b0bf16b03a5483a80e5c7aaec8772"
+    },
+    "weights": {
+      "file": "Inkling-2-Mini-UD-IQ1_S.gguf",
+      "sha256": "c09c028b050c108624682baeb28ac6e0cdb936af021ac637c8c3609f923ea4b8",
+      "bytes": 7764291776
+    },
+    "quantization": "UD-IQ1_S (weights, the same file as the llama.cpp configuration); Strata's BF16 picture reader",
+    "strata": {
+      "pack": "inkling-2-mini-ud-iq1_s",
+      "family": "inkling-2-mini",
+      "ctx_size": 16384,
+      "kv": "fp16",
+      "vision": "cpu",
+      "settings": [
+        "draft=off",
+        "STRATA_INK_EXACT=0",
+        "conversation_cache_gb=0"
+      ],
+      "vision_reader": {
+        "path": "Strata-data/models/inkling-2-mini/Inkling-2-Mini-Vision-v2.strata",
+        "sha256": "34a176505276729b58744fc9ee40a5005bbff9a590d8e1f7dbe82baf33ef07d5",
+        "bytes": 636551168
+      }
+    },
+    "request": {
+      "extra_body": {
+        "reasoning_effort": "none"
+      }
+    },
+    "notes": "Same GGUF file as the llama.cpp configuration (only the runtime changes). KV cache fp16 (Strata's default is 8-bit). STRATA_INK_EXACT=0 fixes the lane of experts that are not resident on the GPU (computed on the CPU); without it Strata chooses the lane at each start with a load-dependent probe. conversation_cache_gb=0 turns off Strata's on-disk conversation cache. reasoning_effort none is Strata's level 0, which skips Inkling's thinking turn. Strata's picture reader cannot be given more than 1,024 image tokens; the effective count is recorded in the prompt token usage."
+  },
+  "runtime_config": {
+    "id": "strata-0.2.29-terminal-0.1.77-inkling2-engine-0.1.73-win-cuda13",
+    "runtime_engine": "strata",
+    "project": "https://github.com/Niko1221/Strata",
+    "license": "MIT",
+    "release": "v0.2.29",
+    "terminal": {
+      "dir": "terminal/0.1.77",
+      "build": "0.1.77",
+      "commit": "c6957016d3345de2c4e1c8121cbf5f11dc6e0250",
+      "version_output": "strata 0.2.29 (build 0.1.77; python 3.12.15)"
+    },
+    "engine_component": {
+      "dir": "components/shapes/inkling2/engine/0.1.73-windows-x86_64-cuda-cuda13",
+      "version": "0.1.73",
+      "source": "release 0.2.25 5fc48465d8f7",
+      "cuda": "13.0",
+      "files": {
+        "BUILD.json": "b64ceccfb807ead068cd771cac869739a54a7660b7acf3d0afb683ecc0ca6214",
+        "MSVCP140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+        "VCOMP140.DLL": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+        "VCRUNTIME140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "VCRUNTIME140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+        "cublas64_13.dll": "b5846446f2a151ca24b74b8113d4ca32c52105ad89d4c2f1bc56a4ccffa9ea61",
+        "cublasLt64_13.dll": "680561bdc5d8a8c921e9ae974e6b60a6608c9d9fca8c0fd125e9da08c5c33ff1",
+        "engine-component.json": "4c2f6b5fb2895fb1f9db0dc83d7af7a84d10069d697c835b2ccb9e11cb25e16c",
+        "licenses/microsoft-vc-runtime.txt": "562df1353f149114c34b94ddca1bea8c17809c50e64083ea369c0bb33d749d95",
+        "licenses/nvidia-cuda-runtime.txt": "119821dbcfec261b8874373d9110615e93c0409aab5526fecdda0b0078289d9e",
+        "licenses/strata-static-components.txt": "f97bbda06aaa8aac6160b93afbbf02f92b7982e02f837d5dcea71d8481e88107",
+        "strata-inkling.exe": "16391e97ac2b39663756794315286ef63889ff29ea0cb3f44bcca1cd16b4c744"
+      }
+    },
+    "install_dir_default": "%LOCALAPPDATA%/Strata",
+    "env_override": "OMAI_STRATA_DIR",
+    "notes": "Installed with Strata's own Windows installer (not fetched by omai). The runner checks the terminal VERSION and COMMIT files and re-hashes every engine file before each run. Strata's structured output is prompt rewriting plus server-side validation (method prompt_and_validate), not constrained decoding."
+  },
+  "runtime_engine": "strata",
+  "runtime_check": {
+    "n_engine_files_verified": 12,
+    "terminal_build": "0.1.77",
+    "terminal_commit": "c6957016d3345de2c4e1c8121cbf5f11dc6e0250",
+    "strata_pack": {
+      "pack": "inkling-2-mini-ud-iq1_s",
+      "tokenizer_files": {
+        "chat_template.jinja": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+        "merges.txt": "31adaca150ddf0854db8921fca2f55294a28fa149a12eb7cd763a878acda08a7",
+        "token_type.json": "40bc8fac625623eab04a1645833e3f2f3aab0adeb581e8793e2350ca53922c3a",
+        "tokenizer.json": "6dc20cc00088745b809be45a0b002150ccdb67de68d55bb47c21f7bc214815c5",
+        "vocab.json": "e31303ccaacbe11b82275695f26c25515505210a379193a6336a760cf91888f6"
+      }
+    }
+  },
+  "runtime_version_output": [
+    "strata 0.2.29 (build 0.1.77; python 3.12.15 at ~\\AppData\\Local\\Strata\\terminal\\0.1.77\\python\\python.exe)"
+  ],
+  "server_args": [
+    "launch",
+    "--model-path",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Inkling-2-Mini-GGUF\\snapshots\\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\\Inkling-2-Mini-UD-IQ1_S.gguf",
+    "--family",
+    "inkling-2-mini",
+    "--context",
+    "16384",
+    "--kv",
+    "fp16",
+    "--vision",
+    "off",
+    "--parallel",
+    "1",
+    "--drafting",
+    "off",
+    "--tune",
+    "skip",
+    "--access",
+    "local",
+    "--port",
+    "0",
+    "--no-api-key",
+    "--set",
+    "draft=off",
+    "--set",
+    "STRATA_INK_EXACT=0",
+    "--set",
+    "conversation_cache_gb=0",
+    "--save-preset",
+    "omai-B-textlayer-inkling2-mini-iq1-s-strata",
+    "--restart",
+    "--no-tui",
+    "--yes"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "holdout",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/pdf/C007-L1.pdf": "18c60cfa5f487b1a5ed2a75f547677ce9afba9fdac1e68e4626ad16252b6c224",
+      "docs/pdf/C007-L2.pdf": "cd49476a2ee2b0315cd50e3124f55a21d97aefabd25406ff321b03f1924ca66b",
+      "docs/pdf/C007-L3.pdf": "bb175f65f57b7db067175a0e587538df5eb40da281157b904e4b7aa95d3d415e",
+      "docs/pdf/C007-L4.pdf": "6f152e05f59c44a7f25129cec6bb9d8b578af37ed53787955be91ab110778c3f",
+      "docs/pdf/C008-L1.pdf": "60354c75745ac02a816af430904020d1da536ed0285a4df27efb7bdc287e3e84",
+      "docs/pdf/C008-L2.pdf": "2d55f1c409bb6e62f9b83038d75eb1b68ef33c727d639dd227e65ba516bf316f",
+      "docs/pdf/C008-L3.pdf": "2d9e06fccce95dc06900e7b1a25634ce2538a667c746846fb724358b1a6fbd22",
+      "docs/pdf/C008-L4.pdf": "9acca4644e11089b2a49103c22da02f818e8c0ae614455a730397199c27d28fa",
+      "docs/pdf/C009-L1.pdf": "1fcd4daba794b1fdb1360de08a757e06c5af91465de2004f5d68c46039801850",
+      "docs/pdf/C009-L2.pdf": "ab101facf94bd530d53eaf1657ea75d8c60b55a1e925c2a951ca36214c8f1858",
+      "docs/pdf/C009-L3.pdf": "20bb9770f1e609f3174c6f891b9f3b057855403f6e449e16d29fd4fd453c40e8",
+      "docs/pdf/C009-L4.pdf": "eafb1795d59191892e476cd5209ecbb4b12fb1dd67fbf0ce060626e145e40f80",
+      "docs/pdf/C010-L1.pdf": "6e41c9d7644c464ff69b5f5ed2881a7c52581712e5c77486ac9d3556f8347870",
+      "docs/pdf/C010-L2.pdf": "78098fe0d33e532d8892be8042e28e9429b36815fc971c6e2861855cec9ec1ca",
+      "docs/pdf/C010-L3.pdf": "4ef0ca1b9038994ebf881ae847cbe1d10ffe55443fba6bc026b40c3bfdccd80f",
+      "docs/pdf/C010-L4.pdf": "2512564d9b30d56f05483a4883a321f5cc56a95b104711c7fcb6178a8ffe6dc0",
+      "docs/pdf/C011-L1.pdf": "ad574cf77df41e38aa7c47fee382a373030581cf2caded19a8d74b3d3783a724",
+      "docs/pdf/C011-L2.pdf": "1ff80b229bfaf2f6f32061fef6a1500b6546f1ce9543aea87354f67265ae4a66",
+      "docs/pdf/C011-L3.pdf": "7deac657453f15d931eee77b6e42de9b88ad5c158c576b113fedc7ba3c682012",
+      "docs/pdf/C011-L4.pdf": "38cc52d02b9e0ad20601f05e386de39adda6037058020062dac5373344a1f56d",
+      "docs/pdf/C012-L1.pdf": "fc9210231c0f66701db30630faa923c74a5e6cf341d87da4084fa6e2b114c001",
+      "docs/pdf/C012-L2.pdf": "354d6609885567320c8ed3c46d7c06d99b1645897cd1512d5c7e66d4e0724093",
+      "docs/pdf/C012-L3.pdf": "16f5a7e14ad9922490367cba6991665577658e538bf25a7b2e53a74be0601988",
+      "docs/pdf/C012-L4.pdf": "11cb26281ff8f29797ba57841af1b8defe95a431a33e511a1d85e39eeff34488",
+      "docs/pdf/X003-L1.pdf": "529509833457378c4cf52614a4fadcb4aa2c341f0a2954e4e5547970d200131d",
+      "docs/pdf/X003-L2.pdf": "9e0af6274fe73e73138f2b10098842905e339a21ab6b7f7b9a6974b11033ea83",
+      "docs/pdf/X003-L3.pdf": "6afedb46def49e13e9e630a7a9522ff6d5936495f2125c51c3804f1f88be81d3",
+      "docs/pdf/X003-L4.pdf": "300aecfc1bb6154886b732e0ee91b8eed12e732d35fd784e45692fbd29b264bc",
+      "docs/pdf/X004-L1.pdf": "ff342705dffb52f5697b21eb2b31eef0613e1c8f981122ec3e7589a709f1ce38",
+      "docs/pdf/X004-L2.pdf": "588c83d094154296c4e8b2e97da2aef7c5d26302cd85305bc721dae78b85dd73",
+      "docs/pdf/X004-L3.pdf": "2b749355e5ed2d4b2fa9fb8528aa982468754d2823f6b0ea8d310b5fc3c0db58",
+      "docs/pdf/X004-L4.pdf": "27686e26a1dcc0b6665f41e983998ed83a6743c6af13c1e29eb12bb259d46f71"
+    }
+  },
+  "renditions": [
+    "pdf"
+  ],
+  "n_jobs": 32,
+  "repeats": 1,
+  "freeze": {
+    "freeze_tags": [
+      "exp001-freeze-strata-json-2"
+    ],
+    "commit": "53cd325c07b021f1da3bbd796bd1bd6077892d39",
+    "tag_objects": {
+      "exp001-freeze-strata-json-2": "f35a8a364e6857619c21e1b103947f81b414ed84"
+    },
+    "official_plan": {
+      "path": "experiments/EXP-001/configs/official-plan-strata-json-1.json",
+      "sha256": "1d8ec351ca550e8f362e40ebde09920a5f2cd6ba959913b9038b0cc41c78884a",
+      "config_ids": [
+        "B-textlayer-inkling2-mini-iq1-s-strata",
+        "A-inkling2-mini-iq1-s-strata",
+        "B-textlayer-qwen4-35b-a3b-compact-strata"
+      ]
+    },
+    "scoring": {
+      "scorer_version": "1.0.0",
+      "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+      "output_schema": "extraction-1",
+      "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2"
+    }
+  },
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 1800,
+    "json_schema_constrained": false,
+    "structured_output": "runtime_json_schema",
+    "runtime_output_extraction": true,
+    "runtime_json_validator": "object_only",
+    "grammar_file": null,
+    "grammar_sha256": null,
+    "schema_directive_sha256": null,
+    "assistant_prefill": null,
+    "request_extra_body": {
+      "reasoning_effort": "none"
+    }
+  },
+  "started_utc": "2026-12-10T20:11:35+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-10T20:11:37+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26300",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 7079002112
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P3",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": null,
+      "torch": null,
+      "onnxruntime": null,
+      "pyclipper": null,
+      "shapely": null,
+      "pyyaml": null,
+      "opencv-python": null
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "53cd325c07b021f1da3bbd796bd1bd6077892d39",
+      "dirty": false,
+      "error": null
+    }
+  },
+  "runtime_properties": {
+    "shared_settings": null,
+    "status": {
+      "service": "strata",
+      "model": "inkling-2-mini-ud-iq1_s",
+      "loaded": true,
+      "auto_load": true,
+      "structured_output": {
+        "formats": [
+          "json_object",
+          "json_schema"
+        ],
+        "method": "prompt_and_validate",
+        "constrained_decoding": false,
+        "stream_buffered": true
+      },
+      "engine": "strata-inkling-0.1.73",
+      "started": 1796933555,
+      "uptime_s": 3,
+      "cache_max_tokens": 16384,
+      "context": {
+        "native": 16384,
+        "max_positions": 16384
+      },
+      "concurrency": {
+        "serving": 1,
+        "requested": 1
+      },
+      "dialects": [
+        "/v1/chat/completions",
+        "/v1/messages",
+        "/v1/responses"
+      ],
+      "vision": {
+        "enabled": false,
+        "available": false,
+        "error": null
+      },
+      "image_generation": {
+        "enabled": false
+      },
+      "activity": {
+        "requests": 1,
+        "in_flight": 0,
+        "last_request_at": 1796933557
+      },
+      "last_timings": {
+        "cache_n": 0,
+        "prompt_n": 16,
+        "prompt_ms": 2482.1,
+        "prompt_per_token_ms": 155.131,
+        "prompt_per_second": 6.4,
+        "predicted_n": 1,
+        "predicted_ms": 0.6,
+        "predicted_per_token_ms": 0.6,
+        "predicted_per_second": 1666.7,
+        "draft_n": 0,
+        "draft_n_accepted": 0,
+        "at": 1796933557
+      },
+      "vram": {
+        "elastic": false
+      },
+      "machine": {
+        "at": 1796933558,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+          "used_mib": 4730.0,
+          "total_mib": 6141.0,
+          "util_pct": 0,
+          "temp_c": 51,
+          "power_w": 7.595
+        },
+        "ram": {
+          "used_gib": 15.4,
+          "total_gib": 15.7
+        }
+      }
+    },
+    "engine_args": [
+      "--native",
+      "~\\.cache\\huggingface\\hub\\models--unsloth--Inkling-2-Mini-GGUF\\snapshots\\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\\Inkling-2-Mini-UD-IQ1_S.gguf",
+      "--max-context",
+      "16384",
+      "--kv",
+      "fp16",
+      "--vram-experts-gb",
+      "1.14",
+      "--ram-experts-gb",
+      "1.54",
+      "--ssd-experts",
+      "--draft",
+      "off",
+      "--conversation-cache-gb",
+      "0"
+    ],
+    "engine_env": {
+      "STRATA_INK_EXACT": "0"
+    },
+    "model_name": "inkling-2-mini-ud-iq1_s",
+    "arch": "inkling2_loop",
+    "engine_pid_found": true,
+    "launch_attempts": [
+      {
+        "attempt": 1,
+        "vision_enabled": false,
+        "loaded": true,
+        "load_time_s": 56.8772874
+      }
+    ]
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 0,
+    "disk": {
+      "model_files_bytes": 7764291776,
+      "runtime_dir_bytes": 802541757,
+      "model_runtime_bytes": 8566833533,
+      "ocr_model_bytes": 0,
+      "python_env_bytes": 159114893,
+      "deployment_bytes": 8566833533,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "download_bytes": null,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": "Strata is installed by its own installer; its download size is not recorded",
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 56.8772874,
+    "vram_peak_mib_during_load": 4509,
+    "strata_time_to_validated_ready_s": 56.908173300000044,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 0,
+      "n_document_fields_fabricated": 0,
+      "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[],\"notes\":[],\"inconsistencies\":[]}"
+    },
+    "server_rss_peak_bytes": 5861318656,
+    "pipeline_rss_peak_bytes": 8103280640,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 4509,
+    "vram_delta_mib_overall": 4509
+  },
+  "finished_utc": "2026-12-10T23:25:54+00:00"
+}

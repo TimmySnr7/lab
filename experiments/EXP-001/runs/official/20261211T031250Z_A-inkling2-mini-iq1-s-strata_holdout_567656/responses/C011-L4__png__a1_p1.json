@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Harbor Point Medical Laboratory\",\"collection_date\":\"07-OCT-2026\",\"report_date\":\"30-JAN-2025\"},\"results\":[{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"WBC\",\"value\":\"8.1\",\"unit\":\"10*3/uL\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"RBC\",\"value\":\"5.64\",\"unit\":\"10*6/uL\",\"reference_range\":\"4.20-6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HEMOGLOBIN\",\"value\":\"15.4\",\"unit\":\"G/DL\",\"reference_range\":\"13.5-18.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HEMATOCRIT\",\"value\":\"47.4\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MCV\",\"value\":\"84.1\",\"unit\":\"FL\",\"reference_range\":\"0.0-98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MCH\",\"value\":\"27.3\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"PLATELETS\",\"value\":\"92\",\"unit\":\"10*3/uL\",\"reference_range\":\"150-450\",\"flag\":\"L\",\"comment\":\"> Platelet clumps seen; count may be underestimated.\"},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"NEUTROPHILS %\",\"value\":\"51.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"LYMPHOCYTES %\",\"value\":\"38.8\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"MONOCYTES %\",\"value\":\"6.9\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"EOSINOPHILS %\",\"value\":\"2.3\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"BASOPHILS %\",\"value\":\"0.4\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"NEUTROPHILS, ABSOLUTE\",\"value\":\"4.18\",\"unit\":\"10*3/uL\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"LYMPHOCYTES, ABSOLUTE\",\"value\":\"3.14\",\"unit\":\"10*3/uL\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"MONOCYTES, ABSOLUTE\",\"value\":\"0.56\",\"unit\":\"10*3/uL\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"EOSINOPHILS, ABSOLUTE\",\"value\":\"0.19\",\"unit\":\"10*3/uL\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC DIFFERENTIAL\",\"analyte\":\"BASOPHILS, ABSOLUTE\",\"value\":\"0.03\",\"unit\":\"10*3/uL\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"SODIUM\",\"value\":\"143\",\"unit\":\"MMOL/L\",\"reference_range\":\"137-147\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"POTASSIUM\",\"value\":\"4.5\",\"unit\":\"MMOL/L\",\"reference_range\":\"3.5-5.0\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CHLORIDE\",\"value\":\"98\",\"unit\":\"MMOL/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"BICARBONATE\",\"value\":\"26\",\"unit\":\"MMOL/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"ANION GAP\",\"value\":\"24\",\"unit\":\"MMOL/L\",\"reference_range\":\"4-17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"GLUCOSE\",\"value\":\"99\",\"unit\":\"MG/DL\",\"reference_range\":\"54-139\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"UREA NITROGEN (BUN)\",\"value\":\"4\",\"unit\":\"MG/DL\",\"reference_range\":\"6-20\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CREATININE\",\"value\":\"1.11\",\"unit\":\"MG/DL\",\"reference_range\":\"0.45-1.24\",\"flag\":null,\"comment\":\">> Result confirmed by repeat analysis.\"},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"eGFR\",\"value\":\">90\",\"unit\":\"ML/MIN/1.73M2\",\"reference_range\":\">60\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"CALCIUM\",\"value\":\"10.1\",\"unit\":\"MG/DL\",\"reference_range\":\"9.0-10.6\",\"flag\":null,\"comment\":null},{\"panel\":\"CHEMISTRY PANEL\",\"analyte\":\"PHOSPHATE\",\"value\":\"2.0\",\"unit\":\"MG/DL\",\"reference_range\":\"2.5-4.6\",\"flag\":null,\"comment\":null}],\"notes\":[\"This report supersedes any previously issued preliminary report.\",\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"MCV\",\"description\":\"Reference range printed as 0.0-98.0, which is implausible for an MCV value of 84.1 FL.\"},{\"analyte\":\"UREA NITROGEN (BUN)\",\"description\":\"Value 4 MG/DL is below the printed reference range 6-20 MG/DL with no flag.\"},{\"analyte\":\"PHOSPHATE\",\"description\":\"Value 2.0 MG/DL is below the printed reference range 2.5-4.6 MG/DL with no flag.\"},{\"analyte\":\"NEUTROPHILS %\",\"description\":\"Differential percentages do not sum to 100% (51.6 + 38.8 + 6.9 + 2.3 + 0.4 = 99.9%).\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 399.1923640999994,
+  "t0": 27062.7442649,
+  "t1": 27461.936629,
+  "usage": {
+    "prompt_tokens": 2165,
+    "completion_tokens": 2380,
+    "total_tokens": 4545,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1653,
+    "prompt_ms": 14106.2,
+    "prompt_per_token_ms": 8.534,
+    "prompt_per_second": 117.2,
+    "predicted_n": 2380,
+    "predicted_ms": 306472.0,
+    "predicted_per_token_ms": 128.77,
+    "predicted_per_second": 7.8,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 6956171264,
+  "phase": "subsequent"
+}

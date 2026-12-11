@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Meridian Pathology Services\",\"collection_date\":\"06-JUL-1988\",\"report_date\":\"17-DEC-2025\"},\"results\":[{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"WBC\",\"value\":\"9.8\",\"unit\":\"10*3/uL\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"RBC\",\"value\":\"6.79\",\"unit\":\"10*6/uL\",\"reference_range\":\"4.20-6.00\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"HEMOGLOBIN\",\"value\":\"16.3\",\"unit\":\"G/DL\",\"reference_range\":\"13.5-18.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"HEMATOCRIT\",\"value\":\"50.3\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"MCV\",\"value\":\"74.1\",\"unit\":\"FL\",\"reference_range\":\"0.0-98.0\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"MCH\",\"value\":\"24.0\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"*** COMPLETE BLOOD COUNT ***\",\"analyte\":\"PLATELETS\",\"value\":\"352\",\"unit\":\"10*3/uL\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":\">> Platelet clumps seen; count may be underestimated.\"},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"SODIUM\",\"value\":\"146\",\"unit\":\"MMOL/L\",\"reference_range\":\"137-147\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"POTASSIUM\",\"value\":\"4.4\",\"unit\":\"MMOL/L\",\"reference_range\":\"3.5-5.0\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"CHLORIDE\",\"value\":\"103\",\"unit\":\"MMOL/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"BICARBONATE\",\"value\":\"27\",\"unit\":\"MMOL/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"ANION GAP\",\"value\":\"20\",\"unit\":\"H\",\"reference_range\":\"4-17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"GLUCOSE\",\"value\":\"104\",\"unit\":\"MG/DL\",\"reference_range\":\"54-139\",\"flag\":null,\"comment\":\">> Non-fasting specimen.\"},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"UREA NITROGEN (BUN)\",\"value\":\"17\",\"unit\":\"MG/DL\",\"reference_range\":\"6-20\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"CREATININE\",\"value\":\"0.96\",\"unit\":\"MG/DL\",\"reference_range\":\"0.45-1.24\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"eGFR\",\"value\":\">90\",\"unit\":\"ML/MIN/1.73M2\",\"reference_range\":\">60\",\"flag\":null,\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"CALCIUM\",\"value\":\"10.7\",\"unit\":\"MG/DL\",\"reference_range\":\"9.0-10.6\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** CHEMISTRY PANEL ***\",\"analyte\":\"PHOSPHATE\",\"value\":\"2.3\",\"unit\":\"MG/DL\",\"reference_range\":\"2.5-4.6\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"*** LIPID PANEL ***\",\"analyte\":\"CHOLESTEROL, TOTAL\",\"value\":\"191\",\"unit\":\"MG/DL\",\"reference_range\":\"<174\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"*** LIPID PANEL ***\",\"analyte\":\"TRIGLYCERIDES\",\"value\":\"146\",\"unit\":\"MG/DL\",\"reference_range\":\"<177\",\"flag\":null,\"comment\":\">> Non-fasting specimen; interpret with caution.\"},{\"panel\":\"*** LIPID PANEL ***\",\"analyte\":\"HDL CHOLESTEROL\",\"value\":\"38\",\"unit\":\"MG/DL\",\"reference_range\":\">58\",\"flag\":\"LL\",\"comment\":null},{\"panel\":\"*** LIPID PANEL ***\",\"analyte\":\"LDL CHOLESTEROL (CALC)\",\"value\":\"124\",\"unit\":\"MG/DL\",\"reference_range\":\"<116\",\"flag\":\"H\",\"comment\":null}],\"notes\":[\"Reference intervals are method-specific and apply to adults.\",\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\"LDL cholesterol calculated using the Friedewald equation.\",\"Critical values were communicated to the requesting clinician.\"],\"inconsistencies\":[{\"analyte\":\"ANION GAP\",\"description\":\"Unit column shows 'H' instead of a unit; flag column shows 'H'.\"},{\"analyte\":\"MCV\",\"description\":\"Reference range printed as '0.0-98.0' appears inconsistent with a flag of 'L' and value 74.1.\"},{\"analyte\":\"MCH\",\"description\":\"Unit printed as 'PG' appears inconsistent with value 24.0 and reference range 27.0-35.0.\"},{\"analyte\":\"LDL CHOLESTEROL (CALC)\",\"description\":\"Calculated LDL (124) does not match the printed total cholesterol (191), HDL (38) and triglycerides (146) via the Friedewald equation (191 - 38 - 146/5 = 124.2, which is consistent); however the printed reference range '<116' is inconsistent with the flag 'H' and value 124.\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 570.3759932000012,
+  "t0": 12429.5516877,
+  "t1": 12999.9276809,
+  "usage": {
+    "prompt_tokens": 2165,
+    "completion_tokens": 2053,
+    "total_tokens": 4218,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1653,
+    "prompt_ms": 88621.9,
+    "prompt_per_token_ms": 53.613,
+    "prompt_per_second": 18.7,
+    "predicted_n": 2053,
+    "predicted_ms": 384602.9,
+    "predicted_per_token_ms": 187.337,
+    "predicted_per_second": 5.3,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 4902453248,
+  "phase": "subsequent"
+}

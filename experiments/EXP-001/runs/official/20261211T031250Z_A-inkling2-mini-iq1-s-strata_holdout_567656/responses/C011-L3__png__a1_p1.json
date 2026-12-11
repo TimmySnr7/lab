@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Harbor Point Medical Laboratory\",\"collection_date\":\"01/29/2025\",\"report_date\":\"01/30/2025\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"WBC\",\"value\":\"8.1\",\"unit\":\"K/uL\",\"reference_range\":\"4.0-11.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"RBC\",\"value\":\"5.64\",\"unit\":\"M/uL\",\"reference_range\":\"4.20-6.00\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hemoglobin\",\"value\":\"15.4\",\"unit\":\"g/dL\",\"reference_range\":\"13.5-18.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hematocrit\",\"value\":\"47.4\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCV\",\"value\":\"84.1\",\"unit\":\"fL\",\"reference_range\":\"80.0-98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCH\",\"value\":\"27.3\",\"unit\":\"pg\",\"reference_range\":\"27.0-35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelets\",\"value\":\"92\",\"unit\":\"K/uL\",\"reference_range\":\"150-450\",\"flag\":\"L\",\"comment\":\"Platelet clumps seen; count may be underestimated.\"},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils %\",\"value\":\"51.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes %\",\"value\":\"38.8\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes %\",\"value\":\"6.9\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils %\",\"value\":\"2.3\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils %\",\"value\":\"0.4\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils, Absolute\",\"value\":\"4.18\",\"unit\":\"K/uL\",\"reference_range\":\"2.00-7.50\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes, Absolute\",\"value\":\"3.14\",\"unit\":\"K/uL\",\"reference_range\":\"1.10-4.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes, Absolute\",\"value\":\"0.56\",\"unit\":\"K/uL\",\"reference_range\":\"0.20-1.00\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils, Absolute\",\"value\":\"0.19\",\"unit\":\"K/uL\",\"reference_range\":\"0.04-0.40\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils, Absolute\",\"value\":\"0.03\",\"unit\":\"K/uL\",\"reference_range\":\"<0.21\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"143\",\"unit\":\"mmol/L\",\"reference_range\":\"137-147\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"4.5\",\"unit\":\"mmol/L\",\"reference_range\":\"3.5-5.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"98\",\"unit\":\"mmol/L\",\"reference_range\":\"96-109\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"26\",\"unit\":\"mmol/L\",\"reference_range\":\"25-33\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"24\",\"unit\":\"mmol/L\",\"reference_range\":\"4-17\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"99\",\"unit\":\"mg/dL\",\"reference_range\":\"54-139\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea Nitrogen (BUN)\",\"value\":\"4\",\"unit\":\"mg/dL\",\"reference_range\":\"6-20\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"1.11\",\"unit\":\"mg/dL\",\"reference_range\":\"0.45-1.24\",\"flag\":null,\"comment\":\"Result confirmed by repeat analysis.\"},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\">90\",\"unit\":\"mL/min/1.73m2\",\"reference_range\":\">60\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"10.1\",\"unit\":\"mg/dL\",\"reference_range\":\"9.0-10.6\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"2.0\",\"unit\":\"mg/dL\",\"reference_range\":\"2.5-4.6\",\"flag\":\"L\",\"comment\":null}],\"notes\":[\"This report supersedes any previously issued preliminary report.\",\"Results should be interpreted in conjunction with clinical findings.\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"],\"inconsistencies\":[{\"analyte\":\"Neutrophils %\",\"description\":\"Differential percentages sum to 100.0%? Actually 51.6+38.8+6.9+2.3+0.4 = 99.0%, not 100%.\"},{\"analyte\":\"Neutrophils, Absolute\",\"description\":\"Absolute neutrophils (4.18 K/uL) do not match WBC 8.1 K/uL x 51.6% (~4.18) — consistent; not reported.\"},{\"analyte\":\"eGFR\",\"description\":\"eGFR >90 with creatinine 1.11 mg/dL is inconsistent with CKD-EPI 2021 (expected roughly 60-70 mL/min/1.73m2 for a 60-year-old male).\"},{\"analyte\":\"Anion Gap\",\"description\":\"Anion gap 24 mmol/L is flagged H and exceeds the printed range 4-17, consistent with flag; not reported.\"},{\"analyte\":\"Phosphate\",\"description\":\"Phosphate 2.0 mg/dL is flagged L and below the printed range 2.5-4.6, consistent with flag; not reported.\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 396.61591580000095,
+  "t0": 26204.6582026,
+  "t1": 26601.2741184,
+  "usage": {
+    "prompt_tokens": 2172,
+    "completion_tokens": 2328,
+    "total_tokens": 4500,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1653,
+    "prompt_ms": 13824.4,
+    "prompt_per_token_ms": 8.363,
+    "prompt_per_second": 119.6,
+    "predicted_n": 2328,
+    "predicted_ms": 303799.8,
+    "predicted_per_token_ms": 130.498,
+    "predicted_per_second": 7.7,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 6958530560,
+  "phase": "subsequent"
+}

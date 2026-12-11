@@ -1,0 +1,31 @@
+$ ~\AppData\Local\Strata\terminal\0.1.77\python\python.exe ~\AppData\Local\Strata\terminal\0.1.77\strata.py launch --model-path ~\.cache\huggingface\hub\models--unsloth--Inkling-2-Mini-GGUF\snapshots\45fd08764f2b0bf16b03a5483a80e5c7aaec8772\Inkling-2-Mini-UD-IQ1_S.gguf --family inkling-2-mini --context 16384 --kv fp16 --vision off --parallel 1 --drafting off --tune skip --access local --port 61200 --no-api-key --set draft=off --set STRATA_INK_EXACT=0 --set conversation_cache_gb=0 --save-preset omai-B-textlayer-inkling2-mini-iq1-s-strata --restart --no-tui --yes
+    These files are inkling-2-mini UD-IQ1_S.
+    Checking the engine for Inkling-2-Mini…
+    Engine for Inkling-2-Mini 0.1.73 (cuda) is installed.
+    Preparing Inkling-2-Mini UD-IQ1_S from your model files…
+    Getting your model ready
+    Checking your computer
+    Getting the helper packages ready
+    Checking the engine for this PC
+    Getting the model files
+    The model files are on this computer; checking them
+    Saving the model's settings
+    Inkling-2-Mini UD-IQ1_S is ready.
+    Writing this launch's settings…
+    Settings are saved.
+    Starting the engine and loading the model. The first start can take a few minutes.
+    Loading the model… 15 s
+    Loading the model… 30 s
+    Loading the model… 45 s
+    The model is loaded and answering.
+    Ready: http://127.0.0.1:61200
+    Strata is serving.
+
+Strata is serving.
+  This computer  http://127.0.0.1:61200/v1
+  Anthropic apps http://127.0.0.1:61200   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+  Engine log     ~\AppData\Local\Strata\launch\omai-b-textlayer-inkling2-mini-iq1-s-strata.engine.log   (follow it: strata logs --follow)
+  Watch it:    strata monitor --url http://127.0.0.1:61200
+  Connect an app:  strata connect opencode      Stop:  strata launch --stop --preset "omai-B-textlayer-inkling2-mini-iq1-s-strata"
+$ ~\AppData\Local\Strata\terminal\0.1.77\python\python.exe ~\AppData\Local\Strata\terminal\0.1.77\strata.py launch --stop --preset omai-B-textlayer-inkling2-mini-iq1-s-strata --no-tui --yes
+Stopped omai-b-textlayer-inkling2-mini-iq1-s-strata.

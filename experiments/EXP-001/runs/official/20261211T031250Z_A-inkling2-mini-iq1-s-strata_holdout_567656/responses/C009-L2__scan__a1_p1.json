@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\"document\":{\"lab_name\":\"Meridian Pathology Services\",\"collection_date\":\"30 Jun 2026\",\"report_date\":\"01 Jul 2026\"},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"WBC\",\"value\":\"6.4\",\"unit\":\"x10^/µL\",\"reference_range\":\"(4.0-11.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"RBC\",\"value\":\"6.31\",\"unit\":\"x10^6/µL\",\"reference_range\":\"(4.20-6.00)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hemoglobin\",\"value\":\"20.0\",\"unit\":\"g/dL\",\"reference_range\":\"(13.5-18.0)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hematocrit\",\"value\":\"57.1\",\"unit\":\"%\",\"reference_range\":\"(38.0-52.0)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCV\",\"value\":\"90.5\",\"unit\":\"fL\",\"reference_range\":\"(80.0-98.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCH\",\"value\":\"31.7\",\"unit\":\"pg\",\"reference_range\":\"(27.0-35.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelets\",\"value\":\"176\",\"unit\":\"x10^/µL\",\"reference_range\":\"(150-450)\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils %\",\"value\":\"57.4\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes %\",\"value\":\"34.1\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes %\",\"value\":\"4.5\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils %\",\"value\":\"3.6\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils %\",\"value\":\"0.4\",\"unit\":\"%\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Neutrophils, Absolute\",\"value\":\"3.67\",\"unit\":\"x10^/µL\",\"reference_range\":\"(2.00-7.50)\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Lymphocytes, Absolute\",\"value\":\"2.18\",\"unit\":\"x10^/µL\",\"reference_range\":\"(1.10-4.00)\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Monocytes, Absolute\",\"value\":\"0.29\",\"unit\":\"x10^/µL\",\"reference_range\":\"(0.20-1.00)\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Eosinophils, Absolute\",\"value\":\"0.23\",\"unit\":\"x10^/µL\",\"reference_range\":\"(0.04-0.40)\",\"flag\":null,\"comment\":null},{\"panel\":\"WBC Differential\",\"analyte\":\"Basophils, Absolute\",\"value\":\"0.03\",\"unit\":\"x10^/µL\",\"reference_range\":\"(<0.21)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"Cholesterol, Total\",\"value\":\"159\",\"unit\":\"mg/dL\",\"reference_range\":\"(<174)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"Triglycerides\",\"value\":\"148\",\"unit\":\"mg/dL\",\"reference_range\":\"(<177)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"HDL Cholesterol\",\"value\":\"56\",\"unit\":\"mg/dL\",\"reference_range\":\"(>58)\",\"flag\":\"Low\",\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"LDL Cholesterol (calc)\",\"value\":\"73\",\"unit\":\"mg/dL\",\"reference_range\":\"(<116)\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Color\",\"value\":\"Yellow\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Appearance\",\"value\":\"Clear\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Specific Gravity\",\"value\":\"1.020\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"pH\",\"value\":\"7.0\",\"unit\":null,\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Protein\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"(Negative)\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Glucose\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"(Negative)\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Ketones\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"(Negative)\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Blood\",\"value\":\"Trace\",\"unit\":null,\"reference_range\":\"(Negative)\",\"flag\":\"Abnormal\",\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Nitrite\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"(Negative)\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"Leukocyte Esterase\",\"value\":\"Negative\",\"unit\":null,\"reference_range\":\"(Negative)\",\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"WBC\",\"value\":\"2\",\"unit\":\"/hpf\",\"reference_range\":null,\"flag\":null,\"comment\":null},{\"panel\":\"Urinalysis\",\"analyte\":\"RBC\",\"value\":\"4\",\"unit\":\"/hpf\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[],\"inconsistencies\":[{\"analyte\":\"WBC\",\"description\":\"WBC differential percentages sum to 100.0%? Actually 57.4+34.1+4.5+3.6+0.4 = 99.9%, not 100%.\"},{\"analyte\":\"WBC\",\"description\":\"WBC differential absolute values do not match percentages of WBC 6.4: neutrophils 3.67/6.4=57.3%, lymphocytes 2.18/6.4=34.1%, monocytes 0.29/6.4=4.5%, eosinophils 0.23/6.4=3.6%, basophils 0.03/6.4=0.5% (printed 0.4%).\"},{\"analyte\":\"Hemoglobin\",\"description\":\"Hemoglobin 20.0 g/dL with hematocrit 57.1% is inconsistent (Hct/Hgb ratio ~2.86, expected ~3.0).\"},{\"analyte\":\"Hematocrit\",\"description\":\"Hematocrit 57.1% with hemoglobin 20.0 g/dL is inconsistent (Hct/Hgb ratio ~2.86, expected ~3.0).\"},{\"analyte\":\"LDL Cholesterol (calc)\",\"description\":\"Calculated LDL 73 mg/dL does not match inputs: total 159 - HDL 56 - triglycerides/5 (148/5=29.6) = 73.4, consistent.\"}]}",
+  "finish_reason": "stop",
+  "reasoning_content": null,
+  "wall_s": 524.4723645000013,
+  "t0": 18526.8183363,
+  "t1": 19051.2907008,
+  "usage": {
+    "prompt_tokens": 2165,
+    "completion_tokens": 2589,
+    "total_tokens": 4754,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1653,
+    "prompt_ms": 13381.3,
+    "prompt_per_token_ms": 8.095,
+    "prompt_per_second": 123.5,
+    "predicted_n": 2589,
+    "predicted_ms": 439233.8,
+    "predicted_per_token_ms": 169.654,
+    "predicted_per_second": 5.9,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "vram_peak_mib": 4509,
+  "rss_peak_bytes": 7012831232,
+  "phase": "subsequent"
+}
