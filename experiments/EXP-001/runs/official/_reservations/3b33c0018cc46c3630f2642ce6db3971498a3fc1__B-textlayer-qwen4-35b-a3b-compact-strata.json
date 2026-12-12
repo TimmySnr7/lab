@@ -1,0 +1,7 @@
+{
+  "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+  "freeze_commit": "3b33c0018cc46c3630f2642ce6db3971498a3fc1",
+  "reserved_utc": "2026-12-10T10:34:58+00:00",
+  "run_id": "20261210T103458Z_B-textlayer-qwen4-35b-a3b-compact-strata_holdout_6a477d",
+  "status": "completed"
+}

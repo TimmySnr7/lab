@@ -48,7 +48,8 @@ NOTES = (
     "Intervals: 95% cluster bootstrap over contents, shown only with at least 5 contents per cell.",
     "Compare configurations only within the same rendition: png is the clean page image, scan the simulated "
     "scan, pdf the native text layer. The one declared exception is B-textlayer (pdf) vs B-OCR (png) with the "
-    "same model, which isolates the cost of OCR (the png is the rendering of that pdf).",
+    "same model (the png is the rendering of that pdf): the two differ in the reading step and in line "
+    "reconstruction, so the gap is not OCR alone.",
     "Layout table uses the lenient view.",
     "Headline columns reconcile: correct + incorrect + omitted + rows_in_failed_jobs = gt_rows; error counts are "
     "from scored (status ok, schema-valid) jobs only.",
@@ -61,6 +62,8 @@ NOTES = (
     "stored in scores/anomalies.jsonl for human review.",
     "n/a = not attempted by design (C extracts result rows only).",
     "Latency medians use successful jobs only; jobs_not_ok and requests_truncated show what they exclude.",
+    "median_s_per_coherent_report is the median end-to-end time of warm predictions on coherent documents "
+    "that were scored (status ok, schema-valid), per rendition.",
     "Deployment disk: deployment_gb = model files used + runtime directory + OCR models (OCR pipelines); the "
     "harness Python environment is python_env_gb, never added to it (runs made before 2026-11-30 used a "
     "different definition: see disk.scope in their run.json).",
@@ -74,6 +77,7 @@ NOTES = (
 )
 HEADLINE_KINDS = ("coherent", "external")
 MIN_CLUSTERS = 5          # intervals are shown only with at least this many contents
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _sha(p: Path) -> str:
@@ -173,8 +177,15 @@ def headline_rows(label: str, r: dict) -> list[dict]:
         u = unc.get(rend) or {}
         # A percentile bootstrap over fewer than MIN_CLUSTERS contents is not a meaningful interval.
         ci = u.get("ci95") if (u.get("n_clusters") or 0) >= MIN_CLUSTERS else None
+        coherent = {(d.get("doc_id"), d.get("rendition")) for d in ok
+                    if d.get("content_kind", "coherent") == "coherent"}
+        times = [p["timing"]["end_to_end_s"] for p in r["preds"]
+                 if (p.get("doc_id"), p.get("rendition")) in coherent and p.get("status") == "ok"
+                 and p.get("timing") and not p["timing"].get("first_request_after_load")
+                 and p["timing"].get("end_to_end_s") is not None]
         rows.append({
             "configuration": label, "split": split, "rendition": rend, "jobs": len(ds), "jobs_scored": len(ok),
+            "median_s_per_coherent_report": round(statistics.median(times), 1) if times else None,
             "jobs_failed_or_invalid": len(ds) - len(ok), "gt_rows": n_gt,
             "correct": n_correct, "incorrect": n_gt - n_correct - n_omitted - failed_rows, "omitted": n_omitted,
             "rows_in_failed_jobs": failed_rows, "correct_pct": correct,
@@ -365,7 +376,131 @@ def figure(headline: list[dict], cost: list[dict], colours: dict[str, str], out:
     plt.close(fig)
 
 
+INPUT_MODES = (("B-textlayer", "PDF text â†’ model"), ("B-ocr", "OCR text â†’ model"),
+               ("C-", "OCR text â†’ rules"), ("A-", "page image â†’ vision model"))
+MODE_COLOURS = {"PDF text â†’ model": SERIES[0], "OCR text â†’ model": SERIES[3],
+                "OCR text â†’ rules": SERIES[6], "page image â†’ vision model": SERIES[1]}
+
+
+def run_meta(r: dict, kinds: dict[str, str] | None = None) -> dict:
+    """Display metadata for the grouped figure: model group, runtime, input mode and freeze kind of one run."""
+    run = r["run"]
+    kind = (kinds or {}).get((run.get("freeze") or {}).get("commit"))
+    cid = (run.get("run_config") or {}).get("id") or ""
+    mode = next((name for prefix, name in INPUT_MODES if cid.startswith(prefix)), cid)
+    mcfg = run.get("model_config") or {}
+    if not mcfg:
+        return {"model": "OCR + rules, no model", "runtime": "CPU", "mode": mode, "kind": kind}
+    model = (mcfg.get("family") or mcfg.get("id") or "?").removesuffix("-it")
+    quant = (mcfg.get("quantization") or "").split(" ")[0]
+    runtime = (run.get("runtime_engine") or (run.get("runtime_config") or {}).get("runtime_engine")
+               or "llama.cpp")
+    runtime = {"strata": "Strata"}.get(runtime, runtime)
+    return {"model": f"{model} ({quant})" if quant else model, "runtime": runtime, "mode": mode, "kind": kind}
+
+
+def figure_grouped(headline: list[dict], meta: dict[str, dict], out: Path, title: str,
+                   marked: set[str] | None = None, footnote: str | None = None) -> None:
+    """One row per configuration and rendition, grouped by model; colour = input mode; seconds on the same row.
+    Configurations in `marked` get a dagger on their seconds label, explained by `footnote`."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.transforms import blended_transform_factory
+
+    modes = [name for _, name in INPUT_MODES]
+    rend_order = {"pdf": 0, "png": 1, "scan": 2}
+    groups: dict[str, list[dict]] = {}
+    for row in headline:
+        groups.setdefault(meta[row["configuration"]]["model"], []).append(row)
+    lines: list[tuple[str, dict | str]] = []
+    for model, rows in groups.items():
+        runtimes = list(dict.fromkeys(meta[r["configuration"]]["runtime"] for r in rows))
+        rows = sorted(rows, key=lambda r: (runtimes.index(meta[r["configuration"]]["runtime"]),
+                                           modes.index(meta[r["configuration"]]["mode"])
+                                           if meta[r["configuration"]]["mode"] in modes else 9,
+                                           rend_order.get(r["rendition"], 9)))
+        kinds = sorted({k for r in rows if (k := meta[r["configuration"]].get("kind"))})
+        lines.append(("header", f"{model}  Â·  {', '.join(kinds)}" if kinds else model))
+        lines += [("row", r) for r in rows]
+    n = len(lines)
+    fig, (a1, a2) = plt.subplots(1, 2, sharey=True, figsize=(12, 1.9 + 0.3 * n), facecolor=SURFACE,
+                                 gridspec_kw={"width_ratios": [3, 2], "wspace": 0.04})
+    for ax in (a1, a2):
+        ax.set_facecolor(SURFACE)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color(GRID)
+        ax.tick_params(colors=INK2, length=0)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+    ticks, labels = [], []
+    finite = [r["median_s_per_coherent_report"] for kind, r in lines
+              if kind == "row" and r.get("median_s_per_coherent_report")]
+    smax = max(finite) if finite else 1
+    for i, (kind, item) in enumerate(lines):
+        y = n - 1 - i
+        ticks.append(y)
+        if kind == "header":
+            labels.append("")
+            a1.text(0.012, y, item, transform=blended_transform_factory(fig.transFigure, a1.transData),
+                    ha="left", va="center", color=INK, fontsize=9, fontweight="bold")
+            if i:
+                for ax in (a1, a2):
+                    ax.axhline(y + 0.5, color=GRID, linewidth=0.8)
+            continue
+        m = meta[item["configuration"]]
+        c = MODE_COLOURS.get(m["mode"], INK2)
+        labels.append(f"{m['runtime']} Â· {m['mode'].split(' â†’ ')[0]} Â· {item['rendition'].upper()}"
+                      if m["mode"] != "PDF text â†’ model" else f"{m['runtime']} Â· PDF text")
+        v = item.get("correct_pct")
+        txt = item.get("correct_pct_ci") or "n/a"
+        if v is not None and "[" in txt:
+            lo, hi = (float(x) for x in txt.split("[")[1].rstrip("]").split("-"))
+            a1.plot([lo, hi], [y, y], color=c, linewidth=2, zorder=2)
+        if v is not None:
+            a1.scatter([v], [y], s=42, color=c, zorder=3)
+        a1.annotate(txt, (101, y), xytext=(4, 0), textcoords="offset points", va="center", color=INK, fontsize=7.5)
+        sec = item.get("median_s_per_coherent_report")
+        if sec:
+            a2.barh(y, sec, height=0.6, color=c)
+        dagger = " â€ " if item["configuration"] in (marked or set()) else ""
+        a2.annotate(f"{sec:.0f} s{dagger}" if sec else "n/a", (sec or 0, y), xytext=(4, 0),
+                    textcoords="offset points", va="center", color=INK, fontsize=7.5)
+    a1.set_yticks(ticks, labels, color=INK2, fontsize=8)
+    a1.set_ylim(-0.7, n - 0.3)
+    lows = [float(r["correct_pct_ci"].split("[")[1].split("-")[0]) if "[" in (r.get("correct_pct_ci") or "")
+            else r["correct_pct"] for k, r in lines if k == "row" and r.get("correct_pct") is not None]
+    floor = min(60, 10 * int(min(lows) // 10)) if lows else 60
+    a1.set_xlim(floor, 120)
+    a1.set_xticks(list(range(floor, 101, 10)))
+    a1.set_xlabel("Result rows read correctly, % (strict; failed jobs count as missed); 95% interval; "
+                  f"axis from {floor}", color=INK2, fontsize=8.5)
+    a2.set_xlim(0, smax * 1.18)
+    a2.set_xlabel("Seconds per report (warm median, coherent reports)", color=INK2, fontsize=8.5)
+    handles = [Line2D([], [], marker="o", linestyle="", color=MODE_COLOURS[mo], label=mo) for mo in modes
+               if any(meta[r["configuration"]]["mode"] == mo for k, r in lines if k == "row")]
+    height = 1.9 + 0.3 * n + (0.3 if footnote else 0)
+    if footnote:
+        fig.set_figheight(height)
+        fig.text(0.01, 0.12 / height, f"â€  {footnote}", ha="left", va="bottom", color=INK2, fontsize=8)
+    fig.subplots_adjust(left=0.2, right=0.97, bottom=(0.8 + (0.3 if footnote else 0)) / height,
+                        top=1 - 1.0 / height)
+    if handles:
+        fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 1 - 0.45 / height),
+                   ncol=len(handles), frameon=False, fontsize=8.5, labelcolor=INK)
+    fig.suptitle(title, x=0.01, y=1 - 0.12 / height, ha="left", va="top", color=INK, fontsize=11,
+                 fontweight="bold")
+    fig.savefig(out, dpi=150, facecolor=SURFACE)
+    plt.close(fig)
+
+
 # --------------------------------------------------------------------------- rendering
+def _included(n: int) -> str:
+    return f"{n} configuration{'' if n == 1 else 's'} included"
+
+
 def _md_table(rows: list[dict]) -> list[str]:
     if not rows:
         return ["(none)"]
@@ -385,7 +520,9 @@ def _html_table(rows: list[dict]) -> str:
 
 def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
                  allow_legacy: bool = False, publication: bool = False,
-                 dataset: Path | None = None) -> dict:
+                 dataset: Path | None = None, release: Path | None = None) -> dict:
+    if release is not None and not publication:
+        raise SystemExit("--release requires --publication")
     if out.exists():
         raise SystemExit(f"{out} exists; reports are never overwritten")
     runs = [load_run(d, allow_legacy=allow_legacy, dataset=dataset) for d in run_dirs]
@@ -404,13 +541,17 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
                 raise SystemExit(
                     f"--publication requires verified input document provenance for all runs; "
                     f"{lab}: {problems}")
-        attempts = _check_official_runs(runs)
+        release_info = _check_release(runs, release) if release is not None else None
+        attempts = [] if release_info is not None else _check_official_runs(runs)
     else:
         attempts = []
+        release_info = None
 
-    if len(labels) > len(SERIES):
-        raise ValueError(f"{len(labels)} configurations > {len(SERIES)} palette colours: split the report")
-    colours = dict(zip(labels, SERIES, strict=False))
+    colours: dict[str, str] = {}
+    if release_info is None:
+        if len(labels) > len(SERIES):
+            raise ValueError(f"{len(labels)} configurations > {len(SERIES)} palette colours: split the report")
+        colours = dict(zip(labels, SERIES, strict=False))
     tables = {"headline": [row for lab, r in zip(labels, runs, strict=True) for row in headline_rows(lab, r)],
               "anomalies": [a for lab, r in zip(labels, runs, strict=True) if (a := anomaly_row(lab, r))],
               "layouts": [row for lab, r in zip(labels, runs, strict=True) for row in layout_rows(lab, r)],
@@ -437,7 +578,16 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         w.writeheader()
         w.writerows(tables["headline"])
-    figure(tables["headline"], tables["cost"], colours, out / "figure.png", title)
+    if release_info is not None:
+        kinds = {f["commit"]: f["kind"] for f in release_info["freezes"]}
+        cids = {lab: (r["run"].get("run_config") or {}).get("id") for lab, r in zip(labels, runs, strict=True)}
+        caveated = {c["config_id"] for c in release_info["caveats"]}
+        notes_fig = list(dict.fromkeys(c["figure_note"] for c in release_info["caveats"] if c.get("figure_note")))
+        figure_grouped(tables["headline"], {lab: run_meta(r, kinds) for lab, r in zip(labels, runs, strict=True)},
+                       out / "figure.png", title, marked={lab for lab, cid in cids.items() if cid in caveated},
+                       footnote=" ".join(notes_fig) or None)
+    else:
+        figure(tables["headline"], tables["cost"], colours, out / "figure.png", title)
     sections = (("Headline (strict end-to-end, coherent documents)", "headline"),
                 ("Anomaly subset: transcription fidelity vs detection", "anomalies"),
                 ("Reliability details (strict, all documents)", "details"),
@@ -445,6 +595,20 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
     split_note = (f"**Warning: this report mixes splits {splits}; rows are kept separate by split.**"
                   if len(splits) > 1 else f"Split: {splits[0] if splits else 'n/a'}.")
     md = [f"# {title}", "", f"> {caveat}", "", split_note, "", "![figure](figure.png)", ""]
+    scope_lines = []
+    excluded_lines = []
+    if release_info is not None:
+        scope_lines = [f"`{f['tag']}` ({f['commit'][:8]}) - {f['kind']} - {_included(f['included'])}"
+                       for f in release_info["freezes"]]
+        if release_info["partial_scope"]:
+            scope_lines.append("Partial release covering only the listed freezes.")
+        if any(f["tag_verified"] is None for f in release_info["freezes"]):
+            scope_lines.append("Git unavailable. Freeze tags and plan contents were not verified against Git.")
+        excluded_lines = [f"`{e['config_id']}` - {e['freeze']} - {e.get('run_id') or 'no run'} - {e['reason']}"
+                          for e in release_info["not_included"]]
+        md[4:4] = ["## Scope", "", release_info["scope"], "", *[f"- {line}" for line in scope_lines], "",
+                   *(["### Caveats", "", *[f"- `{c['config_id']}`: {c['text']}" for c in release_info["caveats"]],
+                      ""] if release_info["caveats"] else [])]
     for heading, key in sections:
         md += [f"## {heading}", "", *_md_table(tables[key]), ""]
     md += ["## Notes", "", *[f"- {n}" for n in NOTES], ""]
@@ -455,6 +619,8 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
     if publication:
         md.append("> **Publication mode**: all runs have verified end-to-end provenance "
                   "(scoring chain and input documents verified against dataset manifest and disk).\n")
+    if release_info is not None:
+        md += ["## Not included", "", *[f"- {line}" for line in excluded_lines], ""]
     md += ["## Provenance", "",
            *[f"- `{p['path']}` sha256 `{p['sha256']}`" for p in prov], ""]
     (out / "report.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
@@ -466,18 +632,173 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
         f"<li>{html.escape(str(a['config_id']))}: {html.escape(str(a['status']))}, run "
         f"<code>{html.escape(str(a['run_id']))}</code>, {'included' if a['included_in_report'] else 'not included'}"
         "</li>" for a in attempts) + "</ul>") if attempts else ""
+    scope_html = ("<h2>Scope</h2><p>" + html.escape(release_info["scope"]) + "</p><ul>" + "".join(
+        f"<li><code>{html.escape(f['tag'])}</code> ({html.escape(f['commit'][:8])}) - "
+        f"{html.escape(f['kind'])} - {_included(f['included'])}</li>"
+        for f in release_info["freezes"]) + "</ul>" + ("<h3>Caveats</h3><ul>" + "".join(
+            f"<li><code>{html.escape(c['config_id'])}</code>: {html.escape(c['text'])}</li>"
+            for c in release_info["caveats"]) + "</ul>" if release_info["caveats"] else "")) if release_info else ""
+    excluded_html = ("<h2>Not included</h2><ul>" +
+                     "".join(f"<li><code>{html.escape(e['config_id'])}</code> - {html.escape(e['freeze'])} - "
+                             f"{html.escape(e.get('run_id') or 'no run')} - {html.escape(e['reason'])}</li>"
+                             for e in release_info["not_included"]) + "</ul>") if release_info else ""
     (out / "report.html").write_text(
         f"<!doctype html><html lang='en'><meta charset='utf-8'><title>{html.escape(title)}</title>"
         f"<style>body{{font-family:system-ui,sans-serif;max-width:1200px;margin:2rem auto;color:{INK};"
         f"background:{SURFACE}}}table{{border-collapse:collapse;font-size:.8rem;margin-bottom:1rem}}td,th{{border-bottom:"
         f"1px solid {GRID};padding:.25rem .45rem;text-align:right}}td:first-child,th:first-child{{text-align:left}}"
         f".c{{color:{INK2}}}</style><h1>{html.escape(title)}</h1><p class='c'>{html.escape(caveat)}</p>"
-        f"<p>{html.escape(split_note.replace('**', ''))}</p>"
+        f"{scope_html}<p>{html.escape(split_note.replace('**', ''))}</p>"
         f"<img alt='Accuracy with confidence intervals and latency per configuration' style='max-width:100%' "
         f"src='data:image/png;base64,{img}'>{body}<h2>Notes</h2><ul class='c'>{notes}</ul>{attempts_html}"
-        f"<h2>Provenance</h2><ul class='c'>{provs}</ul></html>\n", encoding="utf-8", newline="\n")
-    _write_report_manifest(out, runs, attempts)
+        f"{excluded_html}<h2>Provenance</h2><ul class='c'>{provs}</ul></html>\n", encoding="utf-8", newline="\n")
+    _write_report_manifest(out, runs, attempts, release_info)
     return tables
+
+
+def _check_release(runs: list[dict], release_path: Path) -> dict:
+    """Validate the release ledger against plans, runs and all reservations."""
+    import shutil
+
+    try:
+        path = release_path.resolve()
+        relative = path.relative_to(REPO_ROOT.resolve()).as_posix()
+        release = json.loads(path.read_text(encoding="utf-8"))
+        freezes = release["freezes"]
+        exclusions = release["not_included"]
+        if not release["id"] or not release["scope"] or not freezes:
+            raise ValueError("id, scope and freezes are required")
+        partial_scope = release.get("partial_scope", False)
+        if not isinstance(partial_scope, bool):
+            raise ValueError("partial_scope must be a Boolean")
+        by_tag = {f["tag"]: f for f in freezes}
+        by_commit = {f["commit"]: f for f in freezes}
+        if len(by_tag) != len(freezes) or len(by_commit) != len(freezes):
+            raise ValueError("freeze tags and commits must be unique")
+        excluded = {}
+        for entry in exclusions:
+            key = (entry["freeze"], entry["config_id"])
+            if key[0] not in by_tag or key in excluded or not entry["reason"] or "run_id" not in entry:
+                raise ValueError(f"invalid or duplicate not_included entry: {key}")
+            excluded[key] = entry
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"--release: invalid release file: {exc}") from None
+
+    if off_scope := [r["run"].get("run_id") for r in runs
+                     if r["run"].get("split") != "holdout" or not r["run"].get("official")]:
+        raise SystemExit(f"--release: every run must be an official holdout run: {off_scope}")
+    _check_shared_ocr(runs)
+    included = {}
+    ids = set()
+    roots = {r["dir"].parent / "_reservations" for r in runs}
+    roots.add(REPO_ROOT / "experiments/EXP-001/runs/official/_reservations")
+    for r in runs:
+        meta = r["run"]
+        frozen = meta.get("freeze") or {}
+        freeze = by_commit.get(frozen.get("commit"))
+        if freeze is None or freeze["tag"] not in (frozen.get("freeze_tags") or []):
+            raise SystemExit(f"--release: run {meta.get('run_id')} has an unlisted freeze or tag")
+        cid = (meta.get("run_config") or {}).get("id")
+        key = (freeze["tag"], cid)
+        if not cid or cid in ids or key in excluded:
+            raise SystemExit(f"--release: duplicate or excluded included configuration: {key}")
+        ids.add(cid)
+        included[key] = r
+        _check_frozen_scoring(r)
+        reservation = r["dir"].parent / "_reservations" / f"{freeze['commit']}__{cid}.json"
+        try:
+            res = json.loads(reservation.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"--release: missing or unreadable reservation {reservation.name}: {exc}") from None
+        if res.get("run_id") != meta.get("run_id") or res.get("status") != "completed":
+            raise SystemExit(f"--release: reservation {reservation.name} does not match a completed run")
+
+    manifest_freezes = []
+    for freeze in freezes:
+        tag, commit = freeze["tag"], freeze["commit"]
+        try:
+            plan_path = (REPO_ROOT / freeze["plan"]).resolve()
+            plan_path.relative_to(REPO_ROOT.resolve())
+            raw = plan_path.read_bytes()
+            plan = json.loads(raw)
+            config_ids = [c["id"] for c in plan["configurations"]]
+            if len(set(config_ids)) != len(config_ids):
+                raise ValueError("duplicate plan configuration")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise SystemExit(f"--release: invalid plan for {tag}: {exc}") from None
+        if outside := sorted({cid for t, cid in [*included, *excluded] if t == tag} - set(config_ids), key=str):
+            raise SystemExit(f"--release: configurations outside the frozen plan of {tag}: {outside}")
+        plan_at_freeze = None
+        if shutil.which("git"):
+            frozen_plan = _git_show(commit, freeze["plan"])
+            if frozen_plan is None or _lf(frozen_plan) != _lf(raw):
+                raise SystemExit(f"--release: plan {freeze['plan']} differs from its version at {tag}")
+            plan_at_freeze = True
+        under = [r for (t, _), r in included.items() if t == tag]
+        match = None
+        for r in under:
+            recorded = (r["run"]["freeze"].get("official_plan") or {})
+            if (recorded.get("path") != freeze["plan"] or
+                    sorted(recorded.get("config_ids") or []) != sorted(config_ids)):
+                raise SystemExit(f"--release: recorded plan path or configurations differ for {tag}")
+            digest = recorded.get("sha256")
+            variants = {"exact": raw, "lf": _lf(raw), "crlf": _lf(raw).replace(b"\n", b"\r\n")}
+            current = next((name for name, data in variants.items()
+                            if hashlib.sha256(data).hexdigest() == digest), None)
+            if current is None:
+                raise SystemExit(f"--release: plan sha256 differs for {tag}")
+            match = current if match in (None, "exact") else match
+        covered = {cid for t, cid in included if t == tag} | {cid for t, cid in excluded if t == tag}
+        if missing := set(config_ids) - covered:
+            raise SystemExit(f"--release: planned configurations not covered for {tag}: {sorted(missing)}")
+        found_exclusions = set()
+        for root in roots:
+            for reservation in root.glob(f"{commit}__*.json"):
+                cid = reservation.stem.removeprefix(f"{commit}__")
+                try:
+                    res = json.loads(reservation.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    raise SystemExit(f"--release: unreadable reservation {reservation.name}: {exc}") from None
+                if (not isinstance(res, dict) or res.get("config_id") != cid or
+                        res.get("freeze_commit") != commit or "run_id" not in res):
+                    raise SystemExit(f"--release: mismatched reservation identity in {reservation.name}")
+                if (tag, cid) in included:
+                    if (res.get("run_id") != included[(tag, cid)]["run"].get("run_id") or
+                            res.get("status") != "completed"):
+                        raise SystemExit(f"--release: conflicting reservation {reservation.name}")
+                    continue
+                entry = excluded.get((tag, cid))
+                if entry is None or entry.get("run_id") != res.get("run_id"):
+                    raise SystemExit(f"--release: undeclared or mismatched reservation {reservation.name}")
+                found_exclusions.add((tag, cid))
+        for key, entry in excluded.items():
+            if key[0] == tag and key not in found_exclusions and entry.get("run_id") is not None:
+                raise SystemExit(f"--release: no reservation for excluded run {key}")
+        verified = None
+        if shutil.which("git"):
+            resolved = _git("rev-parse", f"{tag}^{{commit}}")
+            if resolved != commit:
+                raise SystemExit(f"--release: tag {tag} does not resolve to {commit}")
+            verified = True
+        manifest_freezes.append({**freeze, "tag_verified": verified, "plan_sha256_match": match,
+                                 "plan_matches_freeze_commit": plan_at_freeze, "included": len(under)})
+    if not partial_scope:
+        # A release that claims every configuration must account for every official reservation.
+        for root in roots:
+            for reservation in root.glob("*__*.json"):
+                if reservation.stem.split("__", 1)[0] not in by_commit:
+                    raise SystemExit(f"--release: reservation {reservation.name} belongs to a freeze not listed "
+                                     "in the release (set partial_scope to publish a subset)")
+    caveats = release.get("caveats", [])
+    if not isinstance(caveats, list):
+        raise SystemExit("--release: caveats must be a list")
+    for c in caveats:
+        if (not isinstance(c, dict) or not isinstance(c.get("config_id"), str) or c["config_id"] not in ids
+                or not isinstance(c.get("text"), str) or not c["text"].strip()
+                or ("figure_note" in c and not (isinstance(c["figure_note"], str) and c["figure_note"].strip()))):
+            raise SystemExit("--release: invalid caveats configuration, text or figure note")
+    return {"file": relative, "sha256": _sha(path), "id": release["id"], "scope": release["scope"],
+            "partial_scope": partial_scope, "freezes": manifest_freezes, "not_included": exclusions, "caveats": caveats}
 
 
 def _check_shared_ocr(runs: list[dict]) -> None:
@@ -586,7 +907,8 @@ def _official_attempts(runs: list[dict]) -> list[dict]:
     return attempts
 
 
-def _write_report_manifest(out: Path, runs: list[dict], attempts: list[dict] | None = None) -> None:
+def _write_report_manifest(out: Path, runs: list[dict], attempts: list[dict] | None = None,
+                           release: dict | None = None) -> None:
     """Bind the published artefacts to the report code and to the verified score manifests they came from."""
     code = Path(__file__).resolve()
     commit = _git("rev-parse", "HEAD")
@@ -600,6 +922,13 @@ def _write_report_manifest(out: Path, runs: list[dict], attempts: list[dict] | N
         "official_attempts_under_freeze": attempts or [],
         "outputs": {f.name: _sha(f) for f in sorted(out.iterdir()) if f.is_file() and f.name != "manifest.json"},
     }
+    if release is not None:
+        release_keys = ("file", "sha256", "id", "partial_scope", "not_included", "caveats")
+        manifest["release"] = {key: release[key] for key in release_keys}
+        manifest["release"]["freezes"] = [
+            {key: f[key] for key in ("tag", "commit", "tag_verified", "plan_sha256_match",
+                                     "plan_matches_freeze_commit")}
+            for f in release["freezes"]]
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -613,10 +942,25 @@ def _git(*args: str) -> str | None:
         return None
 
 
+def _git_show(commit: str, path: str) -> bytes | None:
+    import subprocess
+    try:
+        r = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, timeout=10,
+                           cwd=Path(__file__).resolve().parent)
+        return r.stdout if r.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _lf(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n")
+
+
 def _cmd(args) -> int:
     build_report([Path(p) for p in args.run_dirs], Path(args.out), args.title, args.caveat,
                  allow_legacy=args.allow_legacy, publication=args.publication,
-                 dataset=Path(args.dataset) if args.dataset else None)
+                 dataset=Path(args.dataset) if args.dataset else None,
+                 release=Path(args.release) if args.release else None)
     print(f"report written to {args.out}")
     return 0
 
@@ -631,6 +975,7 @@ def register(sub) -> None:
                    help="accept runs without score manifests (legacy, pre-release scorer)")
     p.add_argument("--publication", action="store_true",
                    help="require verified input and score provenance for all runs")
+    p.add_argument("--release", default=None, help="release ledger for a multi-freeze publication report")
     p.add_argument("--dataset", default=None,
                    help="dataset directory override for provenance verification")
     p.set_defaults(func=_cmd)

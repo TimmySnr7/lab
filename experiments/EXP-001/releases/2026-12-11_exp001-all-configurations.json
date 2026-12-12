@@ -1,0 +1,123 @@
+{
+  "id": "2026-12-11_exp001-all-configurations",
+  "scope": "All EXP-001 configurations on the published LabSynth holdout: the original blind batch (exp001-freeze-1) and three retrospective extensions (MedGemma 2 E4B, Inkling 2 Mini, Qwen4-35B-A3B Compact), each run under its own freeze. Run directories of official attempts that are not included are not published; their reservations are, and each is listed below with its reason.",
+  "freezes": [
+    {
+      "tag": "exp001-freeze-1",
+      "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+      "plan": "experiments/EXP-001/configs/official-plan.json",
+      "kind": "blind holdout"
+    },
+    {
+      "tag": "exp001-freeze-medgemma-1",
+      "commit": "184684d7e9f7b497a575e59e4d439dd43a7fe050",
+      "plan": "experiments/EXP-001/configs/medgemma/official-plan.json",
+      "kind": "retrospective"
+    },
+    {
+      "tag": "exp001-freeze-inkling-1",
+      "commit": "e967b1375b31c0ddb207b9dd54115f9a877e3f48",
+      "plan": "experiments/EXP-001/configs/inkling/official-plan.json",
+      "kind": "retrospective"
+    },
+    {
+      "tag": "exp001-freeze-inkling-2",
+      "commit": "248184ed842e722a3173dd1aec6aa39fbb71fa73",
+      "plan": "experiments/EXP-001/configs/inkling/official-plan-rerun-1.json",
+      "kind": "retrospective"
+    },
+    {
+      "tag": "exp001-freeze-qwen4-1",
+      "commit": "3b33c0018cc46c3630f2642ce6db3971498a3fc1",
+      "plan": "experiments/EXP-001/configs/qwen4/official-plan.json",
+      "kind": "retrospective"
+    },
+    {
+      "tag": "exp001-freeze-strata-json-1",
+      "commit": "7ce1a73b9986f6f604eec04b11357478dfe25575",
+      "plan": "experiments/EXP-001/configs/official-plan-strata-json-1.json",
+      "kind": "retrospective"
+    },
+    {
+      "tag": "exp001-freeze-strata-json-2",
+      "commit": "53cd325c07b021f1da3bbd796bd1bd6077892d39",
+      "plan": "experiments/EXP-001/configs/official-plan-strata-json-1.json",
+      "kind": "retrospective"
+    },
+    {
+      "tag": "exp001-freeze-strata-json-3",
+      "commit": "ad9994a82fd5d3c3cfbbc1e0667b4862d870baec",
+      "plan": "experiments/EXP-001/configs/official-plan-strata-json-1.json",
+      "kind": "retrospective"
+    }
+  ],
+  "not_included": [
+    {
+      "freeze": "exp001-freeze-inkling-1",
+      "config_id": "B-textlayer-inkling2-mini-iq1-s-strata",
+      "run_id": "20261210T072755Z_B-textlayer-inkling2-mini-iq1-s-strata_holdout_45da55",
+      "reason": "Strata ran without its JSON mode (prompt-only); superseded under exp001-freeze-strata-json-2"
+    },
+    {
+      "freeze": "exp001-freeze-inkling-1",
+      "config_id": "A-inkling2-mini-iq1-s-strata",
+      "run_id": "20261210T103138Z_A-inkling2-mini-iq1-s-strata_holdout_e4daaf",
+      "reason": "Strata started without its picture reader (every request HTTP 400) and ran without its JSON mode (prompt-only); superseded under exp001-freeze-strata-json-3"
+    },
+    {
+      "freeze": "exp001-freeze-inkling-2",
+      "config_id": "A-inkling2-mini-iq1-s-strata",
+      "run_id": null,
+      "reason": "never started (superseded by the move to Strata's JSON mode); completed under exp001-freeze-strata-json-3"
+    },
+    {
+      "freeze": "exp001-freeze-qwen4-1",
+      "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+      "run_id": "20261210T103458Z_B-textlayer-qwen4-35b-a3b-compact-strata_holdout_6a477d",
+      "reason": "Strata ran without its JSON mode (prompt-only); superseded under exp001-freeze-strata-json-3"
+    },
+    {
+      "freeze": "exp001-freeze-strata-json-1",
+      "config_id": "B-textlayer-inkling2-mini-iq1-s-strata",
+      "run_id": "20261210T200147Z_B-textlayer-inkling2-mini-iq1-s-strata_holdout_118df8",
+      "reason": "stopped before the first request; completed under exp001-freeze-strata-json-2 (its reservation still reads 'started', as the runner left it)"
+    },
+    {
+      "freeze": "exp001-freeze-strata-json-1",
+      "config_id": "A-inkling2-mini-iq1-s-strata",
+      "run_id": null,
+      "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-3"
+    },
+    {
+      "freeze": "exp001-freeze-strata-json-1",
+      "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+      "run_id": null,
+      "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-3"
+    },
+    {
+      "freeze": "exp001-freeze-strata-json-2",
+      "config_id": "A-inkling2-mini-iq1-s-strata",
+      "run_id": null,
+      "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-3"
+    },
+    {
+      "freeze": "exp001-freeze-strata-json-2",
+      "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+      "run_id": "20261210T232636Z_B-textlayer-qwen4-35b-a3b-compact-strata_holdout_33bcd0",
+      "reason": "interrupted by an operating-system restart; completed under exp001-freeze-strata-json-3 (its reservation still reads 'started', as the runner left it)"
+    },
+    {
+      "freeze": "exp001-freeze-strata-json-3",
+      "config_id": "B-textlayer-inkling2-mini-iq1-s-strata",
+      "run_id": null,
+      "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-2"
+    }
+  ],
+  "caveats": [
+    {
+      "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+      "text": "ran below Strata's stated memory requirement for this model (about 24 GB): 35.7% of the experts and the PLE table stayed on the SSD (about 1,048 s of total disk wait), and Strata placed the experts from a usage profile already on the machine (28,801 tokens, origin not recorded). Its time per report is a property of this laptop and of that state, not of the model.",
+      "figure_note": "Qwen4 ran below its runtime's memory requirement: part of the model was read from the SSD, so its time is a property of this laptop (see Caveats)."
+    }
+  ]
+}
