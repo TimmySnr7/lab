@@ -1,6 +1,7 @@
 # ADR-0012 - Qwen4-35B-A3B extension: Strata Compact build, text layer only
 
-Status: proposed (2026-12-10); becomes part of the extension freeze `exp001-freeze-qwen4-1` when tagged
+Status: accepted (2026-12-10), first frozen under `exp001-freeze-qwen4-1`; the output format is amended by
+[ADR-0013](ADR-0013-strata-json-mode.md) and the reported run is under `exp001-freeze-strata-json-3`
 
 ## Context
 
@@ -76,4 +77,4 @@ contract and scorer, under the same protocol as the Strata side of [ADR-0011](AD
 
 ## Amendment (2026-12-10, ADR-0013)
 
-The output-format decision (`schema_in_prompt`) is superseded by [ADR-0013](ADR-0013-strata-json-mode.md). `B-textlayer-qwen4-35b-a3b-compact-strata` now runs with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json` and freeze tag `exp001-freeze-strata-json-2`; the prompt-only holdout run under `exp001-freeze-qwen4-1` is not part of the results.
+The output-format decision (`schema_in_prompt`) is superseded by [ADR-0013](ADR-0013-strata-json-mode.md). `B-textlayer-qwen4-35b-a3b-compact-strata` now runs with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json`; the reported run is under `exp001-freeze-strata-json-3` (the attempt under `exp001-freeze-strata-json-2` was interrupted by an operating-system restart and not scored). The prompt-only holdout run under `exp001-freeze-qwen4-1` is not part of the results.

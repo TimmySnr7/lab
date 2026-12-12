@@ -1,6 +1,7 @@
 # ADR-0011 - Inkling 2 Mini extension: one GGUF file on llama.cpp and on Strata
 
-Status: proposed (2026-12-09); becomes part of the extension freeze `exp001-freeze-inkling-1` when tagged
+Status: accepted (2026-12-09), part of the extension freeze `exp001-freeze-inkling-1`; the Strata output format is
+amended by [ADR-0013](ADR-0013-strata-json-mode.md)
 
 ## Context
 
@@ -22,7 +23,9 @@ output contract and scorer, and asks a second question: with the same file, how 
 ## Decision
 
 - **One file, two runtimes.** Both runtimes load `Inkling-2-Mini-UD-IQ1_S.gguf` from the pinned Hugging Face
-  revision (sha256 verified before each run). Only the runtime changes between the paired configurations.
+  revision (sha256 verified before each run). The weights file, prompt, schema and scorer are shared; the runtime
+  brings its own output control, vision reader, image budget and memory placement (see below), so a difference
+  between the paired configurations is a difference between the two set-ups, not of the runtime code alone.
 - **Pipelines.** A (PNG and scan) and B-textlayer (PDF), on each runtime: four configurations in
   `experiments/EXP-001/configs/inkling/official-plan.json`. B-OCR is not part of this extension.
 - **llama.cpp runtime.** Unsloth prebuild `b13019-mix-d3b4684` (CUDA 13, sm 75-89) with the official b13019
@@ -120,7 +123,7 @@ Decisions:
   any request if the reader is still inactive. Text pipelines are unchanged. `run.json` records every attempt.
 - The Strata page-image configuration is rerun under its own plan
   (`configs/inkling/official-plan-rerun-1.json`, batch `inkling-extension-rerun-1`) and a new freeze tag,
-  `exp001-freeze-inkling-2`. The failed first attempt stays in `runs/official` and is reported.
+  `exp001-freeze-inkling-2`. The failed first attempt keeps its reservation and is listed in the all-configurations report; its run directory is not published.
 - The start gate also requires `loaded` in `/v1/status`. The runner waits for the previous start to be gone
   before relaunching, records failed starts as attempts, and records the time to validated readiness
   (`strata_time_to_validated_ready_s`, including failed attempts and waits) next to the accepted attempt's
@@ -130,4 +133,4 @@ Decisions:
 
 ## Amendment (2026-12-10, ADR-0013)
 
-The output-format decision for Strata (`schema_in_prompt`) and the rerun plan under `exp001-freeze-inkling-2` are superseded by [ADR-0013](ADR-0013-strata-json-mode.md). The Strata configurations now run with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json` and freeze tag `exp001-freeze-strata-json-2`; the prompt-only Strata holdout runs are not part of the results.
+The output-format decision for Strata (`schema_in_prompt`) and the rerun plan under `exp001-freeze-inkling-2` are superseded by [ADR-0013](ADR-0013-strata-json-mode.md). The Strata configurations now run with Strata's JSON mode (`structured_output: runtime_json_schema`) under `experiments/EXP-001/configs/official-plan-strata-json-1.json`; the reported Strata runs are B-textlayer under `exp001-freeze-strata-json-2` and the page-image configuration under `exp001-freeze-strata-json-3`. The prompt-only Strata holdout runs are not part of the results.

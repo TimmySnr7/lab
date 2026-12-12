@@ -2,6 +2,36 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-11 - Extensions completed; one report for all configurations
+
+Done
+- Under `exp001-freeze-strata-json-3` (commit `ad9994a`): `B-textlayer-qwen4-35b-a3b-compact-strata` and
+  `A-inkling2-mini-iq1-s-strata` completed. Every EXP-001 configuration now has a completed official run.
+- `omai report --release <file>`: one publication report across several freezes. The release file
+  (`experiments/EXP-001/releases/2026-12-11_exp001-all-configurations.json`) lists the freezes and, one line each,
+  every planned configuration or official attempt of those freezes that is not in the report, with the reason. The
+  report refuses an undeclared reservation, a planned configuration neither included nor declared, a run from an
+  unlisted freeze, or the same configuration twice; it also refuses runs that are not official holdout runs,
+  configurations outside a frozen plan, a plan that differs from its version at the freeze commit, and
+  reservations under freezes the release does not list (unless the release declares a partial scope). Per-run
+  checks (scoring provenance, reservations, shared OCR) are unchanged. Warm latency uses scored documents only.
+- Run directories of official attempts that are not part of the results are not published; their reservations
+  are, and the report lists each attempt with its reason. The reservations of the two interrupted JSON-mode
+  attempts (`118df8`, `33bcd0`) still read `started`, as the runner left them.
+- `RESULTS.md`, the root README and the EXP-001 README now present all configurations by input; the MedGemma
+  follow-up section of the root README is folded into them.
+- In the two MedGemma B-OCR runs (official and dev), `ocr_source.path` named a local home directory; it now reads
+  `<repo>\...` like every other run, and both runs were rescored: every score file is byte-identical, only the
+  `run.json` digest in the score manifest changed.
+
+Observed
+- Qwen4-35B-A3B ran below Strata's stated memory requirement: 35.7% of the experts and the PLE table stayed on the
+  SSD (about 1,048 s of total disk wait over the run); its time per report is a property of this laptop.
+  Strata placed the experts starting from a usage profile already on the machine (28,801 tokens; the log does not
+  record their origin), so another installation may place them differently.
+- The MedGemma plan was hashed from a working copy with CRLF line endings (the committed file is LF); the release
+  check accepts either and records which one matched.
+
 ## 2026-12-10 - Strata runs move to Strata's JSON mode
 
 Done
@@ -28,9 +58,9 @@ Observed
 
 Changed
 - Decision ([ADR-0013](decisions/ADR-0013-strata-json-mode.md), protocol amendment taken after seeing the prompt-only
-  holdout results; the page-image Strata run had not yet been run): every runtime uses its own documented mechanism
+  holdout results; no page-image Strata run had yet produced an extraction, see the entry below): every runtime uses its own documented mechanism
   for JSON output (llama.cpp with constrained decoding unchanged; Strata with its JSON mode). The prompt-only Strata
-  runs are not part of the results; their files are not in the repository.
+  runs are not part of the results; their run directories are not published (their reservations are).
 - The three Strata configurations (`B-textlayer-inkling2-mini-iq1-s-strata`, `A-inkling2-mini-iq1-s-strata`,
   `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`
   (sending `response_format` with no runner-added directive), and move to
@@ -47,8 +77,7 @@ Changed
 - Under `exp001-freeze-strata-json-2` (commit `53cd325`), `B-textlayer-inkling2-mini-iq1-s-strata` completed. The
   next run, `B-textlayer-qwen4-35b-a3b-compact-strata`, was interrupted after 31 of 32 documents by an automatic
   operating-system restart for a security update (Windows Update, 2026-12-11 01:29); it was not scored. Nothing
-  was changed: the Qwen4 and page-image runs use `exp001-freeze-strata-json-3`, with operating-system updates
-  paused for the duration of the runs.
+  was changed: the Qwen4 and page-image runs use `exp001-freeze-strata-json-3`.
 - Provenance fixes: Strata's logs are copied from the point where the run started (the preset logs previously also
   contained earlier sessions), and the run records the sha256 of every file of the model pack's tokenizer/template
   directory and Strata's shared settings for the preset, if any.
@@ -85,7 +114,8 @@ Changed
   runtime-config override are recorded in `run.json`.
 - Rerun plan `experiments/EXP-001/configs/inkling/official-plan-rerun-1.json` (batch
   `inkling-extension-rerun-1`) for the Strata page-image configuration only; new freeze tag
-  `exp001-freeze-inkling-2` for that configuration. The failed run stays in `runs/official` and is reported.
+  `exp001-freeze-inkling-2` for that configuration. The failed run keeps its reservation and is listed in the
+  all-configurations report; its run directory is not published.
 - Dev smoke of the check (C001-L1, PNG and scan): the first launch again started without the picture reader and
   was stopped; the second launch had it, and both jobs ran (`runs/dev/20261210T121931Z_...`). Strata's start
   without the reader is therefore not rare on this machine.

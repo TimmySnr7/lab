@@ -6,8 +6,8 @@ The public research programme evaluates local AI and document-processing methods
 
 | Phase | Goal | Candidates | Entry condition |
 |---|---|---|---|
-| **EXP-001** | Compare A/B/C/D pipelines for lab-report extraction | Gemma 4 E2B, Qwen3.5-4B, Docling, PaddleOCR/RapidOCR | in progress |
-| EXP-002 | Model comparison within the best family | Gemma 4 E4B, MedGemma 1.5 4B, PaddleOCR-VL, newer Qwen | EXP-001 shows which family matters |
+| **EXP-001** | Compare A/B/C/D pipelines for lab-report extraction | Gemma 4 E2B, Qwen3.5-4B, RapidOCR + rules (blind batch); MedGemma 2 E4B, Inkling 2 Mini, Qwen4-35B-A3B (retrospective extensions); Docling (planned) | in progress |
+| EXP-002 | Model comparison within the best family | Gemma 4 E4B, PaddleOCR-VL, newer Qwen and MedGemma releases | EXP-001 shows which family matters |
 | EXP-003 | Robustness: photos, harder scans, multilingual | ClinOCR-Bench, next labsynth version (photo/handwriting/languages), GritWorks full pack? | EXP-001 error analysis |
 | EXP-004 | Quantisation trade-offs | GGUF Q3-Q8, Unsloth UD, LookAtMyQuant | a model worth deploying exists |
 | EXP-005 | Normalisation: LOINC, UCUM, unit conversion | OpenMed, MedCAT, medspaCy, Google Medical Data Toolkit | stable transcription |

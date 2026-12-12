@@ -10,8 +10,9 @@ Read the public sources below. Distinguish frozen official results from explorat
 - [Research index](https://github.com/ondevice-med-ai/lab/blob/main/docs/INDEX.md): evidence hierarchy, status, code and decision map.
 - [Agent guide](https://github.com/ondevice-med-ai/lab/blob/main/AGENTS.md): guidance for working in the repository.
 - [EXP-001 overview](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/README.md): pipeline families and modular candidate-selection direction.
-- [Results and limitations](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md): original frozen benchmark.
-- [Official holdout report](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/reports/2026-12-02_exp001-holdout/report.md): generated evidence and provenance.
+- [Results and limitations](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md): all configurations - the blind batch (`exp001-freeze-1`) and the retrospective extensions (MedGemma 2 E4B, Inkling 2 Mini, Qwen4-35B-A3B).
+- [Report, all configurations](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/reports/2026-12-11_exp001-all-configurations/report.md): generated tables, provenance and the official attempts not included.
+- [Blind holdout report](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/reports/2026-12-02_exp001-holdout/report.md): the blind batch (`exp001-freeze-1`) as first published.
 - [Protocol](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/PROTOCOL.md): experimental design.
 - [LabSynth v1](https://github.com/ondevice-med-ai/lab/blob/main/datasets/labsynth/v1/README.md): synthetic dataset and ground truth.
 - [Runbook](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RUNBOOK.md): reproducibility.

@@ -1,0 +1,169 @@
+{
+ "report_code": {
+  "file": "report.py",
+  "sha256": "7ad35adf161be830fc114261e30190c58f77257ff269ac91ee18ae5e57aee5b7"
+ },
+ "scorer_version": "1.0.0",
+ "git": {
+  "commit": "c3f9989d1770c6779082b493cceaa35e4b50eb03",
+  "dirty": false
+ },
+ "score_manifests": {
+  "20261202T003448Z_B-textlayer-gemma4-e2b_holdout_e9bba1": "51362747daffe222ccd281280ff45ce57904beea30c3693299b4a8c8a23fe60a",
+  "20261202T005212Z_B-textlayer-qwen3.5-4b_holdout_9d9db7": "312473693f329fc900cca04dc41acf97ceba2be73aae3b0ce8cfa0916eb9e533",
+  "20261204T161548Z_B-textlayer-medgemma2-e4b-iq2-m_holdout_79b450": "2418ad71c8031be280e91e40f82318deec54e213a7a9319f55a7cba70e34999b",
+  "20261209T233609Z_B-textlayer-inkling2-mini-iq1-s-llamacpp_holdout_0721d8": "89e167db68c6d8fc81b1fff2456b6e5c5f85c40d8439fbb237c9402a6a1b8da1",
+  "20261210T201133Z_B-textlayer-inkling2-mini-iq1-s-strata_holdout_4b2cdf": "487beae134a7ccd0ea00f7f195ee6e3342d5bbe9a3986ea697fc8409e47a3521",
+  "20261211T020002Z_B-textlayer-qwen4-35b-a3b-compact-strata_holdout_3d2ca5": "29c821e1b74492702ca8a027bd9f17546db7a7307c3bee74577231399361e500",
+  "20261201T210824Z_B-ocr-gemma4-e2b_holdout_4f651e": "9a5c77049312ce84b911622b091fd3223d9ca919a65bcf6f672f48dfd70c03f1",
+  "20261201T214659Z_B-ocr-qwen3.5-4b_holdout_8fa3da": "3f1ae549e922056d1b1ef301844fff34c4f8dd021081c2de9a0554126d4a619d",
+  "20261204T164304Z_B-ocr-medgemma2-e4b-iq2-m_holdout_f03fce": "b9a23c061c2821fc53eaf4ff412c574a6de1141e7db58b021016b2e1e53a61e9",
+  "20261201T225445Z_C-ocr-rules_holdout_7eb49c": "21ccf0b790fa0623aff43bd5f0a7b02e94e7eb66234514f0e54ff8156b6ca4ce",
+  "20261201T225519Z_A-gemma4-e2b_holdout_89b711": "69a1ddce9e9ef595978f188fa059654ce84791848ef3b8f4e7981afa0aa8eb87",
+  "20261201T233138Z_A-qwen3.5-4b_holdout_3e9ee1": "4032edc328cb44f0c923ac9cc108da18633fbf0d223976e6bbee41ee03291ed3",
+  "20261204T151846Z_A-medgemma2-e4b-iq2-m_holdout_7742fa": "41137002964d33e41ab38521a82659713e2f0b516e7bc3d337a3a15b4ab10b2c",
+  "20261210T013958Z_A-inkling2-mini-iq1-s-llamacpp_holdout_d0d823": "5922b53be168d54e81b8c1098c06addebb8a7c21adb16e0ce7d696e3142a483d",
+  "20261211T031250Z_A-inkling2-mini-iq1-s-strata_holdout_567656": "8a98b826157333f5cb714c8ba3c3c1f76ed129845287b003ffa828f23c637497"
+ },
+ "official_attempts_under_freeze": [],
+ "outputs": {
+  "figure.png": "73f0e97e2454ddca7cadde0517d78728f7750da6355df99ab79b7668ec5cf1ce",
+  "report.html": "aaed976446bbee8433dc9471711eb4bd1a2ead6451c360587e79b3227202ab2c",
+  "report.md": "96dcefdf3165f7152562e7f52eda504f903ad85f47171674dc2f3073a284e5cf",
+  "results.csv": "41ada9b4f6a31303cb6ccf834700000866cdd1d37374a6b0fea252ecc9e194a4",
+  "results.json": "cc9b1f592a0198f350885b6f209e40b0c74b7e19318acf691b1fe73ccb9f473f"
+ },
+ "release": {
+  "file": "experiments/EXP-001/releases/2026-12-11_exp001-all-configurations.json",
+  "sha256": "8f71262aca5046f7176a2b8eb371d8f59c0a6239f9311f1fcf9345a06e4ce90e",
+  "id": "2026-12-11_exp001-all-configurations",
+  "partial_scope": false,
+  "not_included": [
+   {
+    "freeze": "exp001-freeze-inkling-1",
+    "config_id": "B-textlayer-inkling2-mini-iq1-s-strata",
+    "run_id": "20261210T072755Z_B-textlayer-inkling2-mini-iq1-s-strata_holdout_45da55",
+    "reason": "Strata ran without its JSON mode (prompt-only); superseded under exp001-freeze-strata-json-2"
+   },
+   {
+    "freeze": "exp001-freeze-inkling-1",
+    "config_id": "A-inkling2-mini-iq1-s-strata",
+    "run_id": "20261210T103138Z_A-inkling2-mini-iq1-s-strata_holdout_e4daaf",
+    "reason": "Strata started without its picture reader (every request HTTP 400) and ran without its JSON mode (prompt-only); superseded under exp001-freeze-strata-json-3"
+   },
+   {
+    "freeze": "exp001-freeze-inkling-2",
+    "config_id": "A-inkling2-mini-iq1-s-strata",
+    "run_id": null,
+    "reason": "never started (superseded by the move to Strata's JSON mode); completed under exp001-freeze-strata-json-3"
+   },
+   {
+    "freeze": "exp001-freeze-qwen4-1",
+    "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+    "run_id": "20261210T103458Z_B-textlayer-qwen4-35b-a3b-compact-strata_holdout_6a477d",
+    "reason": "Strata ran without its JSON mode (prompt-only); superseded under exp001-freeze-strata-json-3"
+   },
+   {
+    "freeze": "exp001-freeze-strata-json-1",
+    "config_id": "B-textlayer-inkling2-mini-iq1-s-strata",
+    "run_id": "20261210T200147Z_B-textlayer-inkling2-mini-iq1-s-strata_holdout_118df8",
+    "reason": "stopped before the first request; completed under exp001-freeze-strata-json-2 (its reservation still reads 'started', as the runner left it)"
+   },
+   {
+    "freeze": "exp001-freeze-strata-json-1",
+    "config_id": "A-inkling2-mini-iq1-s-strata",
+    "run_id": null,
+    "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-3"
+   },
+   {
+    "freeze": "exp001-freeze-strata-json-1",
+    "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+    "run_id": null,
+    "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-3"
+   },
+   {
+    "freeze": "exp001-freeze-strata-json-2",
+    "config_id": "A-inkling2-mini-iq1-s-strata",
+    "run_id": null,
+    "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-3"
+   },
+   {
+    "freeze": "exp001-freeze-strata-json-2",
+    "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+    "run_id": "20261210T232636Z_B-textlayer-qwen4-35b-a3b-compact-strata_holdout_33bcd0",
+    "reason": "interrupted by an operating-system restart; completed under exp001-freeze-strata-json-3 (its reservation still reads 'started', as the runner left it)"
+   },
+   {
+    "freeze": "exp001-freeze-strata-json-3",
+    "config_id": "B-textlayer-inkling2-mini-iq1-s-strata",
+    "run_id": null,
+    "reason": "not attempted under this freeze; completed under exp001-freeze-strata-json-2"
+   }
+  ],
+  "caveats": [
+   {
+    "config_id": "B-textlayer-qwen4-35b-a3b-compact-strata",
+    "text": "ran below Strata's stated memory requirement for this model (about 24 GB): 35.7% of the experts and the PLE table stayed on the SSD (about 1,048 s of total disk wait), and Strata placed the experts from a usage profile already on the machine (28,801 tokens, origin not recorded). Its time per report is a property of this laptop and of that state, not of the model.",
+    "figure_note": "Qwen4 ran below its runtime's memory requirement: part of the model was read from the SSD, so its time is a property of this laptop (see Caveats)."
+   }
+  ],
+  "freezes": [
+   {
+    "tag": "exp001-freeze-1",
+    "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+    "tag_verified": true,
+    "plan_sha256_match": "exact",
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-medgemma-1",
+    "commit": "184684d7e9f7b497a575e59e4d439dd43a7fe050",
+    "tag_verified": true,
+    "plan_sha256_match": "crlf",
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-inkling-1",
+    "commit": "e967b1375b31c0ddb207b9dd54115f9a877e3f48",
+    "tag_verified": true,
+    "plan_sha256_match": "exact",
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-inkling-2",
+    "commit": "248184ed842e722a3173dd1aec6aa39fbb71fa73",
+    "tag_verified": true,
+    "plan_sha256_match": null,
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-qwen4-1",
+    "commit": "3b33c0018cc46c3630f2642ce6db3971498a3fc1",
+    "tag_verified": true,
+    "plan_sha256_match": null,
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-strata-json-1",
+    "commit": "7ce1a73b9986f6f604eec04b11357478dfe25575",
+    "tag_verified": true,
+    "plan_sha256_match": null,
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-strata-json-2",
+    "commit": "53cd325c07b021f1da3bbd796bd1bd6077892d39",
+    "tag_verified": true,
+    "plan_sha256_match": "exact",
+    "plan_matches_freeze_commit": true
+   },
+   {
+    "tag": "exp001-freeze-strata-json-3",
+    "commit": "ad9994a82fd5d3c3cfbbc1e0667b4862d870baec",
+    "tag_verified": true,
+    "plan_sha256_match": "exact",
+    "plan_matches_freeze_commit": true
+   }
+  ]
+ }
+}

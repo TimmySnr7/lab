@@ -1,6 +1,6 @@
 # ADR-0013 - Strata JSON mode (`response_format`) instead of prompt-only extraction
 
-Status: accepted (2026-12-10); supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md); becomes part of freeze `exp001-freeze-strata-json-2` when tagged
+Status: accepted (2026-12-10); supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md); part of the freezes `exp001-freeze-strata-json-2` (Inkling B-textlayer) and `exp001-freeze-strata-json-3` (Inkling page image, Qwen4)
 
 ## Context
 
@@ -25,7 +25,7 @@ Every runtime is run with its own documented mechanism for JSON output, so that 
 
 Equalising the conditions by running Strata prompt-only would penalise it for lacking a mechanism it replaces with another one.
 
-This decision supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md). The three Strata configurations (`B-textlayer-inkling2-mini-iq1-s-strata`, `A-inkling2-mini-iq1-s-strata`, `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`, and run under a new plan, `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`), and freeze tag `exp001-freeze-strata-json-2`.
+This decision supersedes the output-format parts of [ADR-0011](ADR-0011-inkling-runtime-comparison.md) and [ADR-0012](ADR-0012-qwen4-strata.md). The three Strata configurations (`B-textlayer-inkling2-mini-iq1-s-strata`, `A-inkling2-mini-iq1-s-strata`, `B-textlayer-qwen4-35b-a3b-compact-strata`) keep their config ids, set `"structured_output": "runtime_json_schema"`, and run under a new plan, `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`). As run: a first freeze, `exp001-freeze-strata-json-1`, was not used (its first run was stopped before any request); `B-textlayer-inkling2-mini-iq1-s-strata` completed under `exp001-freeze-strata-json-2`, and `A-inkling2-mini-iq1-s-strata` and `B-textlayer-qwen4-35b-a3b-compact-strata` under `exp001-freeze-strata-json-3` (see [LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md)). Each configuration has one included run; attempts under earlier freezes are disclosed, not merged.
 
 Two provenance fixes come with the change: Strata's logs are copied from the point where the run started (the preset logs previously also contained earlier sessions), and the run records the sha256 of every file of the model pack's tokenizer/template directory and Strata's shared settings for the preset, if any.
 
@@ -37,8 +37,8 @@ Two provenance fixes come with the change: Strata's logs are copied from the poi
 
 ## Consequences
 
-- **Protocol timing.** The decision was taken after the prompt-only holdout results were seen. It is a protocol amendment, not a blind choice. The holdout is already a retrospective reference set (it was published with the first batch). The page-image Strata run had not yet been run when the decision was taken.
+- **Protocol timing.** The decision was taken after the prompt-only holdout results were seen. It is a protocol amendment, not a blind choice. The holdout is already a retrospective reference set (it was published with the first batch). No page-image Strata run had produced an extraction when the decision was taken: the only attempt (`exp001-freeze-inkling-1`, run `e4daaf`) started without Strata's picture reader and every request failed with HTTP 400.
 - **Delivered output and validation.** With JSON mode the delivered output is Strata's extraction, not the model's text: a fence or trailing text is removed by the runtime. `run.json` records this (`decoding.runtime_output_extraction: true`) and which validator Strata used (`decoding.runtime_json_validator`: `jsonschema` or `object_only`). The scorer still validates the full schema.
 - **Comparability.** The runs use the same data, prompt, input text, schema, scorer and decoding parameters as the other runs; the difference is the output mechanism (constrained decoding vs extraction after free generation) and that Strata puts the schema in the prompt, which llama.cpp's constrained runs did not. Tables must show both (`constrained decoding` yes/no, `schema in prompt` yes/no).
-- **Prompt-only Strata runs.** The prompt-only Strata runs are not part of the results; this ADR and [LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) keep the lesson and the two headline numbers above, and their files are not in the repository.
+- **Prompt-only Strata runs.** The prompt-only Strata runs are not part of the results; this ADR and [LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) keep the lesson and the two headline numbers above. Their run directories are not published (nor those of the failed page-image attempt and of the two interrupted JSON-mode attempts); their reservations are, and the all-configurations report lists each attempt with its reason. The public evidence for the two prompt-only numbers is this record.
 - **Provenance.** Copied Strata logs begin at the current run rather than keeping earlier preset sessions, and the run records the sha256 of every file in the model pack's tokenizer/template directory and Strata's shared preset settings, if any.

@@ -10,12 +10,13 @@ Evaluate openly available AI models and local document-processing software for m
 
 | Item | Status | Canonical entry point |
 |---|---|---|
-| EXP-001 original benchmark | Frozen official batch 1 completed under `exp001-freeze-1` | [Experiment overview](../experiments/EXP-001/README.md), [results](../experiments/EXP-001/RESULTS.md), [official report](../experiments/EXP-001/reports/2026-12-02_exp001-holdout/report.md) |
+| EXP-001 original benchmark | Frozen official batch 1 completed under `exp001-freeze-1` (blind holdout) | [Experiment overview](../experiments/EXP-001/README.md), [results](../experiments/EXP-001/RESULTS.md), [official report](../experiments/EXP-001/reports/2026-12-02_exp001-holdout/report.md) |
+| EXP-001, all configurations | One generated report across all freezes, with the official attempts not included | [Report](../experiments/EXP-001/reports/2026-12-11_exp001-all-configurations/report.md), [release file](../experiments/EXP-001/releases/2026-12-11_exp001-all-configurations.json) |
 | EXP-001 development checks | Exploratory, not official holdout results | [Dev appendix](../experiments/EXP-001/reports/2026-12-02_exp001-dev-appendix/report.md) |
 | External GritWorks check | Limited external smoke check, not a population-wide validation | [External report](../experiments/EXP-001/reports/2026-12-02_exp001-external-gritworks/report.md) |
-| MedGemma 2 follow-up | Reported separately in root README; verify versioned run and scoring evidence before citing as reproduced | [Follow-up summary](../README.md#medgemma-2-follow-up) |
-| Inkling 2 Mini extension (llama.cpp and Strata) | Planned: configurations and runtime pins only, no results yet | [ADR-0011](decisions/ADR-0011-inkling-runtime-comparison.md), [runbook 6b](../experiments/EXP-001/RUNBOOK.md) |
-| Qwen4-35B-A3B extension (Strata, text layer) | Planned: configurations and runtime pins only, no results yet | [ADR-0012](decisions/ADR-0012-qwen4-strata.md), [runbook 6c](../experiments/EXP-001/RUNBOOK.md) |
+| MedGemma 2 E4B extension (llama.cpp) | Completed under `exp001-freeze-medgemma-1`; retrospective (run after the holdout answers were published) | [Results](../experiments/EXP-001/RESULTS.md), [report](../experiments/EXP-001/reports/2026-12-11_exp001-all-configurations/report.md) |
+| Inkling 2 Mini extension (llama.cpp and Strata) | Completed, retrospective: llama.cpp under `exp001-freeze-inkling-1`; Strata under `exp001-freeze-strata-json-2` (PDF text) and `-3` (page image) | [Results](../experiments/EXP-001/RESULTS.md), [ADR-0011](decisions/ADR-0011-inkling-runtime-comparison.md), [ADR-0013](decisions/ADR-0013-strata-json-mode.md) |
+| Qwen4-35B-A3B extension (Strata, text layer) | Completed, retrospective, under `exp001-freeze-strata-json-3` | [Results](../experiments/EXP-001/RESULTS.md), [ADR-0012](decisions/ADR-0012-qwen4-strata.md) |
 | Modular candidate selection | Documented next direction, not an implemented adapter API or completed comparison | [Selection programme](../experiments/EXP-001/README.md#modular-selection-programme-direction-agreed-2026-12-05) |
 | Hybrid D | Planned modular evaluation; not a result of frozen batch 1 | [Experiment overview](../experiments/EXP-001/README.md) |
 | Further research | Indicative and conditional | [Roadmap](ROADMAP.md) |
@@ -56,8 +57,8 @@ Evaluate openly available AI models and local document-processing software for m
 - [ADR-0007: fidelity vs anomaly detection](decisions/ADR-0007-anomaly-subset-fidelity-vs-detection.md)
 - [ADR-0008: external datasets](decisions/ADR-0008-external-datasets.md)
 - [ADR-0009: shared OCR baseline](decisions/ADR-0009-shared-ocr-baseline.md)
-- [ADR-0011: Inkling 2 Mini on llama.cpp and Strata](decisions/ADR-0011-inkling-runtime-comparison.md) (proposed)
-- [ADR-0012: Qwen4-35B-A3B on Strata](decisions/ADR-0012-qwen4-strata.md) (proposed)
+- [ADR-0011: Inkling 2 Mini on llama.cpp and Strata](decisions/ADR-0011-inkling-runtime-comparison.md) (accepted)
+- [ADR-0012: Qwen4-35B-A3B on Strata](decisions/ADR-0012-qwen4-strata.md) (accepted)
 - [ADR-0013: Strata JSON mode](decisions/ADR-0013-strata-json-mode.md) (accepted)
 
 ## Reading and maintenance conventions

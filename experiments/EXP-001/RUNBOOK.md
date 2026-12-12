@@ -100,6 +100,11 @@ Outputs go to `experiments/EXP-001/runs/official/`; commit them, reservations in
 `omai report --publication` refuses official runs from different freezes, runs without a completed
 reservation, and lists every official attempt under the freeze in the report.
 
+For a publication spanning freezes, pass `--release <release.json>` with `--publication`. The release
+ledger declares each freeze and every excluded configuration or attempt; the report validates the plans,
+reservations and provenance and discloses the scope and exclusions. Later freezes on the observed holdout
+are retrospective, not new blind evaluations.
+
 ## 6b. Inkling 2 Mini extension: llama.cpp and Strata ([ADR-0011](../../docs/decisions/ADR-0011-inkling-runtime-comparison.md))
 Four configurations in `configs/inkling/` (A and B-textlayer on each runtime), one GGUF file, own official plan
 and own freeze tag. Prerequisites: about 9 GB of free RAM while a run is active, the GPU otherwise idle.
@@ -139,13 +144,14 @@ uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1
 The earlier Strata holdout runs under `exp001-freeze-inkling-1` and `exp001-freeze-inkling-2` (prompt-only JSON) are
 superseded ([ADR-0013](../../docs/decisions/ADR-0013-strata-json-mode.md)); the failed page-image attempt under
 `exp001-freeze-inkling-1` is recorded in the notebook. The Strata configurations now run with Strata's JSON mode
-under `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`) and freeze tag
-`exp001-freeze-strata-json-3`. Before the Strata page-image run (`A-inkling2-mini-iq1-s-strata`), close other programs
+under `experiments/EXP-001/configs/official-plan-strata-json-1.json` (batch `strata-json-1`). As run:
+`B-textlayer-inkling2-mini-iq1-s-strata` under `exp001-freeze-strata-json-2`, the page-image configuration (and Qwen4,
+section 6c) under `exp001-freeze-strata-json-3`; the commands below are those of the `-3` step (under `-2` the
+same `omai run` command was used with `configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json`). Before the Strata page-image run (`A-inkling2-mini-iq1-s-strata`), close other programs
 first so that as much RAM as possible is free, then commit, tag and run:
 ```
 git status                      # must be clean
 git tag -a exp001-freeze-strata-json-3 -m "EXP-001 Strata JSON-mode rerun"
-uv run omai run --config experiments/EXP-001/configs/inkling/B-textlayer-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
 uv run omai run --config experiments/EXP-001/configs/inkling/A-inkling2-mini-iq1-s-strata.json --split holdout --allow-holdout
 ```
 The runner checks that Strata reports the picture reader active on page-image runs and otherwise relaunches it (at
