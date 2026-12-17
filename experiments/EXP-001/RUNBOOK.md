@@ -121,6 +121,8 @@ change after the holdout run is an amendment, reported separately next to the fr
   `records.jsonl` (one row per GT row or unmatched prediction), `anomalies.jsonl`
   (fidelity and detection per injected anomaly), `documents.jsonl`.
 
+For a paired analysis of development predictions, see [same-report rendition transitions](FRAGILITY.md).
+
 ## Shared OCR order and deferred work
 B-OCR and C are runnable with the pinned RapidOCR baseline. Run one B-OCR arm without
 `--ocr-artifacts`; pass that completed run to the second B-OCR arm and C with `--ocr-artifacts` so all
