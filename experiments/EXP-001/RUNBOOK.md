@@ -4,6 +4,23 @@ All commands run from the repository root, in PowerShell or bash (`uv` commands 
 Nothing here calls a remote inference service. Close other GPU applications before steps 4-7.
 Approximate times are for the reference laptop (RTX 4050 6 GB).
 
+## Quick path: replay the deterministic parser without a GPU
+
+To check the C pipeline without downloading model weights or running OCR, reuse the
+published development OCR artifacts. From the repository root:
+
+```sh
+uv sync --frozen
+uv run --frozen omai run --config experiments/EXP-001/configs/runs/C-ocr-rules.json --split dev \
+  --ocr-artifacts experiments/EXP-001/runs/dev/20261201T143851Z_B-ocr-gemma4-e2b_dev_5b3aac \
+  --out ../exp001-parser-replay
+```
+
+This replays 32 synthetic development documents in two renditions and runs the
+scorer. It requires no OCR extra or CUDA runtime. Use parser timing to compare
+the replay across machines: the OCR timing is inherited from the source artifacts,
+not measured on the replay host. This is not a new holdout run.
+
 ## 0. Prerequisites
 - NVIDIA driver with CUDA 12.x support (`nvidia-smi` works), ~15 GB free disk.
 - [uv](https://docs.astral.sh/uv/) installed. Git.
